@@ -1,4 +1,4 @@
-# Deploys the web game (web/) to GitHub Pages.
+# Deploys the web game (web/) to GitHub Pages. Re-run after enabling Pages.
 name: Deploy web game to GitHub Pages
 
 on:
