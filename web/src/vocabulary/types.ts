@@ -6,14 +6,24 @@ export const CATEGORY_IDS = [
 ] as const;
 export type CategoryId = (typeof CATEGORY_IDS)[number];
 
+/** Only these statuses may be accepted as answers by the game. */
+export const VALID_STATUSES = ["curated_candidate", "reassigned", "needs_subcategory_review"] as const;
+export type EntryStatus =
+  | (typeof VALID_STATUSES)[number]
+  | "rejected_fragment"
+  | "rejected_wrong_category"
+  | "rejected_wrong_subcategory";
+
 export interface VocabEntry {
   word: string;
   normalized: string;
   initial_letter: string;
   category_id: CategoryId;
   subcategory_id: string;
-  status: string;
+  status: EntryStatus;
   sources: string[];
+  note?: string;
+  previous_subcategory_id?: string;
 }
 
 export interface VocabFile {

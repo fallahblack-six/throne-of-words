@@ -1,0 +1,1242 @@
+{
+ "changes": [
+  {
+   "word": "lion",
+   "from": "ANIMAL.AQUATIC",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "sea",
+   "from": "ANIMAL.AQUATIC",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "guinea",
+   "from": "ANIMAL.DOMESTIC",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "sea",
+   "from": "ANIMAL.REPTILES_AMPHIBIANS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "tree",
+   "from": "ANIMAL.REPTILES_AMPHIBIANS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "komodo",
+   "from": "ANIMAL.REPTILES_AMPHIBIANS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "dragon",
+   "from": "ANIMAL.REPTILES_AMPHIBIANS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "monitor",
+   "from": "ANIMAL.REPTILES_AMPHIBIANS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "wild",
+   "from": "ANIMAL.WILD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "light",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "pale",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "sky",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "baby",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "powder",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "off",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "lemon",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "blue",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "green",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "pink",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "yellow",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "white",
+   "from": "COLOR.LIGHT",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "dark",
+   "from": "COLOR.DARK",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "forest",
+   "from": "COLOR.DARK",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "midnight",
+   "from": "COLOR.DARK",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "blue",
+   "from": "COLOR.DARK",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "green",
+   "from": "COLOR.DARK",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "red",
+   "from": "COLOR.DARK",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "brown",
+   "from": "COLOR.DARK",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "black",
+   "from": "COLOR.DARK",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "spring",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "stuffed",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "rings",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "sticks",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "wings",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "roll",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "bread",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "mozzarella",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "chicken",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "garlic",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "onion",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "mushroom",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "potato",
+   "from": "FOOD.APPETIZER_SOUP",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "sour",
+   "from": "FOOD.DAIRY",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "cottage",
+   "from": "FOOD.DAIRY",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "ice",
+   "from": "FOOD.DAIRY",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "condensed",
+   "from": "FOOD.DAIRY",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "whipped",
+   "from": "FOOD.DAIRY",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "blue",
+   "from": "FOOD.DAIRY",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "goat",
+   "from": "FOOD.DAIRY",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "ice",
+   "from": "FOOD.DESSERT_SWEETS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "cream",
+   "from": "FOOD.DESSERT_SWEETS",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "hot",
+   "from": "FOOD.FAST_FOOD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "dog",
+   "from": "FOOD.FAST_FOOD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "french",
+   "from": "FOOD.FAST_FOOD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "fried",
+   "from": "FOOD.FAST_FOOD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "and",
+   "from": "FOOD.FAST_FOOD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "rings",
+   "from": "FOOD.FAST_FOOD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "pita",
+   "from": "FOOD.FAST_FOOD",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "chicken",
+   "from": "FOOD.FAST_FOOD",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "fish",
+   "from": "FOOD.FAST_FOOD",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "onion",
+   "from": "FOOD.FAST_FOOD",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "corn",
+   "from": "FOOD.FAST_FOOD",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "pad",
+   "from": "FOOD.INTERNATIONAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "thai",
+   "from": "FOOD.INTERNATIONAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "spring",
+   "from": "FOOD.INTERNATIONAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "roll",
+   "from": "FOOD.INTERNATIONAL",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "ghormeh",
+   "from": "FOOD.IRANIAN",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "mirza",
+   "from": "FOOD.IRANIAN",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "ghasemi",
+   "from": "FOOD.IRANIAN",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "bar",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "energy",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "trail",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "mix",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "kernel",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "seed",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "puff",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "sunflower",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "rice",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "cake",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "tortilla",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "cheese",
+   "from": "FOOD.SNACKS",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "potato",
+   "from": "FOOD.SNACKS",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "pumpkin",
+   "from": "FOOD.SNACKS",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "beef",
+   "from": "FOOD.SNACKS",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "dwarf",
+   "from": "SPACE.SOLAR_SYSTEM",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "ring",
+   "from": "SPACE.SOLAR_SYSTEM",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "solar",
+   "from": "SPACE.SOLAR_SYSTEM",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "system",
+   "from": "SPACE.SOLAR_SYSTEM",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "milky",
+   "from": "SPACE.STARS_CONSTELLATIONS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "way",
+   "from": "SPACE.STARS_CONSTELLATIONS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "north",
+   "from": "SPACE.STARS_CONSTELLATIONS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "big",
+   "from": "SPACE.STARS_CONSTELLATIONS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "dipper",
+   "from": "SPACE.STARS_CONSTELLATIONS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "little",
+   "from": "SPACE.STARS_CONSTELLATIONS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "galaxy",
+   "from": "SPACE.STARS_CONSTELLATIONS",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "nebula",
+   "from": "SPACE.STARS_CONSTELLATIONS",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "milky",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "way",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "whirlpool",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "sombrero",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "pinwheel",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "crab",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "eagle",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "horsehead",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "ring",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "carina",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "black",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "hole",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "orion",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "supernova",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "reassigned",
+   "to": "SPACE.STARS_CONSTELLATIONS"
+  },
+  {
+   "word": "pulsar",
+   "from": "SPACE.GALAXIES_NEBULAE",
+   "status": "reassigned",
+   "to": "SPACE.STARS_CONSTELLATIONS"
+  },
+  {
+   "word": "space",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "station",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "suit",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "launch",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "pad",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "lunar",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "solar",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "panel",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "mars",
+   "from": "SPACE.SPACECRAFT_EQUIPMENT",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "medical",
+   "from": "JOB.MEDICAL_HEALTH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "assistant",
+   "from": "JOB.MEDICAL_HEALTH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "software",
+   "from": "JOB.ENGINEERING_TECH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "web",
+   "from": "JOB.ENGINEERING_TECH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "data",
+   "from": "JOB.ENGINEERING_TECH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "cybersecurity",
+   "from": "JOB.ENGINEERING_TECH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "network",
+   "from": "JOB.ENGINEERING_TECH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "civil",
+   "from": "JOB.ENGINEERING_TECH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "systems",
+   "from": "JOB.ENGINEERING_TECH",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "robot",
+   "from": "JOB.ENGINEERING_TECH",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "laboratory",
+   "from": "JOB.EDUCATION_SCIENCE",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "school",
+   "from": "JOB.EDUCATION_SCIENCE",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "technician",
+   "from": "JOB.EDUCATION_SCIENCE",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "postal",
+   "from": "JOB.PUBLIC_SERVICES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "worker",
+   "from": "JOB.PUBLIC_SERVICES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "social",
+   "from": "JOB.PUBLIC_SERVICES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "customs",
+   "from": "JOB.PUBLIC_SERVICES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "security",
+   "from": "JOB.PUBLIC_SERVICES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "prison",
+   "from": "JOB.PUBLIC_SERVICES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "bus",
+   "from": "JOB.PUBLIC_SERVICES",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "pilot",
+   "from": "JOB.PUBLIC_SERVICES",
+   "status": "needs_subcategory_review",
+   "to": null
+  },
+  {
+   "word": "worker",
+   "from": "JOB.INDUSTRY_PRODUCTION",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "assembly",
+   "from": "JOB.INDUSTRY_PRODUCTION",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "factory",
+   "from": "JOB.INDUSTRY_PRODUCTION",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "warehouse",
+   "from": "JOB.INDUSTRY_PRODUCTION",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "soccer",
+   "from": "JOB.ARTS_SPORTS_ENTERTAINMENT",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "basketball",
+   "from": "JOB.ARTS_SPORTS_ENTERTAINMENT",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "tennis",
+   "from": "JOB.ARTS_SPORTS_ENTERTAINMENT",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "cleaner",
+   "from": "OBJECT.HOUSEHOLD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "washing",
+   "from": "OBJECT.HOUSEHOLD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "machine",
+   "from": "OBJECT.HOUSEHOLD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "air",
+   "from": "OBJECT.HOUSEHOLD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "conditioner",
+   "from": "OBJECT.HOUSEHOLD",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "measure",
+   "from": "OBJECT.TOOLS_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "roller",
+   "from": "OBJECT.TOOLS_EQUIPMENT",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "tape",
+   "from": "OBJECT.TOOLS_EQUIPMENT",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "mobile",
+   "from": "OBJECT.ELECTRONICS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "game",
+   "from": "OBJECT.ELECTRONICS",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "water",
+   "from": "OBJECT.STATIONERY_MISC",
+   "status": "rejected_wrong_category",
+   "to": null
+  },
+  {
+   "word": "stomach",
+   "from": "BODY_PART.EXTERNAL",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "spinal",
+   "from": "BODY_PART.INTERNAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "cord",
+   "from": "BODY_PART.INTERNAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "bus",
+   "from": "PLACE.URBAN_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "stop",
+   "from": "PLACE.URBAN_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "parking",
+   "from": "PLACE.URBAN_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "lot",
+   "from": "PLACE.URBAN_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "fire",
+   "from": "PLACE.BUILDINGS_FACILITIES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "police",
+   "from": "PLACE.BUILDINGS_FACILITIES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "ancient",
+   "from": "PLACE.HISTORICAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "archaeological",
+   "from": "PLACE.HISTORICAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "site",
+   "from": "PLACE.HISTORICAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "old",
+   "from": "PLACE.HISTORICAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "city",
+   "from": "PLACE.HISTORICAL_PLACES",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "town",
+   "from": "PLACE.HISTORICAL_PLACES",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "prayer",
+   "from": "PLACE.RELIGIOUS_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "hall",
+   "from": "PLACE.RELIGIOUS_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "department",
+   "from": "PLACE.COMMERCIAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "gas",
+   "from": "PLACE.COMMERCIAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "petrol",
+   "from": "PLACE.COMMERCIAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "shopping",
+   "from": "PLACE.COMMERCIAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "center",
+   "from": "PLACE.COMMERCIAL_PLACES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "station",
+   "from": "PLACE.COMMERCIAL_PLACES",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "tree",
+   "from": "PLANT.TREES",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "vera",
+   "from": "PLANT.MEDICINAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "lemon",
+   "from": "PLANT.MEDICINAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "balm",
+   "from": "PLANT.MEDICINAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "snake",
+   "from": "PLANT.ORNAMENTAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "plant",
+   "from": "PLANT.ORNAMENTAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "peace",
+   "from": "PLANT.ORNAMENTAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "spider",
+   "from": "PLANT.ORNAMENTAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "rubber",
+   "from": "PLANT.ORNAMENTAL",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "fire",
+   "from": "VEHICLE.LAND",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "police",
+   "from": "VEHICLE.LAND",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "engine",
+   "from": "VEHICLE.LAND",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "go",
+   "from": "VEHICLE.LAND",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "fishing",
+   "from": "VEHICLE.SEA",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "cruise",
+   "from": "VEHICLE.SEA",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "ski",
+   "from": "VEHICLE.SEA",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "jet",
+   "from": "VEHICLE.SEA",
+   "status": "rejected_wrong_subcategory",
+   "to": null
+  },
+  {
+   "word": "hot",
+   "from": "VEHICLE.AIR",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "air",
+   "from": "VEHICLE.AIR",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "balloon",
+   "from": "VEHICLE.AIR",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "fighter",
+   "from": "VEHICLE.AIR",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "passenger",
+   "from": "VEHICLE.AIR",
+   "status": "rejected_fragment",
+   "to": null
+  },
+  {
+   "word": "cargo",
+   "from": "VEHICLE.AIR",
+   "status": "rejected_fragment",
+   "to": null
+  }
+ ],
+ "summary": {
+  "curated_candidate": 1085,
+  "rejected_fragment": 149,
+  "rejected_wrong_subcategory": 33,
+  "needs_subcategory_review": 12,
+  "reassigned": 2,
+  "rejected_wrong_category": 9
+ }
+}

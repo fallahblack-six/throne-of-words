@@ -1,0 +1,531 @@
+{
+ "note": "PROPOSED ONLY - not applied. Full phrases reconstructed from rejected fragment tokens; require owner approval before being added to en.json.",
+ "count": 105,
+ "proposals": [
+  {
+   "category_id": "ANIMAL",
+   "subcategory_id": "DOMESTIC",
+   "word": "guinea pig"
+  },
+  {
+   "category_id": "ANIMAL",
+   "subcategory_id": "REPTILES_AMPHIBIANS",
+   "word": "sea turtle"
+  },
+  {
+   "category_id": "ANIMAL",
+   "subcategory_id": "REPTILES_AMPHIBIANS",
+   "word": "tree frog"
+  },
+  {
+   "category_id": "ANIMAL",
+   "subcategory_id": "REPTILES_AMPHIBIANS",
+   "word": "komodo dragon"
+  },
+  {
+   "category_id": "ANIMAL",
+   "subcategory_id": "REPTILES_AMPHIBIANS",
+   "word": "monitor lizard"
+  },
+  {
+   "category_id": "ANIMAL",
+   "subcategory_id": "WILD",
+   "word": "wild boar"
+  },
+  {
+   "category_id": "COLOR",
+   "subcategory_id": "LIGHT",
+   "word": "sky blue"
+  },
+  {
+   "category_id": "COLOR",
+   "subcategory_id": "LIGHT",
+   "word": "baby blue"
+  },
+  {
+   "category_id": "COLOR",
+   "subcategory_id": "LIGHT",
+   "word": "powder blue"
+  },
+  {
+   "category_id": "COLOR",
+   "subcategory_id": "LIGHT",
+   "word": "lemon yellow"
+  },
+  {
+   "category_id": "COLOR",
+   "subcategory_id": "LIGHT",
+   "word": "off white"
+  },
+  {
+   "category_id": "COLOR",
+   "subcategory_id": "DARK",
+   "word": "forest green"
+  },
+  {
+   "category_id": "COLOR",
+   "subcategory_id": "DARK",
+   "word": "midnight blue"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "FAST_FOOD",
+   "word": "hot dog"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "FAST_FOOD",
+   "word": "french fries"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "FAST_FOOD",
+   "word": "fried chicken"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "FAST_FOOD",
+   "word": "fish and chips"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "FAST_FOOD",
+   "word": "onion rings"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "APPETIZER_SOUP",
+   "word": "spring roll"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "INTERNATIONAL",
+   "word": "pad thai"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "DESSERT_SWEETS",
+   "word": "ice cream"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "DAIRY",
+   "word": "cottage cheese"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "DAIRY",
+   "word": "sour cream"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "DAIRY",
+   "word": "blue cheese"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "DAIRY",
+   "word": "goat cheese"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "DAIRY",
+   "word": "condensed milk"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "DAIRY",
+   "word": "whipped cream"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "IRANIAN",
+   "word": "ghormeh sabzi"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "IRANIAN",
+   "word": "mirza ghasemi"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "SNACKS",
+   "word": "trail mix"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "SNACKS",
+   "word": "energy bar"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "SNACKS",
+   "word": "rice cake"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "SNACKS",
+   "word": "sunflower seed"
+  },
+  {
+   "category_id": "FOOD",
+   "subcategory_id": "SNACKS",
+   "word": "beef jerky"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "SOLAR_SYSTEM",
+   "word": "dwarf planet"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "SOLAR_SYSTEM",
+   "word": "solar system"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "STARS_CONSTELLATIONS",
+   "word": "north star"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "black hole"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "crab nebula"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "eagle nebula"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "horsehead nebula"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "ring nebula"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "carina nebula"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "whirlpool galaxy"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "sombrero galaxy"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "GALAXIES_NEBULAE",
+   "word": "pinwheel galaxy"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "SPACECRAFT_EQUIPMENT",
+   "word": "space station"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "SPACECRAFT_EQUIPMENT",
+   "word": "space suit"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "SPACECRAFT_EQUIPMENT",
+   "word": "launch pad"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "SPACECRAFT_EQUIPMENT",
+   "word": "lunar module"
+  },
+  {
+   "category_id": "SPACE",
+   "subcategory_id": "SPACECRAFT_EQUIPMENT",
+   "word": "solar panel"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "MEDICAL_HEALTH",
+   "word": "medical assistant"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ENGINEERING_TECH",
+   "word": "software engineer"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ENGINEERING_TECH",
+   "word": "web developer"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ENGINEERING_TECH",
+   "word": "data analyst"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ENGINEERING_TECH",
+   "word": "civil engineer"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ENGINEERING_TECH",
+   "word": "network engineer"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ENGINEERING_TECH",
+   "word": "cybersecurity analyst"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ENGINEERING_TECH",
+   "word": "systems analyst"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "EDUCATION_SCIENCE",
+   "word": "laboratory technician"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "PUBLIC_SERVICES",
+   "word": "postal worker"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "PUBLIC_SERVICES",
+   "word": "bus driver"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "PUBLIC_SERVICES",
+   "word": "social worker"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "PUBLIC_SERVICES",
+   "word": "customs officer"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "PUBLIC_SERVICES",
+   "word": "security guard"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "PUBLIC_SERVICES",
+   "word": "prison guard"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "INDUSTRY_PRODUCTION",
+   "word": "warehouse worker"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ARTS_SPORTS_ENTERTAINMENT",
+   "word": "soccer player"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ARTS_SPORTS_ENTERTAINMENT",
+   "word": "basketball player"
+  },
+  {
+   "category_id": "JOB",
+   "subcategory_id": "ARTS_SPORTS_ENTERTAINMENT",
+   "word": "tennis player"
+  },
+  {
+   "category_id": "OBJECT",
+   "subcategory_id": "HOUSEHOLD",
+   "word": "vacuum cleaner"
+  },
+  {
+   "category_id": "OBJECT",
+   "subcategory_id": "HOUSEHOLD",
+   "word": "washing machine"
+  },
+  {
+   "category_id": "OBJECT",
+   "subcategory_id": "HOUSEHOLD",
+   "word": "air conditioner"
+  },
+  {
+   "category_id": "OBJECT",
+   "subcategory_id": "TOOLS_EQUIPMENT",
+   "word": "tape measure"
+  },
+  {
+   "category_id": "OBJECT",
+   "subcategory_id": "TOOLS_EQUIPMENT",
+   "word": "paint roller"
+  },
+  {
+   "category_id": "OBJECT",
+   "subcategory_id": "ELECTRONICS",
+   "word": "mobile phone"
+  },
+  {
+   "category_id": "OBJECT",
+   "subcategory_id": "ELECTRONICS",
+   "word": "game console"
+  },
+  {
+   "category_id": "OBJECT",
+   "subcategory_id": "STATIONERY_MISC",
+   "word": "water bottle"
+  },
+  {
+   "category_id": "BODY_PART",
+   "subcategory_id": "INTERNAL",
+   "word": "spinal cord"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "URBAN_PLACES",
+   "word": "bus stop"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "URBAN_PLACES",
+   "word": "parking lot"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "BUILDINGS_FACILITIES",
+   "word": "fire station"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "BUILDINGS_FACILITIES",
+   "word": "police station"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "HISTORICAL_PLACES",
+   "word": "ancient city"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "HISTORICAL_PLACES",
+   "word": "archaeological site"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "HISTORICAL_PLACES",
+   "word": "old town"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "RELIGIOUS_PLACES",
+   "word": "prayer hall"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "COMMERCIAL_PLACES",
+   "word": "department store"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "COMMERCIAL_PLACES",
+   "word": "gas station"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "COMMERCIAL_PLACES",
+   "word": "petrol station"
+  },
+  {
+   "category_id": "PLACE",
+   "subcategory_id": "COMMERCIAL_PLACES",
+   "word": "shopping center"
+  },
+  {
+   "category_id": "PLANT",
+   "subcategory_id": "MEDICINAL",
+   "word": "aloe vera"
+  },
+  {
+   "category_id": "PLANT",
+   "subcategory_id": "MEDICINAL",
+   "word": "lemon balm"
+  },
+  {
+   "category_id": "PLANT",
+   "subcategory_id": "ORNAMENTAL",
+   "word": "peace lily"
+  },
+  {
+   "category_id": "PLANT",
+   "subcategory_id": "ORNAMENTAL",
+   "word": "spider plant"
+  },
+  {
+   "category_id": "PLANT",
+   "subcategory_id": "ORNAMENTAL",
+   "word": "rubber plant"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "LAND",
+   "word": "fire engine"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "LAND",
+   "word": "police car"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "LAND",
+   "word": "go kart"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "SEA",
+   "word": "fishing boat"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "SEA",
+   "word": "cruise ship"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "SEA",
+   "word": "jet ski"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "AIR",
+   "word": "fighter jet"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "AIR",
+   "word": "passenger plane"
+  },
+  {
+   "category_id": "VEHICLE",
+   "subcategory_id": "AIR",
+   "word": "cargo plane"
+  }
+ ]
+}
