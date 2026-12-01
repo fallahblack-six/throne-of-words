@@ -1,3 +1,4 @@
+# Deploys the web game (web/) to GitHub Pages.
 name: Deploy web game to GitHub Pages
 
 on:
