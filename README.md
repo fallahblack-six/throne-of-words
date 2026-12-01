@@ -11,4 +11,10 @@ Pair of Six Games Studio. Game creator: F.BLACK.
 - `vocabulary/`: JSON word banks (`fa.json`, `en.json`) and `legacy/` (original word list from the prototype, kept as is).
 
 ## Status
-Phase 1 (foundation): done. Build and 6 vocabulary tests pass. Not yet tested in a browser.
+- Phase 1 (foundation): done.
+- English semantic audit: done (see `vocabulary/en_SEMANTIC_AUDIT.md`). Persian unchanged (SHA-256 verified in tests).
+- Phase 2 (main menu, settings, language selection, responsive layout): done. Tested with jsdom, **not yet on a real phone browser**.
+- Turkish and Arabic: pending (no vocabulary, no UI translation); shown as Pending and not selectable.
+- Not built yet (rules need owner specification): Online/Offline modes, Daily, Mini Game, Shop, VIP, Profile, Friends, Rewards, Wheel House, Locked Words.
+
+Run tests: `cd web && npm test`. Build: `npm run build`.

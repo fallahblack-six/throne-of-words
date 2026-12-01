@@ -13,7 +13,7 @@ export async function loadVocabulary(lang: LanguageCode): Promise<VocabFile> {
   const cached = cache.get(lang);
   if (cached) return cached;
   const load = loaders[lang];
-  if (!load || !LANGUAGES[lang].status === "available") {
+  if (!load || LANGUAGES[lang].status !== "available") {
     throw new Error(`No vocabulary available yet for language: ${lang}`);
   }
   const mod = await load();

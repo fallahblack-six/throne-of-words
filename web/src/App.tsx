@@ -1,34 +1,36 @@
-import { useEffect, useState } from "react";
-import { LANGUAGES } from "./vocabulary/languages";
-import { loadVocabulary } from "./vocabulary/loader";
-import type { LanguageCode } from "./vocabulary/types";
+import { useState } from "react";
+import { SettingsProvider, useSettings } from "./state/settings";
+import { BottomNav } from "./ui/components/BottomNav";
+import { TopBar } from "./ui/components/TopBar";
+import { MainMenu } from "./ui/screens/MainMenu";
+import { Placeholder } from "./ui/screens/Placeholder";
+import { Settings } from "./ui/screens/Settings";
+import { PLACEHOLDER_SCREENS, type ScreenId } from "./ui/screens";
+import { useMusic } from "./ui/useMusic";
+import "./ui/styles.css";
 
-export default function App() {
-  const [lang, setLang] = useState<LanguageCode>("fa");
-  const [stats, setStats] = useState<string>("...");
-  const info = LANGUAGES[lang];
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = info.dir;
-    setStats("...");
-    loadVocabulary(lang)
-      .then((v) => setStats(`${v.entries.length} / ${v.statistics.unique_words}`))
-      .catch(() => setStats("-"));
-  }, [lang, info.dir]);
+function Shell() {
+  const [screen, setScreen] = useState<ScreenId>("menu");
+  const { settings } = useSettings();
+  useMusic(settings.music);
 
   return (
-    <main style={{ fontFamily: "system-ui, sans-serif", padding: 24, color: "#fff", background: "#10161f", minHeight: "100vh" }}>
-      <h1>Throne of Words</h1>
-      <p>Pair of Six Games Studio</p>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "16px 0" }}>
-        {Object.values(LANGUAGES).map((l) => (
-          <button key={l.code} onClick={() => setLang(l.code)} disabled={lang === l.code}>
-            {l.name}
-          </button>
-        ))}
-      </div>
-      <p>Vocabulary (entries / unique): {stats}</p>
-    </main>
+    <div className="app">
+      <TopBar go={setScreen} />
+      <main className="content">
+        {screen === "menu" && <MainMenu go={setScreen} />}
+        {screen === "settings" && <Settings go={setScreen} />}
+        {screen in PLACEHOLDER_SCREENS && <Placeholder id={screen as keyof typeof PLACEHOLDER_SCREENS} go={setScreen} />}
+      </main>
+      <BottomNav current={screen} go={setScreen} />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <SettingsProvider>
+      <Shell />
+    </SettingsProvider>
   );
 }
