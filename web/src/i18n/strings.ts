@@ -32,6 +32,19 @@ const en = {
   gems: "Gems",
   trophies: "Trophies",
   loading: "Loading...",
+  playGame: "Play Game",
+  moreGames: "More Games",
+  howToPlay: "How to Play",
+  statistics: "Statistics",
+  achievements: "Achievements",
+  exit: "Exit",
+  playVsBot: "Play vs Bot",
+  joinAdventure: "Join the Adventure!",
+  playWinEnjoy: "Play • Win • Enjoy",
+  loadingTitle: "Loading...",
+  loadingTip: "Tip: Find the right word before time runs out!",
+  loadFailed: "Some files could not be loaded. Continuing anyway...",
+  mainMenu: "Main menu",
 } as const;
 
 export type StringKey = keyof typeof en;
@@ -68,6 +81,19 @@ const fa: Record<StringKey, string> = {
   gems: "جواهر",
   trophies: "جام‌ها",
   loading: "در حال بارگذاری...",
+  playGame: "شروع بازی",
+  moreGames: "بازی‌های بیشتر",
+  howToPlay: "راهنمای بازی",
+  statistics: "آمار",
+  achievements: "دستاوردها",
+  exit: "خروج",
+  playVsBot: "بازی با ربات",
+  joinAdventure: "به ماجراجویی بپیوندید!",
+  playWinEnjoy: "بازی • برد • لذت",
+  loadingTitle: "در حال بارگذاری...",
+  loadingTip: "نکته: قبل از تمام شدن زمان، کلمه درست را پیدا کنید!",
+  loadFailed: "بعضی فایل‌ها بارگذاری نشدند. ادامه می‌دهیم...",
+  mainMenu: "منوی اصلی",
 };
 
 const TABLE: Partial<Record<LanguageCode, Record<StringKey, string>>> = { en, fa };

@@ -1,0 +1,157 @@
+/* PC (wide landscape) stage: a 1672x941 canvas that is scaled to fit; 1 reference px = 0.0598cqw. */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.dk {
+  position: fixed; inset: 0; overflow: hidden; background: #0b0720; color: #fff;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, Tahoma, sans-serif;
+  -webkit-user-select: none; user-select: none;
+}
+/* letterbox filler: the same art, blurred and dimmed, so any window shape looks intentional */
+.dk::before {
+  content: ""; position: absolute; inset: -6%;
+  background: var(--bg) center / cover no-repeat, #1a0f3a;
+  filter: blur(26px) brightness(0.55) saturate(1.1);
+}
+.stage {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(100vw, calc(100vh * 1672 / 941)); width: min(100vw, calc(100dvh * 1672 / 941));
+  aspect-ratio: 1672 / 941; container-type: inline-size; direction: ltr;
+  background: var(--bg) center / 100% 100% no-repeat, linear-gradient(#2a1b5a, #150b33);
+}
+
+/* ---------- ornate buttons ---------- */
+.rbtn {
+  position: absolute; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer;
+  filter: drop-shadow(0 0.35cqw 0.5cqw rgba(0, 0, 0, 0.65));
+  transition: transform 0.14s ease, filter 0.14s ease;
+  opacity: 0; animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--i, 0) * 55ms);
+}
+.rbtn:hover { transform: scale(1.025); filter: drop-shadow(0 0.35cqw 0.5cqw rgba(0, 0, 0, 0.65)) drop-shadow(0 0 0.9cqw rgba(255, 214, 102, 0.8)) brightness(1.12); }
+.rbtn:active { transform: scale(0.985); }
+.rbtn:focus-visible, .tbtn:focus-visible, .join:focus-visible { outline: 0.2cqw solid #fff; outline-offset: 0.25cqw; border-radius: 1.2cqw; }
+
+.rbtn::before, .rbtn::after {               /* pointed gold tips at both ends */
+  content: ""; position: absolute; top: 50%; height: 46%; aspect-ratio: 1; z-index: 0;
+  background: linear-gradient(135deg, #fff3b8, #dba031 55%, #8d5612);
+  border: 0.1cqw solid #fff0b0; box-shadow: 0 0 0.4cqw rgba(0, 0, 0, 0.5), 0 0 0.6cqw rgba(255, 200, 80, 0.5);
+}
+.rbtn::before { left: 0.2%; transform: translateY(-50%) rotate(45deg); }
+.rbtn::after { right: 0.2%; transform: translateY(-50%) rotate(45deg); }
+
+.face {
+  position: absolute; inset: 7% 4%; z-index: 1; display: block; border-radius: 999px;
+  border: 0.36cqw solid transparent;
+  background:
+    linear-gradient(180deg, var(--c1), var(--c2)) padding-box,
+    linear-gradient(180deg, #fff2b0 0%, #e3a93a 40%, #a96a14 60%, #f5d56b 100%) border-box;
+  box-shadow: inset 0 0 0.5cqw rgba(255, 255, 255, 0.35), inset 0 -0.4cqw 0.7cqw rgba(0, 0, 0, 0.4), 0 0 0.7cqw rgba(255, 190, 70, 0.35);
+}
+.face::after { content: ""; position: absolute; left: 6%; right: 6%; top: 6%; height: 42%; border-radius: 999px; background: linear-gradient(rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0)); pointer-events: none; }
+.v-navy { --c1: #2f46a3; --c2: #101c52; }
+.v-blue { --c1: #2d56c9; --c2: #0d2263; }
+.v-purple { --c1: #a03df5; --c2: #4a1090; }
+.v-green { --c1: #38ad26; --c2: #12520d; }
+
+.ico { position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 2; pointer-events: none; filter: drop-shadow(0 0.1cqw 0.15cqw rgba(0, 0, 0, 0.6)); }
+.lbl {
+  position: absolute; top: 50%; transform: translate(-50%, -50%); z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center;
+  font-weight: 800; letter-spacing: 0.01em; white-space: nowrap; line-height: 1.05;
+  text-shadow: 0 0.15cqw 0.3cqw rgba(0, 0, 0, 0.85), 0 0 0.25cqw rgba(0, 0, 0, 0.6);
+}
+.lbl small { font-size: 0.62em; font-weight: 700; color: #ffe9a3; letter-spacing: 0.02em; margin-top: 0.1em; }
+
+.r-room .ico { left: 20%; width: 2.63cqw; }
+.r-room .lbl { left: 62%; font-size: 1.16cqw; }
+.r-play .ico { left: 24.5%; width: 4.67cqw; }
+.r-play .lbl { left: 58%; font-size: 2.63cqw; color: #fff4c6; }
+.r-big .ico { left: 21%; width: 3.35cqw; }
+.r-big .lbl { left: 56%; font-size: 1.95cqw; }
+
+/* ---------- top icon buttons ---------- */
+.tbtn { position: absolute; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center;
+  opacity: 0; animation: rise 0.5s ease forwards; animation-delay: calc(var(--i, 0) * 50ms); transition: transform 0.14s ease, filter 0.14s ease; }
+.tbtn:hover { transform: translateY(-0.2cqw) scale(1.06); filter: drop-shadow(0 0 0.8cqw rgba(255, 214, 102, 0.85)); }
+.tring {
+  width: 4.43cqw; aspect-ratio: 1; border-radius: 50%; border: 0.3cqw solid transparent; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 30%, #5d2c47, #1f0d22 72%) padding-box,
+              linear-gradient(180deg, #fff0a8, #e0a334 45%, #9c5f12 60%, #f4d468) border-box;
+  box-shadow: 0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.55), inset 0 0 0.5cqw rgba(0, 0, 0, 0.7);
+}
+.tring img { width: 2.75cqw; pointer-events: none; }
+.tlabel {
+  margin-top: -0.55cqw; position: relative; padding: 0.1cqw 0.42cqw; border-radius: 0.6cqw; white-space: nowrap;
+  font-size: 0.86cqw; font-weight: 800; color: #ffd45a; background: linear-gradient(#3a1b30, #1b0b1c); border: 0.1cqw solid #a8741d;
+  text-shadow: 0 0.1cqw 0.2cqw #000;
+}
+
+/* ---------- "Join the Adventure" plate ---------- */
+.join {
+  position: absolute; display: flex; align-items: center; justify-content: space-between; gap: 0.6cqw; padding: 0 0.9cqw 0 1.5cqw; color: inherit; font: inherit; cursor: pointer;
+  border: 0.3cqw solid transparent; border-radius: 1.4cqw;
+  background: linear-gradient(180deg, #2c1a52, #120a2c) padding-box, linear-gradient(180deg, #fff0a8, #d9992e 50%, #9c5f12) border-box;
+  box-shadow: 0 0.3cqw 0.7cqw rgba(0, 0, 0, 0.6), 0 0 0.8cqw rgba(255, 200, 80, 0.35);
+  opacity: 0; animation: rise 0.55s ease forwards; animation-delay: calc(var(--i, 0) * 55ms); transition: transform 0.14s ease, filter 0.14s ease;
+}
+.join:hover { transform: scale(1.03); filter: brightness(1.15) drop-shadow(0 0 0.8cqw rgba(255, 214, 102, 0.8)); }
+.join-text { display: flex; flex-direction: column; text-align: start; line-height: 1.15; }
+.join-text b { font-size: 1.3cqw; white-space: nowrap; color: #ffd45a; text-shadow: 0 0.12cqw 0.25cqw #000; }
+.join-text span { font-size: 1.05cqw; white-space: nowrap; color: #fff1c8; }
+.join-arrow { flex: none; width: 2.1cqw; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font-size: 1.1cqw; color: #4a2a00;
+  background: linear-gradient(#ffe58a, #d9992e); box-shadow: 0 0 0.5cqw rgba(255, 200, 80, 0.8); }
+
+/* ---------- sparkles ---------- */
+.dust { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.dust i {
+  position: absolute; left: var(--x); top: var(--y); width: 0.35cqw; aspect-ratio: 1; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, #fff6c0, #ffcc4d 55%, transparent 70%);
+  animation: float var(--d) linear infinite; animation-delay: var(--dl);
+}
+
+/* ---------- loading screen ---------- */
+.dk-loading { opacity: 0; transition: opacity 0.45s ease; }
+.dk-loading.ready { opacity: 1; }
+.dk-loading.leaving { opacity: 0; }
+.glow { position: absolute; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255, 222, 130, 0.6), rgba(255, 190, 80, 0.15) 45%, transparent 70%); animation: pulse 2.8s ease-in-out infinite; }
+.l-title {
+  position: absolute; display: grid; place-items: center; font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 800; font-size: 3.7cqw; letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fff6c8 0%, #ffd45a 50%, #d8892a 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0.15cqw 0.2cqw rgba(60, 20, 0, 0.9)) drop-shadow(0 0 0.8cqw rgba(255, 190, 70, 0.55)); white-space: nowrap;
+}
+.lbar { position: absolute; filter: drop-shadow(0 0.3cqw 0.6cqw rgba(0, 0, 0, 0.6)); }
+.lbar-frame { position: absolute; inset: 6% 0; border-radius: 999px; border: 0.4cqw solid transparent;
+  background: linear-gradient(180deg, #2a1240, #0f0519) padding-box, linear-gradient(180deg, #fff0a8, #e0a334 45%, #9c5f12 60%, #f4d468) border-box;
+  box-shadow: 0 0 1cqw rgba(255, 190, 70, 0.4), inset 0 0 0.6cqw #000; }
+.lbar-track { position: absolute; left: 3%; right: 3%; top: 27%; bottom: 27%; border-radius: 999px; overflow: hidden; background: #10031a; box-shadow: inset 0 0.2cqw 0.5cqw #000; }
+.lbar-fill { position: relative; height: 100%; border-radius: 999px; overflow: hidden; transition: width 0.45s ease-out;
+  background: linear-gradient(180deg, #e08cff, #a233f2 45%, #5a12b8); box-shadow: 0 0 1.1cqw rgba(190, 90, 255, 0.85); }
+.lbar-fill::after { content: ""; position: absolute; top: 0; bottom: 0; width: 22%; left: -30%; animation: shimmer 1.7s linear infinite;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent); }
+.lbar-medal { position: absolute; left: 50%; top: 50%; width: 8.4cqw; height: 5.3cqw; translate: -50% -50%; display: grid; place-items: center;
+  clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0 50%); background: linear-gradient(180deg, #fff0a8, #d9992e 55%, #8d5612); }
+.lbar-medal span { display: grid; place-items: center; width: 92%; height: 86%; font-weight: 800; font-size: 2.1cqw; color: #fff1c8; text-shadow: 0 0.12cqw 0.25cqw #000;
+  clip-path: polygon(15% 0, 85% 0, 100% 50%, 85% 100%, 15% 100%, 0 50%); background: radial-gradient(circle at 50% 30%, #6a1fb8, #25083f 75%); }
+.l-tip { position: absolute; display: flex; align-items: center; justify-content: center; gap: 0.8cqw; font-size: 1.44cqw; color: #fff1c8; text-shadow: 0 0.12cqw 0.25cqw #000; white-space: nowrap; }
+.l-tip svg { width: 2.1cqw; fill: #ffd45a; filter: drop-shadow(0 0 0.5cqw rgba(255, 200, 80, 0.8)); }
+.l-fail { position: absolute; left: 0; right: 0; top: 96.5%; text-align: center; font-size: 1.15cqw; color: #ffb877; text-shadow: 0 0.1cqw 0.2cqw #000; }
+
+/* when the new menu is replaced by an old-style panel on PC, keep the art behind it */
+.app-desktop { max-width: 640px; }
+
+@keyframes rise { from { opacity: 0; translate: 0 1.2cqw; } to { opacity: 1; translate: 0 0; } }
+@keyframes float { 0% { opacity: 0; transform: translate(0, 0); } 20% { opacity: 0.9; } 100% { opacity: 0; transform: translate(var(--dx), -7cqw); } }
+@keyframes pulse { 0%, 100% { opacity: 0.45; transform: scale(0.96); } 50% { opacity: 0.95; transform: scale(1.04); } }
+@keyframes shimmer { to { left: 120%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rbtn, .tbtn, .join { opacity: 1; animation: none; }
+  .dust i, .glow, .lbar-fill::after { animation: none; }
+  .dust i { opacity: 0; }
+}
+
+/* Persian / RTL text is wider: keep it clear of the icons and the arrow */
+.r-big .lbl[dir="rtl"] { left: 57%; font-size: 1.8cqw; }
+.r-play .lbl[dir="rtl"] { font-size: 2.4cqw; }
+.r-room .lbl[dir="rtl"] { font-size: 1.1cqw; }
+.join-text[dir="rtl"] b { font-size: 1.1cqw; }
+.join-text[dir="rtl"] span { font-size: 0.95cqw; }

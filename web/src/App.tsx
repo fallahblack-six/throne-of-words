@@ -2,6 +2,9 @@ import { useState } from "react";
 import { SettingsProvider, useSettings } from "./state/settings";
 import { BottomNav } from "./ui/components/BottomNav";
 import { TopBar } from "./ui/components/TopBar";
+import { DesktopMenu } from "./ui/desktop/DesktopMenu";
+import { LoadingScreen } from "./ui/desktop/LoadingScreen";
+import { useDesktop } from "./ui/desktop/useDesktop";
 import { MainMenu } from "./ui/screens/MainMenu";
 import { Placeholder } from "./ui/screens/Placeholder";
 import { Settings } from "./ui/screens/Settings";
@@ -11,11 +14,17 @@ import "./ui/styles.css";
 
 function Shell() {
   const [screen, setScreen] = useState<ScreenId>("menu");
+  const [booted, setBooted] = useState(false);
   const { settings } = useSettings();
+  const desktop = useDesktop();
   useMusic(settings.music);
 
+  // PC (wide landscape): loading screen first, then the new stage menu. Phones keep the existing layout.
+  if (desktop && !booted) return <LoadingScreen onDone={() => setBooted(true)} />;
+  if (desktop && screen === "menu") return <DesktopMenu go={setScreen} />;
+
   return (
-    <div className="app">
+    <div className={`app${desktop ? " app-desktop" : ""}`}>
       <TopBar go={setScreen} />
       <main className="content">
         {screen === "menu" && <MainMenu go={setScreen} />}

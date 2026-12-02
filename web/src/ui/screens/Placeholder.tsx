@@ -9,7 +9,7 @@ export function Placeholder({ id, go }: { id: Exclude<ScreenId, "menu" | "settin
       <h2>{t(info.title)}</h2>
       <p>{t("notBuilt")}</p>
       <p className="muted">{t("needsSpec")}</p>
-      <p className="muted">{t("plannedIn")}: {t("phase")} {info.phase}</p>
+      {info.phase !== null && <p className="muted">{t("plannedIn")}: {t("phase")} {info.phase}</p>}
       <button className="btn" onClick={() => go("menu")}>{t("back")}</button>
     </section>
   );
