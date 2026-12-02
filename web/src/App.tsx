@@ -8,12 +8,13 @@ import { useDesktop } from "./ui/desktop/useDesktop";
 import { MainMenu } from "./ui/screens/MainMenu";
 import { Placeholder } from "./ui/screens/Placeholder";
 import { Settings } from "./ui/screens/Settings";
-import { PLACEHOLDER_SCREENS, type ScreenId } from "./ui/screens";
+import { PLACEHOLDER_SCREENS } from "./ui/screens";
 import { useMusic } from "./ui/useMusic";
+import { useRoute } from "./ui/useRoute";
 import "./ui/styles.css";
 
 function Shell() {
-  const [screen, setScreen] = useState<ScreenId>("menu");
+  const [screen, setScreen] = useRoute();
   const [booted, setBooted] = useState(false);
   const { settings } = useSettings();
   const desktop = useDesktop();

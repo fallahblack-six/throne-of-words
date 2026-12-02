@@ -4,12 +4,13 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import App from "../../App";
 import { runPreload, TIMING } from "./preload";
 import { REF_H, REF_W, ROOM_RECTS, pos } from "./layout";
-import { ROOMS } from "./DesktopMenu";
+import { ROOMS } from "../screens";
 
 let failUrls: string[] = [];
 
 beforeEach(() => {
   localStorage.clear();
+  window.history.replaceState(null, "", "/");
   failUrls = [];
   Object.assign(TIMING, { minShowMs: 0, holdMs: 0, failedHoldMs: 0, fadeMs: 0, resourceTimeoutMs: 800, totalTimeoutMs: 2000 });
   // PC: wide landscape
@@ -65,49 +66,49 @@ describe("PC loading screen", () => {
   });
 });
 
+const NAMES = ["Offline", "Online 2 Players", "Cup", "Themed", "Random", "Penalty", "Duel", "Private Room", "Daily Game", "World Cup"];
+
 describe("PC main menu", () => {
   const openMenu = async () => {
     render(<App />);
     await waitFor(() => expect(screen.getByTestId("desktop-menu")).toBeTruthy(), { timeout: 4000 });
   };
+  const rooms = () => Array.from(screen.getByTestId("desktop-menu").querySelectorAll(".hot-room")) as HTMLElement[];
 
-  it("has all 8 rooms in the approved order with real, clickable buttons", async () => {
+  it("has exactly the 10 approved rooms in the approved order", async () => {
     await openMenu();
-    const names = ["Online Race", "Offline Mode", "Daily Challenge", "Daily Mini Game", "Wheel House", "Rewards", "Locked Words", "VIP"];
-    expect(ROOMS.length).toBe(8);
-    const menu = screen.getByTestId("desktop-menu");
-    const labels = Array.from(menu.querySelectorAll(".r-room")).map((b) => b.textContent);
-    names.forEach((n, i) => expect(labels[i]).toContain(n));
-    expect(labels[1]).toContain("Play vs Bot");
+    expect(ROOMS.length).toBe(10);
+    const labels = rooms().map((b) => b.getAttribute("aria-label"));
+    NAMES.forEach((n, i) => expect(labels[i]).toContain(n));
+    expect(labels[0]).toContain("Play vs Bot");
   });
 
-  it("has Play Game, Online Race, More Games, How to Play and the 5 top buttons", async () => {
+  it("has the 4 shortcuts + Exit, Join the Adventure, How to Play and the slogan", async () => {
     await openMenu();
-    for (const n of ["Play Game", "More Games", "How to Play", "Language", "Settings", "Statistics", "Achievements", "Exit"]) {
+    for (const n of ["Language", "Settings", "Statistics", "Achievements", "Exit", "Join the Adventure", "How to Play"]) {
       expect(screen.getAllByRole("button", { name: new RegExp(n) }).length, n).toBeGreaterThan(0);
     }
-    expect(screen.getAllByRole("button", { name: /Online Race/ }).length).toBe(2); // room 1 + bottom button, as in the design
+    expect(screen.getByText("Life is a game full of excitement. Play well and enjoy it before Game Over!")).toBeTruthy();
     expect(screen.getByRole("heading", { name: "Throne of Words" })).toBeTruthy();
   });
 
-  it("Offline Mode opens an honest placeholder (bot logic is not built)", async () => {
+  it("every room opens its own page with its own address and an honest placeholder", async () => {
     await openMenu();
-    fireEvent.click(screen.getByRole("button", { name: /Offline Mode/ }));
-    expect(screen.getByText("This section is not built yet.")).toBeTruthy();
-    expect(screen.getByText(/Planned for: Phase 3/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Back" }));
-    expect(screen.getByTestId("desktop-menu")).toBeTruthy();
+    const ids = ROOMS.map((r) => r.id);
+    for (let i = 0; i < 10; i++) {
+      fireEvent.click(rooms()[i]);
+      expect(window.location.hash).toBe(`#/${ids[i]}`);
+      expect(screen.getByRole("region", { name: NAMES[i] }), NAMES[i]).toBeTruthy();
+      expect(screen.getByText("This section is not built yet.")).toBeTruthy();
+      fireEvent.click(screen.getByRole("button", { name: "Back" }));
+      expect(window.location.hash).toBe("");
+    }
   });
 
-  it("every room routes to its own section", async () => {
-    await openMenu();
-    const expected = ["Online Race", "Offline Mode", "Daily Challenge", "Daily Mini Game", "Wheel House", "Rewards", "Locked Words", "VIP"];
-    for (let i = 0; i < 8; i++) {
-      const btn = screen.getByTestId("desktop-menu").querySelectorAll(".r-room")[i] as HTMLElement;
-      fireEvent.click(btn);
-      expect(screen.getByRole("region", { name: expected[i] }), expected[i]).toBeTruthy();
-      fireEvent.click(screen.getByRole("button", { name: "Back" }));
-    }
+  it("opening a room address directly shows that room", async () => {
+    window.history.replaceState(null, "", "/#/cup");
+    render(<App />);
+    await waitFor(() => expect(screen.getByRole("region", { name: "Cup" })).toBeTruthy(), { timeout: 4000 });
   });
 
   it("top Settings button opens settings; Persian works and Turkish/Arabic stay pending", async () => {
@@ -118,13 +119,14 @@ describe("PC main menu", () => {
     fireEvent.click(document.querySelector('button[data-lang="fa"]')!);
     expect(document.documentElement.dir).toBe("rtl");
     fireEvent.click(screen.getByRole("button", { name: "بازگشت" }));
-    expect(screen.getByRole("button", { name: /شروع بازی/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: /خروج/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /دوئل/ })).toBeTruthy();
   });
 });
 
 describe("layout geometry", () => {
   it("room rectangles are inside the reference image and do not overlap", () => {
+    expect(ROOM_RECTS.length).toBe(10);
     for (const r of ROOM_RECTS) {
       expect(r.x0).toBeGreaterThanOrEqual(0); expect(r.x1).toBeLessThanOrEqual(REF_W);
       expect(r.y0).toBeGreaterThanOrEqual(0); expect(r.y1).toBeLessThanOrEqual(REF_H);

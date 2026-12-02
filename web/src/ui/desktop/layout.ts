@@ -14,22 +14,18 @@ export function pos(r: Rect) {
   };
 }
 
-export const PLAY: Rect = { x0: 592, y0: 290, x1: 1078, y1: 386 };
+/** Menu hotspots over the approved art (menu-reference-v2). Rooms are row by row: left, right. */
+const ROW_Y: [number, number][] = [[335, 425], [428, 515], [518, 603], [608, 692], [697, 783]];
+export const ROOM_RECTS: Rect[] = ROW_Y.flatMap(([y0, y1]) => [
+  { x0: 470, y0, x1: 830, y1 },
+  { x0: 842, y0, x1: 1200, y1 },
+]);
+export const JOIN: Rect = { x0: 18, y0: 800, x1: 497, y1: 893 };
+export const HOW: Rect = { x0: 700, y0: 868, x1: 970, y1: 904 };
+export const SLOGAN: Rect = { x0: 560, y0: 908, x1: 1110, y1: 938 };
 
-/** Room order and positions follow the reference (Game Room 1..8). */
-export const ROOM_RECTS: Rect[] = [
-  { x0: 546, y0: 392, x1: 830, y1: 450 }, { x0: 838, y0: 392, x1: 1124, y1: 450 },
-  { x0: 546, y0: 456, x1: 830, y1: 514 }, { x0: 838, y0: 456, x1: 1124, y1: 514 },
-  { x0: 546, y0: 520, x1: 830, y1: 578 }, { x0: 838, y0: 520, x1: 1124, y1: 578 },
-  { x0: 546, y0: 584, x1: 830, y1: 642 }, { x0: 838, y0: 584, x1: 1124, y1: 642 },
-];
-export const ONLINE: Rect = { x0: 598, y0: 654, x1: 1076, y1: 722 };
-export const MORE: Rect = { x0: 598, y0: 726, x1: 1076, y1: 792 };
-export const HOW: Rect = { x0: 598, y0: 796, x1: 1076, y1: 868 };
-export const JOIN: Rect = { x0: 180, y0: 805, x1: 497, y1: 893 };
-
-export const TOP_CENTERS = [1204, 1301, 1399, 1496, 1593];
-export const topRect = (cx: number): Rect => ({ x0: cx - 46, y0: 16, x1: cx + 46, y1: 108 });
+export const TOP_CENTERS = [1194, 1292, 1390, 1489, 1587];
+export const topRect = (cx: number): Rect => ({ x0: cx - 48, y0: 18, x1: cx + 48, y1: 106 });
 
 export const LOAD_TITLE = { cx: 843, cy: 700 };
 export const LOAD_BAR: Rect = { x0: 330, y0: 745, x1: 1342, y1: 832 };

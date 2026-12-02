@@ -77,3 +77,16 @@ button:disabled { cursor: not-allowed; }
   body { background: #0a0e14; }
   .app { height: 100dvh; box-shadow: 0 0 40px rgba(0,0,0,.6); }
 }
+
+/* ---------- mobile menu: shortcuts + 10 rooms in 2 columns x 5 rows ---------- */
+.shortcuts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; }
+.rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.room {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; padding: 8px 6px;
+  font-weight: 800; font-size: 1rem; color: #ffe9a8; text-align: center; text-shadow: 0 2px 3px #000;
+  background: linear-gradient(#8a35e0, #3a0f78); border: 2px solid #f0c24a; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,.45);
+}
+.room small { font-size: .72rem; font-weight: 600; color: #fff; }
+.room:active { transform: scale(.97); }
+.menu-bottom { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.slogan-m { margin: 0; text-align: center; font-size: .85rem; color: var(--muted); }

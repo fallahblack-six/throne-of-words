@@ -7,17 +7,10 @@ import { BOOK_GLOW, LOAD_BAR, LOAD_TIP, LOAD_TITLE, pos, REF_H, REF_W } from "./
 import { runPreload, TIMING, type Resource } from "./preload";
 import "./desktop.css";
 
-const SPRITES = [
-  "icon-crown", "icon-rook", "icon-diamond", "icon-cards", "icon-star", "icon-dice", "icon-trophy", "icon-puzzle",
-  "icon-swords", "icon-flags", "icon-gamepad", "icon-book",
-  "top-language", "top-settings", "top-stats", "top-achievements", "top-exit",
-];
-
 /** Everything the menu needs before it is shown. Weights only decide how much each item moves the bar. */
 export function desktopResources(lang: Parameters<typeof loadVocabulary>[0]): Resource[] {
   return [
     { id: "menu-bg", weight: 40, load: () => loadImage(deskImg("menu-bg")) },
-    ...SPRITES.map((n) => ({ id: n, weight: 2, load: () => loadImage(deskImg(n)) })),
     { id: `vocabulary-${lang}`, weight: 26, load: () => loadVocabulary(lang) },
   ];
 }

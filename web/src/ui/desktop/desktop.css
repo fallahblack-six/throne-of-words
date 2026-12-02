@@ -155,3 +155,18 @@
 .r-room .lbl[dir="rtl"] { font-size: 1.1cqw; }
 .join-text[dir="rtl"] b { font-size: 1.1cqw; }
 .join-text[dir="rtl"] span { font-size: 0.95cqw; }
+
+/* ---------- hotspots over the approved art ---------- */
+.hot { position: absolute; padding: 0; border: 0; background: transparent; cursor: pointer; border-radius: 3cqw; transition: box-shadow 0.14s ease, background 0.14s ease; }
+.hot:hover { background: rgba(255, 214, 102, 0.14); box-shadow: 0 0 1.4cqw rgba(255, 214, 102, 0.85); }
+.hot:active { background: rgba(255, 214, 102, 0.26); }
+.hot:focus-visible, .pill-how:focus-visible { outline: 0.2cqw solid #fff; outline-offset: 0.2cqw; }
+.hot-top { border-radius: 50%; }
+.hot-join { border-radius: 2.4cqw; }
+.pill-how {
+  position: absolute; padding: 0; cursor: pointer; color: #ffe9a8; font: 800 1.3cqw/1 "Trebuchet MS", "Segoe UI", system-ui, Tahoma, sans-serif;
+  background: linear-gradient(#7a2fd1, #3a0f78); border: 0.16cqw solid #f0c24a; border-radius: 999px;
+  text-shadow: 0 0.12cqw 0.25cqw #000; box-shadow: 0 0.25cqw 0.5cqw rgba(0, 0, 0, 0.5);
+}
+.pill-how:hover { filter: brightness(1.15); }
+.slogan { position: absolute; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font: 700 1.05cqw/1.1 "Trebuchet MS", "Segoe UI", system-ui, Tahoma, sans-serif; text-shadow: 0 0.1cqw 0.3cqw #000, 0 0 0.5cqw #000; pointer-events: none; }

@@ -1,30 +1,54 @@
 import type { StringKey } from "../i18n/strings";
 
+/** The 10 approved rooms. Order is final (row by row in the 2-column menu) and must not change. */
+export const ROOMS = [
+  { id: "offline", label: "roomOffline", sub: "playVsBot" },
+  { id: "online", label: "roomOnline" },
+  { id: "cup", label: "roomCup" },
+  { id: "themed", label: "roomThemed" },
+  { id: "random", label: "roomRandom" },
+  { id: "penalty", label: "roomPenalty" },
+  { id: "duel", label: "roomDuel" },
+  { id: "private", label: "roomPrivate" },
+  { id: "daily", label: "roomDaily" },
+  { id: "worldcup", label: "roomWorldCup" },
+] as const satisfies readonly { id: string; label: StringKey; sub?: StringKey }[];
+
+export type RoomId = (typeof ROOMS)[number]["id"];
+
 export type ScreenId =
-  | "menu" | "settings" | "online" | "offline" | "daily" | "minigame"
-  | "shop" | "vip" | "profile" | "friends" | "rewards" | "wheel" | "locked"
-  | "playgame" | "moregames" | "howto" | "stats" | "achievements" | "exit";
+  | "menu" | "settings" | RoomId
+  | "shop" | "friends" | "profile" | "howto" | "stats" | "achievements" | "exit";
 
 /**
- * Sections whose rules are not specified yet: shown as placeholders.
+ * Screens whose rules are not specified yet: shown as honest placeholders (no fake gameplay).
  * `phase` is the planned development phase, or null when it has not been planned yet.
  */
 export const PLACEHOLDER_SCREENS: Record<Exclude<ScreenId, "menu" | "settings">, { title: StringKey; phase: number | null }> = {
-  offline: { title: "offlineMode", phase: 3 },
-  online: { title: "onlineRace", phase: 5 },
-  daily: { title: "dailyChallenge", phase: 6 },
-  minigame: { title: "dailyMiniGame", phase: 6 },
+  offline: { title: "roomOffline", phase: null },
+  online: { title: "roomOnline", phase: null },
+  cup: { title: "roomCup", phase: null },
+  themed: { title: "roomThemed", phase: null },
+  random: { title: "roomRandom", phase: null },
+  penalty: { title: "roomPenalty", phase: null },
+  duel: { title: "roomDuel", phase: null },
+  private: { title: "roomPrivate", phase: null },
+  daily: { title: "roomDaily", phase: null },
+  worldcup: { title: "roomWorldCup", phase: null },
   shop: { title: "shop", phase: 6 },
-  vip: { title: "vip", phase: 6 },
-  profile: { title: "profile", phase: 6 },
   friends: { title: "friends", phase: 6 },
-  rewards: { title: "rewards", phase: 6 },
-  wheel: { title: "wheelHouse", phase: 6 },
-  locked: { title: "lockedWords", phase: 6 },
-  playgame: { title: "playGame", phase: 3 },
-  moregames: { title: "moreGames", phase: null },
+  profile: { title: "profile", phase: 6 },
   howto: { title: "howToPlay", phase: null },
   stats: { title: "statistics", phase: null },
   achievements: { title: "achievements", phase: null },
   exit: { title: "exit", phase: null },
 };
+
+const IDS = new Set<string>(["menu", "settings", ...Object.keys(PLACEHOLDER_SCREENS)]);
+
+/** Each screen has its own address: #/cup, #/duel, #/settings ... (works on GitHub Pages, back button included). */
+export const screenFromHash = (hash: string): ScreenId => {
+  const id = hash.replace(/^#\/?/, "");
+  return (IDS.has(id) && id !== "menu" ? id : "menu") as ScreenId;
+};
+export const hashFor = (s: ScreenId): string => (s === "menu" ? "" : `#/${s}`);

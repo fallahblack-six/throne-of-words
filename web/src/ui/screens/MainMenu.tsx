@@ -1,42 +1,37 @@
 import type { StringKey } from "../../i18n/strings";
 import { useSettings } from "../../state/settings";
 import { img } from "../assets";
-import type { ScreenId } from "../screens";
+import { ROOMS, type ScreenId } from "../screens";
 
-const TILES: { id: ScreenId; art: string; label: StringKey; cls: string }[] = [
-  { id: "online", art: "tOnline", label: "onlineRace", cls: "tile-online" },
-  { id: "offline", art: "tOffline", label: "offlineMode", cls: "tile-offline" },
-  { id: "daily", art: "tDaily", label: "dailyChallenge", cls: "tile-daily" },
-];
-
-const SECONDARY: { id: ScreenId; label: StringKey; icon?: string }[] = [
-  { id: "minigame", label: "dailyMiniGame" },
-  { id: "wheel", label: "wheelHouse" },
-  { id: "rewards", label: "rewards" },
-  { id: "locked", label: "lockedWords" },
-  { id: "vip", label: "vip", icon: "vipG" },
+const SHORTCUTS: { id: ScreenId; label: StringKey }[] = [
+  { id: "settings", label: "language" },
+  { id: "settings", label: "settings" },
+  { id: "stats", label: "statistics" },
+  { id: "achievements", label: "achievements" },
 ];
 
 export function MainMenu({ go }: { go: (s: ScreenId) => void }) {
   const { t } = useSettings();
   return (
     <section className="menu" aria-label="Main menu">
+      <div className="shortcuts">
+        {SHORTCUTS.map((x) => (
+          <button key={x.label} className="chip" onClick={() => go(x.id)}>{t(x.label)}</button>
+        ))}
+      </div>
       <img className="logo" src={img("logo")} alt="Throne of Words" />
-      <div className="tiles">
-        {TILES.map((x) => (
-          <button key={x.id} className={`tile ${x.cls}`} onClick={() => go(x.id)}>
-            <img src={img(x.art)} alt="" />
-            <span className="tile-label">{t(x.label)}</span>
+      <div className="rooms">
+        {ROOMS.map((r) => (
+          <button key={r.id} className="room" data-room={r.id} onClick={() => go(r.id)}>
+            <span>{t(r.label)}</span>
+            {"sub" in r && <small>{t(r.sub)}</small>}
           </button>
         ))}
       </div>
-      <div className="secondary">
-        {SECONDARY.map((x) => (
-          <button key={x.id} className="chip" onClick={() => go(x.id)}>
-            {x.icon && <img src={img(x.icon)} alt="" />}
-            {t(x.label)}
-          </button>
-        ))}
+      <div className="menu-bottom">
+        <button className="btn" onClick={() => go("offline")}>{t("joinAdventure")}</button>
+        <button className="chip" onClick={() => go("howto")}>{t("howToPlay")}</button>
+        <p className="slogan-m">{t("slogan")}</p>
       </div>
     </section>
   );

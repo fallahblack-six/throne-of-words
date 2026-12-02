@@ -5,17 +5,22 @@ import App from "./App";
 
 beforeEach(() => {
   localStorage.clear();
+  window.history.replaceState(null, "", "/");
   window.HTMLMediaElement.prototype.play = vi.fn(() => Promise.resolve());
   window.HTMLMediaElement.prototype.pause = vi.fn();
 });
 afterEach(cleanup);
 
 describe("main menu", () => {
-  it("shows the logo, the three main modes and the secondary entries", () => {
+  it("shows the logo, the shortcuts and the 10 rooms in the approved order", () => {
     render(<App />);
     expect(screen.getByAltText("Throne of Words")).toBeTruthy();
-    for (const name of ["Online Race", "Offline Mode", "Daily Challenge", "Daily Mini Game", "Wheel House", "Rewards", "Locked Words", "VIP"]) {
-      expect(screen.getByRole("button", { name: new RegExp(name) }), name).toBeTruthy();
+    const names = ["Offline", "Online 2 Players", "Cup", "Themed", "Random", "Penalty", "Duel", "Private Room", "Daily Game", "World Cup"];
+    const rooms = Array.from(document.querySelectorAll(".rooms .room")).map((b) => b.textContent ?? "");
+    expect(rooms.length).toBe(10);
+    names.forEach((n, i) => expect(rooms[i], n).toContain(n));
+    for (const n of ["Language", "Settings", "Statistics", "Achievements", "Join the Adventure", "How to Play"]) {
+      expect(screen.getAllByRole("button", { name: new RegExp(n) }).length, n).toBeGreaterThan(0);
     }
   });
   it("shows placeholder currency values of 0 (no invented economy)", () => {
@@ -26,9 +31,9 @@ describe("main menu", () => {
   });
   it("unspecified sections open an honest placeholder, not a fake game", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: /Online Race/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Online 2 Players/ }));
+    expect(window.location.hash).toBe("#/online");
     expect(screen.getByText("This section is not built yet.")).toBeTruthy();
-    expect(screen.getByText(/Planned for: Phase 5/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     expect(screen.getByAltText("Throne of Words")).toBeTruthy();
   });
