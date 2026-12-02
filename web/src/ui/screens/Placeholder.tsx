@@ -1,7 +1,7 @@
 import { useSettings } from "../../state/settings";
 import { PLACEHOLDER_SCREENS, type ScreenId } from "../screens";
 
-export function Placeholder({ id, go }: { id: Exclude<ScreenId, "menu" | "settings">; go: (s: ScreenId) => void }) {
+export function Placeholder({ id, go }: { id: Exclude<ScreenId, "menu" | "settings" | "language">; go: (s: ScreenId) => void }) {
   const { t } = useSettings();
   const info = PLACEHOLDER_SCREENS[id];
   return (

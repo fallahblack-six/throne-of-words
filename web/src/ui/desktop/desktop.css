@@ -169,4 +169,4 @@
   text-shadow: 0 0.12cqw 0.25cqw #000; box-shadow: 0 0.25cqw 0.5cqw rgba(0, 0, 0, 0.5);
 }
 .pill-how:hover { filter: brightness(1.15); }
-.slogan { position: absolute; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; font: 700 1.05cqw/1.1 "Trebuchet MS", "Segoe UI", system-ui, Tahoma, sans-serif; text-shadow: 0 0.1cqw 0.3cqw #000, 0 0 0.5cqw #000; pointer-events: none; }
+.slogan { position: absolute; margin: 0; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; white-space: nowrap; font: 700 0.95cqw/1.1 "Trebuchet MS", "Segoe UI", system-ui, Tahoma, sans-serif; text-shadow: 0 0.1cqw 0.3cqw #000, 0 0 0.5cqw #000; pointer-events: none; }

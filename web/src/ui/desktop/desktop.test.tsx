@@ -111,9 +111,20 @@ describe("PC main menu", () => {
     await waitFor(() => expect(screen.getByRole("region", { name: "Cup" })).toBeTruthy(), { timeout: 4000 });
   });
 
-  it("top Settings button opens settings; Persian works and Turkish/Arabic stay pending", async () => {
+  it("Language button opens the language picker directly (not Settings); Settings is separate", async () => {
     await openMenu();
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(screen.getByRole("region", { name: "Settings" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    fireEvent.click(screen.getByRole("button", { name: "Language" }));
+    expect(window.location.hash).toBe("#/language");
+    expect(screen.getByRole("region", { name: "Language" })).toBeTruthy();
+    expect(screen.queryByRole("switch")).toBeNull();
+  });
+
+  it("Persian works from the language picker and Turkish/Arabic stay pending", async () => {
+    await openMenu();
+    fireEvent.click(screen.getByRole("button", { name: "Language" }));
     expect(document.querySelector('button[data-lang="tr"]')).toHaveProperty("disabled", true);
     expect(document.querySelector('button[data-lang="ar"]')).toHaveProperty("disabled", true);
     fireEvent.click(document.querySelector('button[data-lang="fa"]')!);

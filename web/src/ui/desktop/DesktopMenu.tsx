@@ -9,7 +9,7 @@ import { HOW, JOIN, pos, ROOM_RECTS, SLOGAN, TOP_CENTERS, topRect } from "./layo
 import "./desktop.css";
 
 const TOP: { id: ScreenId; label: StringKey }[] = [
-  { id: "settings", label: "language" },
+  { id: "language", label: "language" },
   { id: "settings", label: "settings" },
   { id: "stats", label: "statistics" },
   { id: "achievements", label: "achievements" },

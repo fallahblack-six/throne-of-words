@@ -7,6 +7,7 @@ import { LoadingScreen } from "./ui/desktop/LoadingScreen";
 import { useDesktop } from "./ui/desktop/useDesktop";
 import { MainMenu } from "./ui/screens/MainMenu";
 import { Placeholder } from "./ui/screens/Placeholder";
+import { Language } from "./ui/screens/Language";
 import { Settings } from "./ui/screens/Settings";
 import { PLACEHOLDER_SCREENS } from "./ui/screens";
 import { useMusic } from "./ui/useMusic";
@@ -24,12 +25,15 @@ function Shell() {
   if (desktop && !booted) return <LoadingScreen onDone={() => setBooted(true)} />;
   if (desktop && screen === "menu") return <DesktopMenu go={setScreen} />;
 
+  // Phone main menu: full-screen approved royal art, no legacy top bar / bottom bar.
+  if (screen === "menu") return <MainMenu go={setScreen} />;
+
   return (
     <div className={`app${desktop ? " app-desktop" : ""}`}>
       <TopBar go={setScreen} />
       <main className="content">
-        {screen === "menu" && <MainMenu go={setScreen} />}
         {screen === "settings" && <Settings go={setScreen} />}
+        {screen === "language" && <Language go={setScreen} />}
         {screen in PLACEHOLDER_SCREENS && <Placeholder id={screen as keyof typeof PLACEHOLDER_SCREENS} go={setScreen} />}
       </main>
       <BottomNav current={screen} go={setScreen} />

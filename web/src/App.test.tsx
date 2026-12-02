@@ -14,9 +14,9 @@ afterEach(cleanup);
 describe("main menu", () => {
   it("shows the logo, the shortcuts and the 10 rooms in the approved order", () => {
     render(<App />);
-    expect(screen.getByAltText("Throne of Words")).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Throne of Words" })).toBeTruthy();
     const names = ["Offline", "Online 2 Players", "Cup", "Themed", "Random", "Penalty", "Duel", "Private Room", "Daily Game", "World Cup"];
-    const rooms = Array.from(document.querySelectorAll(".rooms .room")).map((b) => b.textContent ?? "");
+    const rooms = Array.from(document.querySelectorAll(".hot-room")).map((b) => b.getAttribute("aria-label") ?? "");
     expect(rooms.length).toBe(10);
     names.forEach((n, i) => expect(rooms[i], n).toContain(n));
     for (const n of ["Language", "Settings", "Statistics", "Achievements", "Join the Adventure", "How to Play"]) {
@@ -25,6 +25,7 @@ describe("main menu", () => {
   });
   it("shows placeholder currency values of 0 (no invented economy)", () => {
     render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Cup" }));
     expect(screen.getByTitle("Coins").textContent).toBe("0");
     expect(screen.getByTitle("Gems").textContent).toBe("0");
     expect(screen.getByTitle("Trophies").textContent).toBe("0");
@@ -35,10 +36,11 @@ describe("main menu", () => {
     expect(window.location.hash).toBe("#/online");
     expect(screen.getByText("This section is not built yet.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
-    expect(screen.getByAltText("Throne of Words")).toBeTruthy();
+    expect(screen.getByTestId("mobile-menu")).toBeTruthy();
   });
   it("bottom navigation reaches Shop, Friends, Settings and Home", () => {
     render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Cup" }));
     const nav = screen.getByRole("navigation");
     const click = (label: string) => fireEvent.click(Array.from(nav.querySelectorAll("button")).find((b) => b.textContent === label)!);
     click("Shop");
@@ -48,16 +50,25 @@ describe("main menu", () => {
     click("Settings");
     expect(screen.getByRole("region", { name: "Settings" })).toBeTruthy();
     click("Home");
-    expect(screen.getByRole("region", { name: "Main menu" })).toBeTruthy();
+    expect(screen.getByTestId("mobile-menu")).toBeTruthy();
   });
 });
 
 describe("settings screen", () => {
   const openSettings = () => {
     render(<App />);
-    fireEvent.click(Array.from(screen.getByRole("navigation").querySelectorAll("button")).find((b) => b.textContent === "Settings")!);
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
   };
 
+  it("the Language shortcut opens its own language picker, not Settings", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Language" }));
+    expect(window.location.hash).toBe("#/language");
+    expect(screen.getByRole("region", { name: "Language" })).toBeTruthy();
+    expect(screen.queryByRole("region", { name: "Settings" })).toBeNull();
+    expect(document.querySelector('button[data-lang="fa"]')).toBeTruthy();
+    expect(screen.queryByRole("switch")).toBeNull();
+  });
   it("lists four languages; Turkish and Arabic are disabled and marked Pending", () => {
     openSettings();
     const btn = (code: string) => document.querySelector(`button[data-lang="${code}"]`) as HTMLButtonElement;
