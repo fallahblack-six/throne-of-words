@@ -10,7 +10,7 @@
 .dk::before {
   content: ""; position: absolute; inset: -6%;
   background: var(--bg) center / cover no-repeat, #1a0f3a;
-  filter: blur(26px) brightness(0.55) saturate(1.1);
+  filter: blur(22px) brightness(0.7) saturate(1.1);
 }
 .stage {
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
@@ -18,6 +18,18 @@
   aspect-ratio: 1672 / 941; container-type: inline-size; direction: ltr;
   background: var(--bg) center / 100% 100% no-repeat, linear-gradient(#2a1b5a, #150b33);
 }
+/* Wider windows: the scene continues on both sides with a soft atmospheric extension of the art's own edge colours
+   (sky, pillars, floor). Nothing is stretched or mirrored: the centered stage and all buttons keep size and position. */
+.stage::before, .stage::after {
+  content: ""; position: absolute; top: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none;
+  background: var(--edge) 0 0 / 100% 100% no-repeat;
+}
+.stage::before { left: -100%; --edge: var(--edge-l); }
+.stage::after { left: 100%; --edge: var(--edge-r); }
+/* taller windows (e.g. 4:3): same idea above and below */
+.vext { position: absolute; left: 0; width: 100%; height: 64%; z-index: -1; pointer-events: none; background: var(--edge) 0 0 / 100% 100% no-repeat; }
+.vext-t { bottom: 100%; --edge: var(--edge-t); }
+.vext-b { top: 100%; --edge: var(--edge-b); }
 
 /* ---------- ornate buttons ---------- */
 .rbtn {

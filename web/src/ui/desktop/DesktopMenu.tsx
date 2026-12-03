@@ -27,8 +27,10 @@ export function DesktopMenu({ go }: { go: (s: ScreenId) => void }) {
   const dir = LANGUAGES[settings.language].dir;
 
   return (
-    <div className="dk" style={{ "--bg": `url(${deskImg("menu-bg")})` } as CSSProperties}>
+    <div className="dk" style={{ "--bg": `url(${deskImg("menu-bg")})`, "--edge-l": `url(${deskImg("menu-edge-left")})`, "--edge-r": `url(${deskImg("menu-edge-right")})`, "--edge-t": `url(${deskImg("menu-edge-top")})`, "--edge-b": `url(${deskImg("menu-edge-bottom")})` } as CSSProperties}>
       <div className="stage" role="region" aria-label={t("mainMenu")} data-testid="desktop-menu">
+        <div className="vext vext-t" aria-hidden="true" />
+        <div className="vext vext-b" aria-hidden="true" />
         <h1 className="sr-only">Throne of Words</h1>
         <Dust count={14} />
 
