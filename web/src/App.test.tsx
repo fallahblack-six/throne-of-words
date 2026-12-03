@@ -58,6 +58,7 @@ describe("settings screen", () => {
   const openSettings = () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    fireEvent.click(screen.getByRole("button", { name: "Sound" })); // Settings menu -> Sound Settings
   };
   const openLanguage = () => {
     render(<App />);
@@ -123,7 +124,7 @@ describe("settings screen", () => {
     expect(saved.effectsVolume).toBe(25);
     expect(saved.musicVolume).toBe(60);
     cleanup();
-    render(<App />); // the address is still #/settings, as after a page refresh
+    render(<App />); // the address is still #/sound, as after a page refresh
     expect(screen.getByRole("switch", { name: "Music" }).getAttribute("aria-checked")).toBe("false");
     expect((screen.getByRole("slider", { name: "Effects Volume" }) as HTMLInputElement).value).toBe("25");
   });
@@ -131,7 +132,8 @@ describe("settings screen", () => {
     openSettings();
     fireEvent.click(screen.getByRole("switch", { name: "Game Sound" }));
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
-    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(window.location.hash).toBe("#/settings"); // back in the Settings menu
+    fireEvent.click(screen.getByRole("button", { name: "Sound" }));
     expect(screen.getByRole("switch", { name: "Game Sound" }).getAttribute("aria-checked")).toBe("true");
   });
   it("Reset restores the defaults and stores them", () => {

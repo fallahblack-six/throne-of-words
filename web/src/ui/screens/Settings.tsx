@@ -68,7 +68,7 @@ export function Settings({ go, desktop }: { go: (s: ScreenId) => void; desktop: 
     const d = { ...DEFAULT_SETTINGS, language: settings.language };
     setDraft(d); update(d); setJustSaved(true);
   };
-  const close = () => go("menu");
+  const close = () => go("settings"); // Sound Settings is opened from the Settings menu
 
   const label = (k: StringKey) => t(k);
   const bg = deskImg("settings-bg");

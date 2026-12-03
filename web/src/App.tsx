@@ -10,6 +10,10 @@ import { MainMenu } from "./ui/screens/MainMenu";
 import { Placeholder } from "./ui/screens/Placeholder";
 import { Language } from "./ui/screens/Language";
 import { Settings } from "./ui/screens/Settings";
+import { SettingsHub } from "./ui/screens/SettingsHub";
+import { Login } from "./ui/screens/Login";
+import { About } from "./ui/screens/About";
+import { Guide } from "./ui/screens/Guide";
 import { PLACEHOLDER_SCREENS } from "./ui/screens";
 import { useMusic } from "./ui/useMusic";
 import { useRoute } from "./ui/useRoute";
@@ -27,8 +31,12 @@ function Shell() {
   // PC (wide landscape): loading screen first, then the new stage menu. Phones keep the existing layout.
   if (desktop && !booted) return <LoadingScreen onDone={() => setBooted(true)} />;
   if (desktop && screen === "menu") return <DesktopMenu go={setScreen} />;
-  // Settings is a full-screen royal screen (PC stage or phone panel) with its own close button
-  if (screen === "settings") return <Settings go={setScreen} desktop={desktop} />;
+  // Settings menu (6 options) and its pages are full-screen royal screens with their own close/back buttons
+  if (screen === "settings") return <SettingsHub go={setScreen} desktop={desktop} />;
+  if (screen === "sound") return <Settings go={setScreen} desktop={desktop} />; // existing Sound Settings, unchanged
+  if (screen === "login") return <Login go={setScreen} />;
+  if (screen === "about") return <About go={setScreen} />;
+  if (screen === "guide") return <Guide go={setScreen} />;
 
   // Phone main menu: full-screen approved royal art, no legacy top bar / bottom bar.
   if (screen === "menu") return <MainMenu go={setScreen} />;
