@@ -16,6 +16,21 @@ describe("settings", () => {
   });
 });
 
+describe("volume settings", () => {
+  it("defaults are 70% effects and 60% music", () => {
+    expect(DEFAULT_SETTINGS.effectsVolume).toBe(70);
+    expect(DEFAULT_SETTINGS.musicVolume).toBe(60);
+  });
+  it("clamps volumes to 0-100 and rejects non-numbers", () => {
+    expect(sanitizeSettings({ effectsVolume: 150, musicVolume: -4 })).toMatchObject({ effectsVolume: 100, musicVolume: 0 });
+    expect(sanitizeSettings({ effectsVolume: "x", musicVolume: NaN })).toMatchObject({ effectsVolume: 70, musicVolume: 60 });
+    expect(sanitizeSettings({ effectsVolume: 33.4 }).effectsVolume).toBe(33);
+  });
+  it("old saved settings without volumes still load with defaults", () => {
+    expect(sanitizeSettings({ language: "fa", music: false, sound: true })).toMatchObject({ language: "fa", music: false, effectsVolume: 70, musicVolume: 60 });
+  });
+});
+
 describe("languages", () => {
   it("Persian and English are available; Turkish and Arabic are clearly pending", () => {
     expect(LANGUAGES.fa.status).toBe("available");

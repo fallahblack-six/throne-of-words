@@ -47,10 +47,10 @@ describe("main menu", () => {
     expect(screen.getByRole("region", { name: "Shop" })).toBeTruthy();
     click("Friends");
     expect(screen.getByRole("region", { name: "Friends" })).toBeTruthy();
-    click("Settings");
-    expect(screen.getByRole("region", { name: "Settings" })).toBeTruthy();
     click("Home");
     expect(screen.getByTestId("mobile-menu")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(screen.getByRole("region", { name: "Settings" })).toBeTruthy();
   });
 });
 
@@ -58,6 +58,10 @@ describe("settings screen", () => {
   const openSettings = () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+  };
+  const openLanguage = () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: "Language" }));
   };
 
   it("the Language shortcut opens its own language picker, not Settings", () => {
@@ -70,7 +74,7 @@ describe("settings screen", () => {
     expect(screen.queryByRole("switch")).toBeNull();
   });
   it("lists four languages; Turkish and Arabic are disabled and marked Pending", () => {
-    openSettings();
+    openLanguage();
     const btn = (code: string) => document.querySelector(`button[data-lang="${code}"]`) as HTMLButtonElement;
     expect(btn("en").disabled).toBe(false);
     expect(btn("fa").disabled).toBe(false);
@@ -81,32 +85,73 @@ describe("settings screen", () => {
     expect(screen.getAllByText("No vocabulary yet. Not implemented.").length).toBe(2);
   });
   it("shows real vocabulary counts for available languages", async () => {
-    openSettings();
-    await waitFor(() => expect(screen.getByText("9,904 words")).toBeTruthy());
-    await waitFor(() => expect(screen.getByText("1,021 words")).toBeTruthy());
+    openLanguage();
+    await waitFor(() => expect(screen.getByText("9,904 words")).toBeTruthy(), { timeout: 5000 });
+    await waitFor(() => expect(screen.getByText("1,021 words")).toBeTruthy(), { timeout: 5000 });
   });
   it("switching to Persian sets RTL, translates the UI and persists", async () => {
-    openSettings();
+    openLanguage();
     fireEvent.click(document.querySelector('button[data-lang="fa"]')!);
     expect(document.documentElement.dir).toBe("rtl");
     expect(document.documentElement.lang).toBe("fa");
-    expect(screen.getByRole("region", { name: "تنظیمات" })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "زبان" })).toBeTruthy();
     expect(JSON.parse(localStorage.getItem("throne_settings_v1")!).language).toBe("fa");
     fireEvent.click(document.querySelector('button[data-lang="en"]')!);
     expect(document.documentElement.dir).toBe("ltr");
   });
   it("clicking a disabled pending language does not change the language", () => {
-    openSettings();
+    openLanguage();
     fireEvent.click(document.querySelector('button[data-lang="tr"]')!);
     expect(document.documentElement.lang).toBe("en");
   });
-  it("music toggle changes state and is saved", () => {
+  it("phone Settings has exactly the four approved controls, defaults 70% / 60%", () => {
     openSettings();
-    const sw = screen.getByRole("switch", { name: "Music" });
-    expect(sw.getAttribute("aria-checked")).toBe("true");
-    fireEvent.click(sw);
-    expect(sw.getAttribute("aria-checked")).toBe("false");
-    expect(JSON.parse(localStorage.getItem("throne_settings_v1")!).music).toBe(false);
+    expect(screen.getByRole("region", { name: "Settings" })).toBeTruthy();
+    expect(screen.getAllByRole("switch").map((b) => b.getAttribute("aria-label"))).toEqual(["Game Sound", "Music"]);
+    expect((screen.getByRole("slider", { name: "Effects Volume" }) as HTMLInputElement).value).toBe("70");
+    expect((screen.getByRole("slider", { name: "Music Volume" }) as HTMLInputElement).value).toBe("60");
+    expect(document.querySelector('button[data-lang]')).toBeNull();
+  });
+  it("changes are a draft until Save; Save persists them (survives reload)", () => {
+    openSettings();
+    fireEvent.click(screen.getByRole("switch", { name: "Music" }));
+    fireEvent.change(screen.getByRole("slider", { name: "Effects Volume" }), { target: { value: "25" } });
+    expect(JSON.parse(localStorage.getItem("throne_settings_v1")!)).toMatchObject({ music: true, effectsVolume: 70 });
+    fireEvent.click(screen.getByRole("button", { name: /Save/ }));
+    const saved = JSON.parse(localStorage.getItem("throne_settings_v1")!);
+    expect(saved.music).toBe(false);
+    expect(saved.effectsVolume).toBe(25);
+    expect(saved.musicVolume).toBe(60);
+    cleanup();
+    render(<App />); // the address is still #/settings, as after a page refresh
+    expect(screen.getByRole("switch", { name: "Music" }).getAttribute("aria-checked")).toBe("false");
+    expect((screen.getByRole("slider", { name: "Effects Volume" }) as HTMLInputElement).value).toBe("25");
+  });
+  it("closing without Save discards the draft", () => {
+    openSettings();
+    fireEvent.click(screen.getByRole("switch", { name: "Game Sound" }));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    fireEvent.click(screen.getByRole("button", { name: "Settings" }));
+    expect(screen.getByRole("switch", { name: "Game Sound" }).getAttribute("aria-checked")).toBe("true");
+  });
+  it("Reset restores the defaults and stores them", () => {
+    openSettings();
+    fireEvent.change(screen.getByRole("slider", { name: "Music Volume" }), { target: { value: "5" } });
+    fireEvent.click(screen.getByRole("switch", { name: "Game Sound" }));
+    fireEvent.click(screen.getByRole("button", { name: /Reset/ }));
+    expect((screen.getByRole("slider", { name: "Music Volume" }) as HTMLInputElement).value).toBe("60");
+    expect(screen.getByRole("switch", { name: "Game Sound" }).getAttribute("aria-checked")).toBe("true");
+    const saved = JSON.parse(localStorage.getItem("throne_settings_v1")!);
+    expect(saved).toMatchObject({ sound: true, music: true, effectsVolume: 70, musicVolume: 60 });
+  });
+  it("music toggle pauses the music; music volume is applied to the player and is independent of effects volume", () => {
+    openSettings();
+    fireEvent.change(screen.getByRole("slider", { name: "Music Volume" }), { target: { value: "30" } });
+    fireEvent.change(screen.getByRole("slider", { name: "Effects Volume" }), { target: { value: "90" } });
+    fireEvent.click(screen.getByRole("switch", { name: "Music" }));
     expect(window.HTMLMediaElement.prototype.pause).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /Save/ }));
+    const s = JSON.parse(localStorage.getItem("throne_settings_v1")!);
+    expect(s).toMatchObject({ music: false, musicVolume: 30, effectsVolume: 90 });
   });
 });

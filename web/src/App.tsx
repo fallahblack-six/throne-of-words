@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { configureSfx, installButtonSounds } from "./audio/sfx";
 import { SettingsProvider, useSettings } from "./state/settings";
 import { BottomNav } from "./ui/components/BottomNav";
 import { TopBar } from "./ui/components/TopBar";
@@ -17,13 +18,17 @@ import "./ui/styles.css";
 function Shell() {
   const [screen, setScreen] = useRoute();
   const [booted, setBooted] = useState(false);
-  const { settings } = useSettings();
+  const { effective } = useSettings();
   const desktop = useDesktop();
-  useMusic(settings.music);
+  useMusic(effective.music, effective.musicVolume);
+  useEffect(() => { configureSfx({ enabled: effective.sound, volume: effective.effectsVolume }); }, [effective.sound, effective.effectsVolume]);
+  useEffect(() => installButtonSounds(), []);
 
   // PC (wide landscape): loading screen first, then the new stage menu. Phones keep the existing layout.
   if (desktop && !booted) return <LoadingScreen onDone={() => setBooted(true)} />;
   if (desktop && screen === "menu") return <DesktopMenu go={setScreen} />;
+  // Settings is a full-screen royal screen (PC stage or phone panel) with its own close button
+  if (screen === "settings") return <Settings go={setScreen} desktop={desktop} />;
 
   // Phone main menu: full-screen approved royal art, no legacy top bar / bottom bar.
   if (screen === "menu") return <MainMenu go={setScreen} />;
@@ -32,7 +37,6 @@ function Shell() {
     <div className={`app${desktop ? " app-desktop" : ""}`}>
       <TopBar go={setScreen} />
       <main className="content">
-        {screen === "settings" && <Settings go={setScreen} />}
         {screen === "language" && <Language go={setScreen} />}
         {screen in PLACEHOLDER_SCREENS && <Placeholder id={screen as keyof typeof PLACEHOLDER_SCREENS} go={setScreen} />}
       </main>

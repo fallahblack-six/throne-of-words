@@ -115,7 +115,10 @@ describe("PC main menu", () => {
     await openMenu();
     fireEvent.click(screen.getByRole("button", { name: "Settings" }));
     expect(screen.getByRole("region", { name: "Settings" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getByTestId("settings-stage")).toBeTruthy();
+    expect(screen.getAllByRole("switch").length).toBe(2);
+    expect(screen.getAllByRole("slider").length).toBe(2);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     fireEvent.click(screen.getByRole("button", { name: "Language" }));
     expect(window.location.hash).toBe("#/language");
     expect(screen.getByRole("region", { name: "Language" })).toBeTruthy();
