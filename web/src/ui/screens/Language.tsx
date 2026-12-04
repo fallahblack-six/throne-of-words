@@ -9,7 +9,7 @@ export function Language({ go }: { go: (s: ScreenId) => void }) {
     <section className="panel" aria-label={t("language")}>
       <h2>{t("language")}</h2>
       <LanguageList />
-      <p><button className="btn" onClick={() => go("menu")}>{t("back")}</button></p>
+      <p><button className="btn" onClick={() => go("settings")}>{t("back")}</button></p>
     </section>
   );
 }

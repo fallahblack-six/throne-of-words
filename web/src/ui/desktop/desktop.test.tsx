@@ -135,7 +135,9 @@ describe("PC main menu", () => {
     expect(document.querySelector('button[data-lang="ar"]')).toHaveProperty("disabled", true);
     fireEvent.click(document.querySelector('button[data-lang="fa"]')!);
     expect(document.documentElement.dir).toBe("rtl");
-    fireEvent.click(screen.getByRole("button", { name: "بازگشت" }));
+    fireEvent.click(screen.getByRole("button", { name: "بازگشت" })); // Language: Back returns to the Settings menu
+    expect(window.location.hash).toBe("#/settings");
+    fireEvent.click(screen.getByRole("button", { name: "بازگشت" })); // Settings: Back returns to the main menu
     expect(screen.getByRole("button", { name: /خروج/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: /دوئل/ })).toBeTruthy();
   });

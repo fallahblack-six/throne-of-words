@@ -17,14 +17,14 @@ export const ROOMS = [
 export type RoomId = (typeof ROOMS)[number]["id"];
 
 export type ScreenId =
-  | "menu" | "settings" | "language" | "sound" | "login" | "about" | "guide" | RoomId
+  | "menu" | "settings" | "language" | "sound" | "login" | "about" | "share" | "guide" | RoomId
   | "shop" | "friends" | "profile" | "howto" | "stats" | "achievements" | "exit";
 
 /**
  * Screens whose rules are not specified yet: shown as honest placeholders (no fake gameplay).
  * `phase` is the planned development phase, or null when it has not been planned yet.
  */
-export type RealScreenId = "menu" | "settings" | "language" | "sound" | "login" | "about" | "guide";
+export type RealScreenId = "menu" | "settings" | "language" | "sound" | "login" | "about" | "share" | "guide";
 
 export const PLACEHOLDER_SCREENS: Record<Exclude<ScreenId, RealScreenId>, { title: StringKey; phase: number | null }> = {
   offline: { title: "roomOffline", phase: null },
@@ -46,7 +46,7 @@ export const PLACEHOLDER_SCREENS: Record<Exclude<ScreenId, RealScreenId>, { titl
   exit: { title: "exit", phase: null },
 };
 
-const IDS = new Set<string>(["menu", "settings", "language", "sound", "login", "about", "guide", ...Object.keys(PLACEHOLDER_SCREENS)]);
+const IDS = new Set<string>(["menu", "settings", "language", "sound", "login", "about", "share", "guide", ...Object.keys(PLACEHOLDER_SCREENS)]);
 
 /** Each screen has its own address: #/cup, #/duel, #/settings ... (works on GitHub Pages, back button included). */
 export const screenFromHash = (hash: string): ScreenId => {

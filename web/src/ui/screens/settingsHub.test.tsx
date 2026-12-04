@@ -100,25 +100,39 @@ describe("Login", () => {
 });
 
 describe("Share", () => {
-  it("uses the Web Share API when available", async () => {
+  const openShare = () => { openHub(); fireEvent.click(btn("Share")); };
+  it("the Settings option opens the Share window at #/share", () => {
+    openShare();
+    expect(window.location.hash).toBe("#/share");
+    expect(screen.getByTestId("share-page")).toBeTruthy();
+    expect(document.body.textContent).not.toContain("100"); // no reward idea until the reward system is approved
+  });
+  it("Share... uses the Web Share API when available", async () => {
     const share = vi.fn(() => Promise.resolve());
     Object.defineProperty(navigator, "share", { value: share, configurable: true });
-    openHub(); fireEvent.click(btn("Share"));
+    openShare(); fireEvent.click(btn("Share..."));
     await waitFor(() => expect(share).toHaveBeenCalledTimes(1));
     expect((share.mock.calls[0] as unknown[])[0]).toMatchObject({ title: "Throne of Words", url: gameLink() });
   });
-  it("copies the link when Web Share is missing", async () => {
+  it("Share... copies the link when Web Share is missing", async () => {
     const writeText = vi.fn(() => Promise.resolve());
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
-    openHub(); fireEvent.click(btn("Share"));
+    openShare(); fireEvent.click(btn("Share..."));
     await waitFor(() => expect(writeText).toHaveBeenCalledWith(gameLink()));
     await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Game link copied"));
   });
-  it("shows the link to copy by hand when nothing else works", async () => {
+  it("Copy Link really copies the game link", async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    openShare(); fireEvent.click(btn("Copy Link"));
+    await waitFor(() => expect(writeText).toHaveBeenCalledWith(gameLink()));
+    await waitFor(() => expect(screen.getByRole("status").textContent).toBe("Game link copied"));
+  });
+  it("when copying fails the link stays visible to copy by hand", async () => {
     document.execCommand = vi.fn(() => false);
-    openHub(); fireEvent.click(btn("Share"));
-    const dlg = await screen.findByRole("dialog");
-    expect((dlg.querySelector("input") as HTMLInputElement).value).toBe(gameLink());
+    openShare(); fireEvent.click(btn("Copy Link"));
+    await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Press and hold"));
+    expect((screen.getByLabelText("Game link") as HTMLInputElement).value).toBe(gameLink());
   });
   it("closing the share sheet is not an error", async () => {
     const err = Object.assign(new Error("x"), { name: "AbortError" });

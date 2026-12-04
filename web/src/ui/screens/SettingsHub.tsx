@@ -1,10 +1,9 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { StringKey } from "../../i18n/strings";
 import { useSettings } from "../../state/settings";
 import { LANGUAGES } from "../../vocabulary/languages";
 import { deskImg } from "../desktop/assets";
 import { pos, type Rect } from "../desktop/layout";
-import { copyText, gameLink, shareGame } from "../share";
 import type { ScreenId } from "../screens";
 import "../desktop/desktop.css";
 import "./settings.css";
@@ -34,26 +33,14 @@ const ITEMS: { id: Item; label: StringKey; sub: StringKey; icon: ReactNode }[] =
   { id: "guide", label: "setGuide", sub: "setGuideSub", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6zM12 6v13" /></svg> },
 ];
 
-const ROUTE: Record<Exclude<Item, "share">, ScreenId> = { sound: "sound", language: "language", login: "login", about: "about", guide: "guide" };
+const ROUTE: Record<Item, ScreenId> = { sound: "sound", language: "language", login: "login", about: "about", share: "share", guide: "guide" };
 
 export function SettingsHub({ go, desktop }: { go: (s: ScreenId) => void; desktop: boolean }) {
   const { t, settings } = useSettings();
   const dir = LANGUAGES[settings.language].dir;
-  const [msg, setMsg] = useState("");
-  const [manual, setManual] = useState(false);
-  const timer = useRef<number>();
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const flash = (m: string) => { setMsg(m); window.clearTimeout(timer.current); timer.current = window.setTimeout(() => setMsg(""), 2600); };
-  const share = async () => {
-    const r = await shareGame({ title: t("shareTitle"), text: t("shareText"), url: gameLink() });
-    if (r === "copied") flash(t("shareCopied"));
-    if (r === "manual") setManual(true);
-  };
-  const open = (id: Item) => (id === "share" ? void share() : go(ROUTE[id]));
+  const open = (id: Item) => go(ROUTE[id]);
   const back = () => go("menu");
 
-  const dialog = manual && <ShareDialog onClose={() => setManual(false)} onCopied={() => { setManual(false); flash(t("shareCopied")); }} />;
   const bg = deskImg("settings-hub-bg");
 
   if (desktop) {
@@ -69,8 +56,6 @@ export function SettingsHub({ go, desktop }: { go: (s: ScreenId) => void; deskto
             <button key={i.id} type="button" className="hot hot-join" data-item={i.id} style={style(R[i.id])} onClick={() => open(i.id)} aria-label={t(i.label)} title={t(i.sub)} />
           ))}
           <button type="button" className="hot hot-join" style={style(R.back)} onClick={back} aria-label={t("back")} />
-          <p className="st-toast" style={style(R.toast)} role="status" dir={dir}>{msg}</p>
-          {dialog}
         </div>
       </div>
     );
@@ -93,33 +78,8 @@ export function SettingsHub({ go, desktop }: { go: (s: ScreenId) => void; deskto
             </li>
           ))}
         </ul>
-        <p className="st-toast sm-toast" role="status">{msg}</p>
         <button type="button" className="sm-btn rp-back" onClick={back}><b>{t("back")}</b></button>
-        {dialog}
       </section>
-    </div>
-  );
-}
-
-/** Shown only when the browser can neither share nor copy automatically: the link is visible and selectable. */
-function ShareDialog({ onClose, onCopied }: { onClose: () => void; onCopied: () => void }) {
-  const { t } = useSettings();
-  const url = gameLink();
-  const input = useRef<HTMLInputElement>(null);
-  useEffect(() => { input.current?.focus(); input.current?.select(); }, []);
-  const copy = async () => { if (await copyText(url)) onCopied(); else { input.current?.focus(); input.current?.select(); } };
-  return (
-    <div className="shd-back" role="dialog" aria-modal="true" aria-label={t("shareCopyTitle")}>
-      <div className="shd">
-        <h2>{t("shareCopyTitle")}</h2>
-        <p>{t("shareCopyHint")}</p>
-        <input ref={input} readOnly value={url} dir="ltr" aria-label={t("shareLinkLabel")} onFocus={(e) => e.currentTarget.select()} />
-        <small>{t("shareManualCopy")}</small>
-        <div className="shd-act">
-          <button type="button" className="sm-btn sm-save" onClick={copy}><b>{t("shareCopy")}</b></button>
-          <button type="button" className="sm-btn" onClick={onClose}><b>{t("shareDone")}</b></button>
-        </div>
-      </div>
     </div>
   );
 }
