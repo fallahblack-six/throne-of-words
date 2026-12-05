@@ -13,7 +13,7 @@ import { SettingsHub } from "./ui/screens/SettingsHub";
 import { Login } from "./ui/screens/Login";
 import { About } from "./ui/screens/About";
 import { Guide } from "./ui/screens/Guide";
-import { useStage } from "./ui/windows/ArtWindow";
+import { GuideWindow } from "./ui/windows/GuideWindow";
 import { LanguagePanel, LanguageWindow } from "./ui/windows/LanguageWindow";
 import { LoginWindow } from "./ui/windows/LoginWindow";
 import { AboutWindow } from "./ui/windows/AboutWindow";
@@ -28,7 +28,6 @@ function Shell() {
   const [booted, setBooted] = useState(false);
   const { effective } = useSettings();
   const desktop = useDesktop();
-  const stage = useStage();
   useMusic(effective.music, effective.musicVolume);
   useEffect(() => { configureSfx({ enabled: effective.sound, volume: effective.effectsVolume }); }, [effective.sound, effective.effectsVolume]);
   useEffect(() => installButtonSounds(), []);
@@ -39,11 +38,11 @@ function Shell() {
   // Settings menu (6 options) and its pages are full-screen royal screens with their own close/back buttons
   if (screen === "settings") return <SettingsHub go={setScreen} desktop={desktop} />;
   if (screen === "sound") return <Settings go={setScreen} desktop={desktop} />; // existing Sound Settings, unchanged
-  if (screen === "login") return stage ? <LoginWindow go={setScreen} /> : <Login go={setScreen} />;
-  if (screen === "about") return stage ? <AboutWindow go={setScreen} /> : <About go={setScreen} />;
-  if (screen === "share") return stage ? <ShareWindow go={setScreen} /> : <SharePanel go={setScreen} />;
-  if (screen === "language") return stage ? <LanguageWindow go={setScreen} /> : <LanguagePanel go={setScreen} />;
-  if (screen === "guide") return <Guide go={setScreen} />;
+  if (screen === "login") return desktop ? <LoginWindow go={setScreen} /> : <Login go={setScreen} />;
+  if (screen === "about") return desktop ? <AboutWindow go={setScreen} /> : <About go={setScreen} />;
+  if (screen === "share") return desktop ? <ShareWindow go={setScreen} /> : <SharePanel go={setScreen} />;
+  if (screen === "language") return desktop ? <LanguageWindow go={setScreen} /> : <LanguagePanel go={setScreen} />;
+  if (screen === "guide") return desktop ? <GuideWindow go={setScreen} /> : <Guide go={setScreen} />;
 
   // Phone main menu: full-screen approved royal art, no legacy top bar / bottom bar.
   if (screen === "menu") return <MainMenu go={setScreen} />;

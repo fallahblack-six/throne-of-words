@@ -10,7 +10,7 @@ export function RoyalPage({ title, onBack, children, testId }: { title: string; 
   const { t, settings } = useSettings();
   const dir = LANGUAGES[settings.language].dir;
   return (
-    <div className="sm rp" style={{ "--bg": `url(${deskImg("settings-hub-bg")})` } as CSSProperties} dir={dir}>
+    <div className="sm rp" style={{ "--bg": `url(${deskImg("settings-bg")})` } as CSSProperties} dir={dir}>
       <section className="sm-panel rp-panel" role="region" aria-label={title} data-testid={testId}>
         <header className="sm-head">
           <h1>{title}</h1>

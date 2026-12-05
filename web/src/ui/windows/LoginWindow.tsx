@@ -3,7 +3,7 @@ import type { StringKey } from "../../i18n/strings";
 import { submitCredentials, type AuthError } from "../../state/auth";
 import { useSettings } from "../../state/settings";
 import type { ScreenId } from "../screens";
-import { ArtWindow, SPECS, box, fit, fs, r } from "./ArtWindow";
+import { FrameWindow, box, fit, fs, r } from "./ArtWindow";
 
 const ERR: Partial<Record<AuthError, StringKey>> = { email: "errEmail", password: "errPassword" };
 
@@ -35,7 +35,7 @@ export function LoginWindow({ go }: { go: (s: ScreenId) => void }) {
   };
 
   return (
-    <ArtWindow spec={SPECS.login} title={t("loginTitle")} testId="login-window" go={go}>
+    <FrameWindow win="login" title={t("loginTitle")} testId="login-window" go={go}>
       <p className="aw-txt aw-white" style={{ ...box(r(480, 245, 1055, 298)), ...fs(fit(46, t("signInSub"), 22)), whiteSpace: "nowrap" }}>{t("signInSub")}</p>
       <form className="aw-form" onSubmit={run} noValidate>
         <input className="aw-input" style={{ ...box(r(515, 346, 1150, 425)), ...fs(40) }} name="email" type="email" value={f.email} placeholder={t("emailAddress")}
@@ -56,6 +56,6 @@ export function LoginWindow({ go }: { go: (s: ScreenId) => void }) {
           <button type="button" onClick={() => void run()} disabled={busy}>{t("tabRegister")}</button>
         </p>
       </form>
-    </ArtWindow>
+    </FrameWindow>
   );
 }

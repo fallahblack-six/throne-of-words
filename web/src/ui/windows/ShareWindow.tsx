@@ -3,7 +3,7 @@ import { useSettings } from "../../state/settings";
 import { copyText, gameLink, shareGame } from "../share";
 import type { ScreenId } from "../screens";
 import { RoyalPage } from "../screens/RoyalPage";
-import { ArtWindow, SPECS, box, fit, fs, r } from "./ArtWindow";
+import { FrameWindow, box, fit, fs, r } from "./ArtWindow";
 
 type Status = { kind: "ok" | "warn"; text: string } | null;
 
@@ -32,7 +32,7 @@ export function ShareWindow({ go }: { go: (s: ScreenId) => void }) {
   const { t } = useSettings();
   const { link, status, copy, share } = useShare();
   return (
-    <ArtWindow spec={SPECS.share} title={t("setShare")} testId="share-window" go={go}>
+    <FrameWindow win="share" title={t("setShare")} testId="share-window" go={go}>
       <h2 className="aw-txt" style={box(r(805, 262, 1320, 340))}><span className="aw-gold" style={fs(fit(62, t("shareHeading"), 18))}>{t("shareHeading")}</span></h2>
       <p className="aw-txt aw-white" style={{ ...box(r(815, 350, 1310, 470)), ...fs(42) }}><span><Invite text={t("shareInvite")} /></span></p>
       <div className="aw-field" style={box(r(830, 520, 1320, 600))}>
@@ -41,7 +41,7 @@ export function ShareWindow({ go }: { go: (s: ScreenId) => void }) {
       <p className={`aw-msg${status?.kind === "warn" ? " warn" : ""}`} style={{ ...box(r(830, 612, 1320, 690)), ...fs(32) }} role="status">{status?.text}</p>
       <button type="button" className="aw-btn aw-gold-btn" style={{ ...box(r(255, 712, 745, 806)), ...fs(54) }} onClick={() => void copy()}>{t("shareCopyLink")}</button>
       <button type="button" className="aw-btn aw-purple-btn" style={{ ...box(r(790, 712, 1280, 806)), ...fs(54) }} onClick={() => void share()}>{t("shareNative")}</button>
-    </ArtWindow>
+    </FrameWindow>
   );
 }
 

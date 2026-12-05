@@ -5,7 +5,7 @@ import { LANGUAGES } from "../../vocabulary/languages";
 import type { LanguageCode } from "../../vocabulary/types";
 import type { ScreenId } from "../screens";
 import { RoyalPage } from "../screens/RoyalPage";
-import { ArtWindow, SPECS, box, fit, fs, r, type Rect } from "./ArtWindow";
+import { FrameWindow, box, fit, fs, r, type Rect } from "./ArtWindow";
 
 const flag = (c: LanguageCode) => new URL(`${import.meta.env.BASE_URL}assets/windows/flag-${c}.webp`, document.baseURI).href;
 /** Same positions as the approved reference: English | Persian over Turkish | Arabic. */
@@ -24,7 +24,7 @@ const Tick = (): ReactNode => (
 export function LanguageWindow({ go }: { go: (s: ScreenId) => void }) {
   const { t, settings, update } = useSettings();
   return (
-    <ArtWindow spec={SPECS.language} title={t("language")} testId="language-window" go={go}>
+    <FrameWindow win="language" title={t("language")} testId="language-window" go={go}>
       <p className="aw-txt" style={{ ...box(r(525, 250, 1010, 310)), ...fs(fit(46, t("chooseLanguage"), 20)), whiteSpace: "nowrap", fontStyle: "italic", color: "#fff1c2", textShadow: "0 0.2cqw 0.4cqw #000", fontFamily: "Palatino Linotype, Georgia, Tahoma, serif" }}>{t("chooseLanguage")}</p>
       {SLOTS.map(({ code, at }) => {
         const l = LANGUAGES[code];
@@ -39,7 +39,7 @@ export function LanguageWindow({ go }: { go: (s: ScreenId) => void }) {
           </button>
         );
       })}
-    </ArtWindow>
+    </FrameWindow>
   );
 }
 

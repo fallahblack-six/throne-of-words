@@ -104,3 +104,14 @@ for n, box in {"en": (337,400,476,510), "fa": (835,401,973,509), "tr": (337,595,
     ImageDraw.Draw(m).rounded_rectangle((0, 0, s.size[0]-1, s.size[1]-1), radius=14, fill=255); s.putalpha(m)
     s.save(OUT + f"flag-{n}.webp", "WEBP", lossless=True, method=6)
 print("ok")
+
+# ---- Sound frame without its content (same art, same size): used as the shared frame of every settings window ----
+sb = cv2.cvtColor(cv2.imread("web/public/assets/desktop/settings-bg.webp"), cv2.COLOR_BGR2RGB)
+FRAME_JOBS = [
+    ((434, 234, 1240, 722), (422, 226, 1252, 730), dict(rows=(250, 320), smooth=20, margin=8)),   # the 4 Sound rows + diamond divider
+    ((516, 748, 772, 822), (506, 738, 782, 830), dict(rows=(762, 812), smooth=6)),   # Reset pill content
+    ((910, 748, 1160, 822), (900, 738, 1170, 830), dict(rows=(762, 812), smooth=6)), # Save pill content
+]
+for core, outer, kw in FRAME_JOBS: sb = erase(sb, core, outer, **kw)
+Image.fromarray(sb).save("web/public/assets/desktop/settings-frame.webp", "WEBP", quality=90, method=6)
+Image.fromarray(sb[110:900, 380:1300]).save("/tmp/frame_crop.png")
