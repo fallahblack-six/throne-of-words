@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "status": "PROVISIONAL - none of these values is owner-approved yet",
+    "entryFee": "placeholder (legacy prototype Room 1 fee); owner must set",
+    "cardsPerMatch": "legacy prototype value; owner must confirm",
+    "cardTimeMs": "legacy prototype value (22 s); owner must confirm",
+    "pointsPerCard": "legacy prototype value (1); owner must confirm",
+    "maxSuddenDeathCards": "placeholder; owner must set tie-break rule",
+    "cardLevel": "category = 10 categories as in the prototype; subcategory = 52 subcategories",
+    "minWordsPerCard": "legacy prototype value; owner must confirm",
+    "bot": "legacy prototype behaviour (80% answer chance, 4-15 s); owner must confirm"
+  },
+  "entryFee": 100,
+  "cardsPerMatch": 5,
+  "cardTimeMs": 22000,
+  "pointsPerCard": 1,
+  "maxSuddenDeathCards": 5,
+  "cardLevel": "category",
+  "minWordsPerCard": 3,
+  "bot": { "answerChance": 0.8, "minDelayMs": 4000, "maxDelayMs": 15000 }
+}

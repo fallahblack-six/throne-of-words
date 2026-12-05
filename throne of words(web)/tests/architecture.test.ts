@@ -24,6 +24,10 @@ describe("architecture boundaries", () => {
     for (const f of files(join(SRC, "server"))) for (const i of importsOf(f)) expect(i, f).not.toMatch(/client/);
     for (const f of files(join(SRC, "client"))) for (const i of importsOf(f)) expect(i, f).not.toMatch(/server/);
   });
+  it("economy and offline engine stay independent of each other", () => {
+    for (const f of files(join(SRC, "shared", "economy"))) for (const i of importsOf(f)) expect(i, f).not.toMatch(/\.\.\/offline/);
+    for (const f of files(join(SRC, "shared", "offline"))) for (const i of importsOf(f)) expect(i, f).not.toMatch(/economy/);
+  });
   it("no source file exceeds 200 lines", () => {
     for (const f of files(SRC)) expect(readFileSync(f, "utf8").split("\n").length, f).toBeLessThanOrEqual(200);
   });

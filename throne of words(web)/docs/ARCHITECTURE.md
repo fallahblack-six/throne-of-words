@@ -24,5 +24,7 @@ Also: no source file may exceed 200 lines.
 ## Word banks
 `fa.json` and `en.json` are byte-identical to the verified legacy files (SHA-256 pinned in tests). 10 categories and 52 subcategories are verified. Only entries with an accepted status count as valid answers (English has rejected entries kept in the file for audit). To add Turkish or Arabic: add `data/vocabulary/<code>.json`, set the language to `available`, and add its normalization rule.
 
-## Not in Phase 1
-Game engine implementation, bot, online server, economy amounts, rooms' rules, real UI, mobile UI, Turkish/Arabic banks.
+- `offline/` — Offline match engine, card pool, validator, bot, session (see `OFFLINE_ENGINE.md`). Independent of `economy/` (enforced by a test).
+
+## Not built yet
+Online server, the 9 online rooms' rules, real UI, mobile UI, Turkish/Arabic banks, final economy values.

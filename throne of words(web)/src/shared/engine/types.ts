@@ -28,7 +28,7 @@ export interface MatchResult {
  */
 export interface MatchEngine<TState, TAction> {
   readonly roomId: RoomId;
-  createInitialState(playerIds: readonly string[]): TState;
+  createInitialState(playerIds: readonly string[], clock: Clock): TState;
   applyAction(state: TState, playerId: string, action: TAction, clock: Clock): ActionResult<TState>;
   isFinished(state: TState): boolean;
   getResult(state: TState): MatchResult;
