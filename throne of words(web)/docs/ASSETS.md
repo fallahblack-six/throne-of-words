@@ -15,4 +15,4 @@ Open points:
 - `IMG_20261114_154132_278.jpg` (repo root) is unclassified and not listed.
 - Reference images are design guides, not shipping assets (large); store them outside the shipped build.
 
-Copied so far: only the two word banks (see `data/vocabulary/`).
+Copied so far: the two word banks (`data/vocabulary/`) and, for the menu, `public/assets/desktop/` (menu-bg + 4 edge extensions; byte-identical to the approved files, SHA-256 verified). Nothing was redrawn.

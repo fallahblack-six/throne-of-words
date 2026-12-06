@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "status": "PROVISIONAL - local development wallet only",
+    "startingCoins": "placeholder so Offline can be played before accounts/economy exist; owner must set (real balances come from the server later)"
+  },
+  "startingCoins": 500
+}
