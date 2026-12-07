@@ -4,7 +4,8 @@ import { submitCredentials, type AuthError } from "../app/auth";
 import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from "../app/settings-store";
 import { copyText, gameLink, shareGame } from "../app/share";
 import { el } from "./dom";
-import { asset, AVAILABLE, at, HUB, ICON, LANG_SLOTS, svg } from "./settings-parts";
+import { buildHubChildren, HUB_ART } from "./settings-hub";
+import { asset, AVAILABLE, at, ICON, LANG_SLOTS, svg } from "./settings-parts";
 import { box, CROPS, cq, fit, fitCrop, FRAME_CLOSE, FRAME_CONTENT, FRAME_LEFT, FRAME_RIGHT, fs, H, r, W, type CropId } from "./settings-layout";
 import { isRtl, makeT } from "./strings";
 import type { Rect } from "./layout";
@@ -59,13 +60,6 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
   };
   const txt = (rect: Rect, cls: string, style: string, ...c: (Node | string)[]): HTMLElement => el("p", { class: `aw-txt ${cls}`, style: `${box(rect)};${style}` }, ...c);
   const area = (cls: string, ...c: (Node | string)[]): HTMLElement => el("div", { class: `aw-area ${cls}`, style: at(FRAME_CONTENT), dir: isRtl(lang) ? "rtl" : "ltr" }, ...c);
-
-  /* ---------------- hub ---------------- */
-  const hubView = (): HTMLElement => area("hub-grid", ...HUB.map((i) => {
-    const locked = i.id === "language" && !!o.lockLanguage;
-    return el("button", { class: "hub-btn", "data-item": i.id, disabled: locked, title: locked ? t("langLocked") : t(i.sub), onclick: () => go(i.id) },
-      el("span", { class: "hub-ico" }, svg(ICON[i.icon])), el("span", { class: "hub-txt" }, el("b", {}, t(i.label)), el("small", {}, locked ? t("langLocked") : t(i.sub))));
-  }));
 
   /* ---------------- sound ---------------- */
   const soundView = (): HTMLElement => {
@@ -177,17 +171,18 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
     t = makeT(lang);
     document.documentElement.lang = lang; document.documentElement.dir = isRtl(lang) ? "rtl" : "ltr";
     toastRef = null;
-    const content = view === "hub" ? hubView() : view === "sound" ? soundView() : view === "language" ? languageView() : view === "login" ? loginView() : view === "about" ? aboutView() : view === "share" ? shareView() : guideView();
+    root.style.setProperty("--bg", `url(${view === "hub" ? HUB_ART() : asset("desktop", "settings-frame")})`);
+    stage.setAttribute("aria-label", t(TITLES[view]));
+    if (view === "hub") { stage.replaceChildren(...buildHubChildren({ lang, lockLanguage: o.lockLanguage, onPick: go, onBack: close })); return; }
+    const content = view === "sound" ? soundView() : view === "language" ? languageView() : view === "login" ? loginView() : view === "about" ? aboutView() : view === "share" ? shareView() : guideView();
     const [leftPlate, rightPlate] = view === "sound"
       ? [plate(FRAME_LEFT, "reset", t("reset"), reset, t("resetHint")), plate(FRAME_RIGHT, "save", t("save"), save, t("saveHint"))]
       : [plate(FRAME_LEFT, "back", t("stBack"), up), plate(FRAME_RIGHT, "home", t("home"), home)];
-    stage.setAttribute("aria-label", t(TITLES[view]));
     stage.replaceChildren(
       el("div", { class: "vext vext-t", "aria-hidden": "true" }), el("div", { class: "vext vext-b", "aria-hidden": "true" }),
       el("h1", { class: "sr-only" }, t(TITLES[view])),
       el("button", { class: "hot hot-top", style: at(FRAME_CLOSE), "aria-label": t("close"), onclick: up }),
       content, leftPlate, rightPlate);
-    void saved; void H;
   }
 
   root.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") { e.stopPropagation(); up(); } });

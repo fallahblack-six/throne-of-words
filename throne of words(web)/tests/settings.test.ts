@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { AUTH_AVAILABLE, submitCredentials, validateCredentials } from "../src/client/app/auth";
 import { DEFAULT_SETTINGS, loadSettings, sanitizeSettings, saveSettings, SETTINGS_KEY } from "../src/client/app/settings-store";
 import { gameLink } from "../src/client/app/share";
+import { HUB_BACK, HUB_CLOSE, HUB_ITEMS } from "../src/client/ui/settings-hub";
 import { CROPS, fitCrop, FRAME_CONTENT, FRAME_LEFT, FRAME_RIGHT, H, W } from "../src/client/ui/settings-layout";
 import { SETTINGS_EN, SETTINGS_FA } from "../src/client/ui/settings-strings";
 import { STRINGS } from "../src/client/ui/strings";
@@ -51,6 +52,12 @@ describe("Settings: share link, layout, texts, assets", () => {
     }
     expect(FRAME_LEFT.x1).toBeLessThan(FRAME_RIGHT.x0);
   });
+  it("the hub has six tiles on the approved art, inside it and not overlapping", () => {
+    expect(HUB_ITEMS.map((i) => i.id)).toEqual(["sound", "language", "login", "about", "share", "guide"]);
+    const rs = [...HUB_ITEMS.map((i) => i.at), HUB_BACK, HUB_CLOSE];
+    for (const x of rs) { expect(x.x0).toBeGreaterThanOrEqual(0); expect(x.x1).toBeLessThanOrEqual(1672); expect(x.y0).toBeGreaterThanOrEqual(0); expect(x.y1).toBeLessThanOrEqual(941); }
+    for (let i = 0; i < rs.length; i++) for (let j = i + 1; j < rs.length; j++) { const a = rs[i]!, b = rs[j]!; expect(a.x1 <= b.x0 || b.x1 <= a.x0 || a.y1 <= b.y0 || b.y1 <= a.y0).toBe(true); }
+  });
   it("all settings texts exist in Persian and English", () => {
     for (const k of Object.keys(SETTINGS_EN) as (keyof typeof SETTINGS_EN)[]) {
       expect(SETTINGS_EN[k].length).toBeGreaterThan(0); expect(SETTINGS_FA[k].length).toBeGreaterThan(0);
@@ -59,7 +66,7 @@ describe("Settings: share link, layout, texts, assets", () => {
     expect(STRINGS.fa.setSound).not.toBe(STRINGS.en.setSound);
   });
   it("the art and music are in place", () => {
-    for (const f of ["desktop/settings-frame.webp", "windows/language-bg.webp", "windows/login-bg.webp", "windows/about-bg.webp", "windows/share-bg.webp", "windows/flag-en.webp", "windows/flag-fa.webp", "windows/flag-tr.webp", "windows/flag-ar.webp", "audio/music.mp3"])
+    for (const f of ["desktop/settings-frame.webp", "desktop/settings-hub-bg.webp", "windows/language-bg.webp", "windows/login-bg.webp", "windows/about-bg.webp", "windows/share-bg.webp", "windows/flag-en.webp", "windows/flag-fa.webp", "windows/flag-tr.webp", "windows/flag-ar.webp", "audio/music.mp3"])
       expect(existsSync(file(`public/assets/${f}`)), f).toBe(true);
   });
 });

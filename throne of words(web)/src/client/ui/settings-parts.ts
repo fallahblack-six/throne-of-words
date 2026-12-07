@@ -1,7 +1,6 @@
 /** Icons, hub tiles, language slots and small helpers of the Settings screen. */
 import { pos, r } from "./settings-layout";
 import type { Rect } from "./layout";
-import type { SettingsView } from "./settings-screen";
 
 export const at = (rect: Rect): string => Object.entries(pos(rect)).map(([k, v]) => `${k}:${v}`).join(";");
 export const svg = (markup: string): SVGElement => {
@@ -23,14 +22,6 @@ export const ICON = {
   eye: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>',
 } as const;
 
-export const HUB: { id: Exclude<SettingsView, "hub">; label: string; sub: string; icon: keyof typeof ICON }[] = [
-  { id: "sound", label: "setSound", sub: "setSoundSub", icon: "sound" },
-  { id: "language", label: "language", sub: "setLanguageSub", icon: "language" },
-  { id: "login", label: "setLogin", sub: "setLoginSub", icon: "login" },
-  { id: "about", label: "setAbout", sub: "setAboutSub", icon: "about" },
-  { id: "share", label: "setShare", sub: "setShareSub", icon: "share" },
-  { id: "guide", label: "setGuide", sub: "setGuideSub", icon: "guide" },
-];
 export const LANG_SLOTS: { code: "en" | "fa" | "tr" | "ar"; name: string; dir: "ltr" | "rtl"; at: Rect }[] = [
   { code: "en", name: "English", dir: "ltr", at: r(305, 380, 750, 532) },
   { code: "fa", name: "فارسی", dir: "rtl", at: r(805, 380, 1230, 532) },
