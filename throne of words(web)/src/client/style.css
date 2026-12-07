@@ -201,3 +201,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .gw-rooms { list-style: none; margin: .8cqw 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .4cqw 1.6cqw; }
 .gw-rooms li { display: flex; justify-content: space-between; gap: 1cqw; font-size: 1.3cqw; color: #fff; }
 .gw-rooms small { color: #ffd23a; white-space: nowrap; }
+
+/* Loading screen: approved art; the bar, percent and texts are live. */
+.ld-stage { background: var(--bg) center / 100% 100% no-repeat, linear-gradient(#2a1b5a, #150b33); }
+.ld-title { position: absolute; margin: 0; display: grid; place-items: center; font-size: 3.7cqw; line-height: 1; filter: drop-shadow(0 .3cqw 0 #5a2a00) drop-shadow(0 0 1.2cqw rgba(255, 190, 60, .7)); }
+.ld-half { position: absolute; overflow: hidden; background: linear-gradient(180deg, #120610, #281226 50%, #170a18); box-shadow: inset 0 .2cqw .5cqw rgba(0, 0, 0, .8); }
+.ld-l { border-radius: 1.2cqw 0 0 1.2cqw; } .ld-r { border-radius: 0 1.2cqw 1.2cqw 0; }
+.ld-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(180deg, #e27cff, #a02ee0 45%, #6a1fb8); box-shadow: inset 0 .25cqw .4cqw rgba(255, 255, 255, .45); }
+.ld-fill.tip { border-right: .4cqw solid #ffd23a; box-shadow: inset 0 .25cqw .4cqw rgba(255, 255, 255, .45), .3cqw 0 1cqw rgba(255, 200, 60, .9); }
+.ld-pct { position: absolute; display: grid; place-items: center; border-radius: 50%; font: 800 2.1cqw "Palatino Linotype", Georgia, sans-serif; color: #fff; direction: ltr; text-shadow: 0 .15cqw .3cqw #000;
+  background: radial-gradient(circle at 50% 40%, #5a1a78, #2a0842 70%); }
+.ld-tip { position: absolute; margin: 0; display: grid; place-items: center; text-align: center; font: 700 1.62cqw/1.15 "Trebuchet MS", "Segoe UI", Tahoma, sans-serif; color: #fff; text-shadow: 0 .15cqw .35cqw #000; transition: opacity .2s; }
+.ld-tip.swap { opacity: 0; }

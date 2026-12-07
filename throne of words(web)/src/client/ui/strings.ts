@@ -1,4 +1,5 @@
 import type { LanguageCode } from "../../shared/vocabulary";
+import { LOADING_EN, LOADING_FA } from "./loading-strings";
 import { SETTINGS_EN, SETTINGS_FA } from "./settings-strings";
 
 const enBase = {
@@ -22,7 +23,7 @@ const enBase = {
   vsScreen: "Offline match: you versus the Bot", vsStart: "Start Game", vsBack: "Back to main menu", vsHome: "Home", leave: "Leave",
 };
 
-const en = { ...enBase, ...SETTINGS_EN };
+const en = { ...enBase, ...SETTINGS_EN, ...LOADING_EN };
 export type StringKey = keyof typeof en;
 
 const faBase: Record<keyof typeof enBase, string> = {
@@ -46,7 +47,7 @@ const faBase: Record<keyof typeof enBase, string> = {
   vsScreen: "مسابقه آفلاین: شما در برابر ربات", vsStart: "شروع بازی", vsBack: "بازگشت به منوی اصلی", vsHome: "خانه", leave: "ترک بازی",
 };
 
-const fa: Record<StringKey, string> = { ...faBase, ...SETTINGS_FA };
+const fa: Record<StringKey, string> = { ...faBase, ...SETTINGS_FA, ...LOADING_FA };
 
 export const STRINGS: Record<"fa" | "en", Record<StringKey, string>> = { fa, en };
 

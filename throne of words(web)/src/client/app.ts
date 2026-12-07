@@ -4,11 +4,13 @@ import { systemClock } from "../shared/engine/types";
 import { parseOfflineConfig } from "../shared/offline";
 import type { LanguageCode } from "../shared/vocabulary";
 import { GameAudio } from "./app/audio";
+import { MATCH_MIN_MS, PRELOAD_ART, preloadImages, STARTUP_MIN_MS } from "./app/loading";
 import { startOfflineGame } from "./app/offline-game";
 import { loadSettings, saveSettings } from "./app/settings-store";
 import { LocalEconomyService } from "./app/local-economy";
 import { loadVocabulary } from "./app/vocabulary-loader";
 import { el } from "./ui/dom";
+import { buildLoadingScreen } from "./ui/loading-screen";
 import { buildMatchScreen } from "./ui/match-screen";
 import { buildMenu } from "./ui/menu";
 import { buildSettingsScreen, type SettingsView } from "./ui/settings-screen";
@@ -56,10 +58,18 @@ export function startApp(root: HTMLElement): void {
     show(buildVsScreen({ lang, onStart: () => void play(), onBack: menu, onHome: menu }));
   };
 
+  /** Runs `task` behind the Loading screen (at least `minMs`), then hands its result on. */
+  const withLoading = <T,>(minMs: number, task: (report: (f: number) => void) => Promise<T>, onDone: (r: T) => void): void => {
+    applyLang();
+    const ld = buildLoadingScreen({ lang, minMs, task, onDone });
+    show(ld.root);
+    dispose = ld.dispose;
+  };
+
   const play = async (): Promise<void> => {
     const t = makeT(lang);
-    show(el("div", { class: "dk" }, el("p", { class: "boot" }, t("loading"))));
-    const res = await startOfflineGame({ economy, config, language: lang, loadVocabulary, clock: systemClock, seed: (Math.random() * 2 ** 32) >>> 0 });
+    const res = await new Promise<Awaited<ReturnType<typeof startOfflineGame>>>((done) => withLoading(MATCH_MIN_MS,
+      () => startOfflineGame({ economy, config, language: lang, loadVocabulary, clock: systemClock, seed: (Math.random() * 2 ** 32) >>> 0 }), done));
     if (!res.ok) {
       show(el("div", { class: "dk" }, el("div", { class: "mpanel" }, el("p", { class: "msg bad" }, t(res.reason === "load_failed" ? "loadFailed" : "notEnough")),
         el("button", { class: "gbtn", onclick: menu }, t("back")))));
@@ -74,5 +84,12 @@ export function startApp(root: HTMLElement): void {
     dispose = screen.dispose;
   };
 
-  menu();
+  // Startup: real preloading of the art and the word bank behind the Loading screen.
+  const base = import.meta.env.BASE_URL;
+  const urls = PRELOAD_ART.map((n) => new URL(`${base}assets/${n}.webp`, document.baseURI).href);
+  withLoading(STARTUP_MIN_MS, async (report) => {
+    let art = 0, bank = 0;
+    const push = (): void => report(art * 0.85 + bank * 0.15);
+    await Promise.all([preloadImages(urls, (f) => { art = f; push(); }), loadVocabulary(lang).then(() => { bank = 1; push(); }, () => { bank = 1; push(); })]);
+  }, menu);
 }
