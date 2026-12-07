@@ -5,7 +5,7 @@ import { AUTH_AVAILABLE, submitCredentials, validateCredentials } from "../src/c
 import { DEFAULT_SETTINGS, loadSettings, sanitizeSettings, saveSettings, SETTINGS_KEY } from "../src/client/app/settings-store";
 import { gameLink } from "../src/client/app/share";
 import { HUB_BACK, HUB_CLOSE, HUB_ITEMS } from "../src/client/ui/settings-hub";
-import { CROPS, fitCrop, FRAME_CONTENT, FRAME_LEFT, FRAME_RIGHT, H, W } from "../src/client/ui/settings-layout";
+import { CROPS, fitCrop, FRAME_CONTENT, H, W } from "../src/client/ui/settings-layout";
 import { SETTINGS_EN, SETTINGS_FA } from "../src/client/ui/settings-strings";
 import { STRINGS } from "../src/client/ui/strings";
 
@@ -50,7 +50,7 @@ describe("Settings: share link, layout, texts, assets", () => {
       expect(scale).toBeGreaterThan(0.3);
       expect(c.crop.x1).toBeLessThanOrEqual(W); expect(c.crop.y1).toBeLessThanOrEqual(H);
     }
-    expect(FRAME_LEFT.x1).toBeLessThan(FRAME_RIGHT.x0);
+    for (const i of HUB_ITEMS) { expect(i.at.x0).toBeGreaterThanOrEqual(FRAME_CONTENT.x0); expect(i.at.x1).toBeLessThanOrEqual(FRAME_CONTENT.x1); }
   });
   it("the hub has six tiles on the approved art, inside it and not overlapping", () => {
     expect(HUB_ITEMS.map((i) => i.id)).toEqual(["sound", "language", "login", "about", "share", "guide"]);
@@ -66,7 +66,7 @@ describe("Settings: share link, layout, texts, assets", () => {
     expect(STRINGS.fa.setSound).not.toBe(STRINGS.en.setSound);
   });
   it("the art and music are in place", () => {
-    for (const f of ["desktop/settings-frame.webp", "desktop/settings-hub-bg.webp", "windows/language-bg.webp", "windows/login-bg.webp", "windows/about-bg.webp", "windows/share-bg.webp", "windows/flag-en.webp", "windows/flag-fa.webp", "windows/flag-tr.webp", "windows/flag-ar.webp", "audio/music.mp3"])
+    for (const f of ["desktop/settings-panel-bg.webp", "desktop/settings-hub-bg.webp", "windows/language-bg.webp", "windows/login-bg.webp", "windows/about-bg.webp", "windows/share-bg.webp", "windows/flag-en.webp", "windows/flag-fa.webp", "windows/flag-tr.webp", "windows/flag-ar.webp", "audio/music.mp3"])
       expect(existsSync(file(`public/assets/${f}`)), f).toBe(true);
   });
 });

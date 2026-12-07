@@ -26,6 +26,12 @@ export interface HubOptions {
   readonly onBack: () => void;
 }
 
+/** Close (X) and Back sit in the same place on the hub art and on the clean panel plate. */
+export const closeButton = (lang: LanguageCode, onclick: () => void): HTMLElement =>
+  el("button", { class: "hot hot-top", style: at(HUB_CLOSE), "aria-label": makeT(lang)("close"), onclick });
+export const backButton = (lang: LanguageCode, onclick: () => void): HTMLElement =>
+  el("button", { class: "hot hot-join", style: at(HUB_BACK), "aria-label": makeT(lang)("stBack"), onclick }, ...(isRtl(lang) ? [el("span", { class: "hub-fa-back" }, makeT(lang)("stBack"))] : []));
+
 /** Hub children. The art carries English texts; for Persian the text zone of each tile is redrawn in the same purple. */
 export function buildHubChildren(o: HubOptions): HTMLElement[] {
   const t = makeT(o.lang);
@@ -38,8 +44,8 @@ export function buildHubChildren(o: HubOptions): HTMLElement[] {
   });
   return [
     el("h1", { class: "sr-only" }, t("settings")),
-    el("button", { class: "hot hot-top", style: at(HUB_CLOSE), "aria-label": t("close"), onclick: o.onBack }),
+    closeButton(o.lang, o.onBack),
     ...tiles,
-    el("button", { class: "hot hot-join", style: at(HUB_BACK), "aria-label": t("stBack"), onclick: o.onBack }, ...(fa ? [el("span", { class: "hub-fa-back" }, t("stBack"))] : [])),
+    backButton(o.lang, o.onBack),
   ];
 }

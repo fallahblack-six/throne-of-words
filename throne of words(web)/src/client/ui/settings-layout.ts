@@ -1,10 +1,7 @@
 import { pos, REF_W, type Rect } from "./layout";
 
-/** Settings screen geometry. Everything is on the approved Sound frame (1672 x 941); only the centre panel changes between sections. */
-export const FRAME_CLOSE: Rect = { x0: 1262, y0: 150, x1: 1354, y1: 242 };
-export const FRAME_CONTENT: Rect = { x0: 430, y0: 236, x1: 1243, y1: 718 };
-export const FRAME_LEFT: Rect = { x0: 490, y0: 735, x1: 800, y1: 832 };
-export const FRAME_RIGHT: Rect = { x0: 885, y0: 735, x1: 1185, y1: 832 };
+/** Settings geometry on the approved hub art (1672 x 941). The art outside the panel never changes; only the panel content does. */
+export const FRAME_CONTENT: Rect = { x0: 420, y0: 336, x1: 1252, y1: 740 };
 
 /** Window art references are 1536 x 1024. Each is scaled to fit the frame (never stretched or cut). */
 export const W = 1536;
