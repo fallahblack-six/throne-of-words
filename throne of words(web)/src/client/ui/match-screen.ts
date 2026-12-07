@@ -1,9 +1,36 @@
 import type { OfflineMatchConfig, OfflineMatchSession, OfflineMatchState } from "../../shared/offline";
 import type { LanguageCode, VocabFile } from "../../shared/vocabulary";
-import { menuAsset } from "./menu";
 import { el } from "./dom";
+import { pos, REF_W, type Rect } from "./layout";
+export type { Rect } from "./layout";
 import { buildResult } from "./result-view";
 import { isRtl, makeT } from "./strings";
+
+/** Geometry of the approved Gameplay art (1672 x 941 px, same grid as menu and VS). Live elements sit exactly on top of it. */
+export const PLAY_TIMER: Rect = { x0: 786, y0: 26, x1: 946, y1: 80 };
+export const PLAY_ROUND: Rect = { x0: 736, y0: 98, x1: 936, y1: 128 };
+export const PLAY_SCORE_ME: Rect = { x0: 352, y0: 78, x1: 476, y1: 128 };
+export const PLAY_SCORE_BOT: Rect = { x0: 1206, y0: 78, x1: 1326, y1: 128 };
+export const PLAY_STARS_ME: Rect = { x0: 328, y0: 136, x1: 488, y1: 186 };
+export const PLAY_STARS_BOT: Rect = { x0: 1198, y0: 136, x1: 1358, y1: 186 };
+export const PLAY_CATEGORY: Rect = { x0: 535, y0: 290, x1: 852, y1: 552 };
+export const PLAY_LETTER: Rect = { x0: 880, y0: 335, x1: 1118, y1: 552 };
+export const PLAY_INFO: Rect = { x0: 440, y0: 626, x1: 1320, y1: 700 };
+export const PLAY_INPUT: Rect = { x0: 530, y0: 722, x1: 1008, y1: 790 };
+export const PLAY_SUBMIT: Rect = { x0: 1040, y0: 712, x1: 1292, y1: 802 };
+export const PLAY_SETTINGS: Rect = { x0: 640, y0: 842, x1: 826, y1: 884 };
+export const PLAY_LEAVE: Rect = { x0: 846, y0: 842, x1: 1032, y1: 884 };
+
+const art = (): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/play-bg.webp`, document.baseURI).href;
+const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
+const cq = (px: number): string => `${((px / REF_W) * 100).toFixed(3)}cqw`;
+const STAR = "M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.5l-6.3 3.7 1.5-7.1L1.8 9.2 9 8.4z";
+/** Provisional rule (owner has not defined stars yet): one star per point won, up to 3. */
+export const starsFor = (points: number): number => Math.max(0, Math.min(3, Math.floor(points)));
+export const formatClock = (ms: number): string => {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+};
 
 export interface MatchScreenOptions {
   readonly session: OfflineMatchSession;
@@ -15,52 +42,73 @@ export interface MatchScreenOptions {
   readonly now: () => number;
   readonly onAgain: () => void;
   readonly onMenu: () => void;
+  /** Opens Settings on top of the running match. */
+  readonly onSettings: () => void;
 }
 
-/** Live match view: card (letter + category), real countdown, word entry, scores, last-card result, final result. */
-export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; dispose: () => void } {
+/** Gameplay screen: approved art as background; live timer, scores, stars, category, letter, word entry on top. */
+export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; dispose: () => void; askLeave: () => void } {
   const t = makeT(o.lang);
+  const rtl = isRtl(o.lang);
   const { session, config } = o;
   const humanId = session.state.humanId;
   const botId = session.state.botId;
 
-  const round = el("div", { class: "round" });
-  const scores = el("div", { class: "scores" });
-  const letter = el("div", { class: "letter", "aria-live": "polite" });
-  const category = el("div", { class: "category" });
-  const barFill = el("div", { class: "bar-fill" });
-  const secs = el("span", { class: "secs" });
-  const last = el("p", { class: "last" });
-  const msg = el("p", { class: "msg", role: "status", "aria-live": "polite" });
-  const input = el("input", { class: "word", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false,
-    placeholder: t("typeWord"), "aria-label": t("typeWord"), dir: isRtl(o.lang) ? "rtl" : "ltr", enterkeyhint: "send" });
-  const confirm = el("div", { class: "overlay hidden" },
-    el("div", { class: "dialog" }, el("p", {}, t("quitConfirm")), el("div", { class: "row" },
+  const timer = el("div", { class: "pl pl-timer", style: at(PLAY_TIMER), "aria-live": "off" });
+  const round = el("div", { class: "pl pl-round", style: at(PLAY_ROUND), dir: rtl ? "rtl" : "ltr" });
+  const scoreMe = el("div", { class: "pl pl-score", style: at(PLAY_SCORE_ME) });
+  const scoreBot = el("div", { class: "pl pl-score", style: at(PLAY_SCORE_BOT) });
+  const starsMe = el("div", { class: "pl pl-stars", style: at(PLAY_STARS_ME) });
+  const starsBot = el("div", { class: "pl pl-stars", style: at(PLAY_STARS_BOT) });
+  const category = el("div", { class: "pl pl-plaque pl-category", style: at(PLAY_CATEGORY) });
+  const letter = el("div", { class: "pl pl-plaque pl-letter", style: at(PLAY_LETTER), "aria-live": "polite" });
+  const last = el("p", { class: "pl-last" });
+  const msg = el("p", { class: "pl-msg", role: "status", "aria-live": "polite" });
+  const info = el("div", { class: "pl pl-info", style: at(PLAY_INFO) }, last, msg);
+  const input = el("input", { class: "pl pl-input", style: at(PLAY_INPUT), type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false,
+    placeholder: t("typeWord"), "aria-label": t("typeWord"), dir: rtl ? "rtl" : "ltr", enterkeyhint: "send" });
+  const confirm = el("div", { class: "overlay pl-overlay hidden" },
+    el("div", { class: "mpanel pop", dir: rtl ? "rtl" : "ltr" }, el("p", {}, t("quitConfirm")), el("div", { class: "row" },
       el("button", { class: "gbtn", onclick: () => { session.forfeit(); confirm.classList.add("hidden"); render(); } }, t("yes")),
       el("button", { class: "gbtn alt", onclick: () => confirm.classList.add("hidden") }, t("no")))));
 
   const submit = (): void => {
     const res = session.submitHumanWord(input.value, session.state.round);
-    if (res.ok) { input.value = ""; msg.textContent = t("accepted"); msg.className = "msg ok"; }
-    else { msg.textContent = t(res.violation.code); msg.className = "msg bad"; }
+    if (res.ok) { input.value = ""; msg.textContent = t("accepted"); msg.className = "pl-msg ok"; }
+    else { msg.textContent = t(res.violation.code); msg.className = "pl-msg bad"; }
     render();
     input.focus();
   };
   input.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Enter") submit(); });
 
-  const playing = el("div", { class: "playing" }, round, scores,
-    el("div", { class: "card" }, letter, category),
-    el("div", { class: "timer" }, el("div", { class: "bar" }, barFill), secs),
-    last,
-    el("div", { class: "row" }, input, el("button", { class: "gbtn", onclick: submit }, t("submit"))),
-    msg,
-    el("button", { class: "gbtn alt quit", onclick: () => confirm.classList.remove("hidden") }, t("quit")));
-  const panel = el("div", { class: "mpanel", dir: isRtl(o.lang) ? "rtl" : "ltr" }, el("div", { class: "coins" }, ""), playing, confirm);
-  const coins = panel.firstElementChild as HTMLElement;
-  const root = el("div", { class: "dk", style: `--bg:url(${menuAsset("menu-bg")})` }, panel);
+  const btn = (cls: string, r: Rect, label: string, onclick: () => void): HTMLElement =>
+    el("button", { class: cls, style: at(r), "aria-label": label, title: label, onclick }, cls.includes("pill") ? label : "");
+
+  const stage = el("div", { class: "stage play-stage", role: "region", "aria-label": t("vsScreen"), dir: "ltr" },
+    timer, round, scoreMe, scoreBot, starsMe, starsBot, category, letter, info, input,
+    btn("hot hot-submit", PLAY_SUBMIT, t("submit"), submit),
+    btn("pill-how pl-pill", PLAY_SETTINGS, t("settings"), o.onSettings),
+    btn("pill-how pl-pill", PLAY_LEAVE, t("leave"), () => confirm.classList.remove("hidden")),
+    confirm);
+  const root = el("div", { class: "dk", style: `--bg:url(${art()})` }, stage);
+
+  const drawStars = (box: HTMLElement, points: number): void => {
+    const full = starsFor(points);
+    box.replaceChildren(...[0, 1, 2].map((i) => {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("class", i < full ? "star on" : "star off");
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", STAR);
+      svg.append(p);
+      return svg;
+    }));
+  };
 
   let shownRound = -1;
   let finished = false;
+  let shownMe = -1;
+  let shownBot = -1;
   const label = (id: string | null): string => (id === humanId ? t("you") : id === botId ? t("bot") : t("noAnswer"));
 
   function render(): void {
@@ -68,17 +116,21 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     if (s.phase === "finished") {
       if (!finished) {
         finished = true;
-        playing.replaceWith(buildResult(s, { t, balance: o.balance, entryFee: config.entryFee, onAgain: o.onAgain, onMenu: o.onMenu }));
-        confirm.remove();
+        const panel = el("div", { class: "mpanel pop", dir: rtl ? "rtl" : "ltr" },
+          buildResult(s, { t, balance: o.balance, entryFee: config.entryFee, onAgain: o.onAgain, onMenu: o.onMenu }));
+        confirm.replaceChildren(panel);
+        confirm.classList.remove("hidden");
+        input.disabled = true;
       }
       return;
     }
-    coins.textContent = `${t("coins")}: ${o.balance}`;
-    scores.textContent = `${t("you")} ${s.scores[humanId] ?? 0}  :  ${s.scores[botId] ?? 0} ${t("bot")}`;
     const left = Math.max(0, s.cardDeadline - o.now());
-    barFill.style.width = `${(left / config.cardTimeMs) * 100}%`;
-    barFill.classList.toggle("low", left < 5000);
-    secs.textContent = String(Math.ceil(left / 1000));
+    timer.textContent = formatClock(left);
+    timer.classList.toggle("low", left < 5000);
+    const me = s.scores[humanId] ?? 0;
+    const bot = s.scores[botId] ?? 0;
+    if (me !== shownMe) { shownMe = me; scoreMe.textContent = String(me); drawStars(starsMe, me); }
+    if (bot !== shownBot) { shownBot = bot; scoreBot.textContent = String(bot); drawStars(starsBot, bot); }
     if (s.round !== shownRound) {
       shownRound = s.round;
       round.textContent = s.suddenDeath ? `${t("suddenDeath")} ${s.round}` : `${t("card")} ${s.round} / ${config.cardsPerMatch}`;
@@ -89,8 +141,8 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     }
   }
 
-  const timer = window.setInterval(render, 100);
+  const tick = window.setInterval(render, 100);
   render();
   queueMicrotask(() => input.focus());
-  return { root, dispose: () => window.clearInterval(timer) };
+  return { root, askLeave: () => confirm.classList.remove("hidden"), dispose: () => { window.clearInterval(tick); } };
 }

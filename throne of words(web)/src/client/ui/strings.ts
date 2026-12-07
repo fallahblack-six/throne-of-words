@@ -1,6 +1,7 @@
 import type { LanguageCode } from "../../shared/vocabulary";
+import { SETTINGS_EN, SETTINGS_FA } from "./settings-strings";
 
-const en = {
+const enBase = {
   mainMenu: "Main menu", joinAdventure: "Join the Adventure!", howToPlay: "How to Play",
   slogan: "Life is a game full of excitement. Play well and enjoy it before Game Over!",
   comingSoon: "This part is not available yet.", language: "Language", settings: "Settings",
@@ -18,11 +19,13 @@ const en = {
   NOT_IN_CATEGORY: "That word is not accepted for this category.",
   STALE_CARD: "That card was already decided.", CARD_EXPIRED: "Time is up for this card.",
   MATCH_FINISHED: "The match is over.",
+  vsScreen: "Offline match: you versus the Bot", vsStart: "Start Game", vsBack: "Back to main menu", vsHome: "Home", leave: "Leave",
 };
 
+const en = { ...enBase, ...SETTINGS_EN };
 export type StringKey = keyof typeof en;
 
-const fa: Record<StringKey, string> = {
+const faBase: Record<keyof typeof enBase, string> = {
   mainMenu: "منوی اصلی", joinAdventure: "به ماجراجویی بپیوندید!", howToPlay: "راهنمای بازی",
   slogan: "زندگی بازی‌ای پر از هیجان است. خوب بازی کن و قبل از پایان بازی لذت ببر!",
   comingSoon: "این بخش هنوز در دسترس نیست.", language: "زبان", settings: "تنظیمات",
@@ -40,7 +43,10 @@ const fa: Record<StringKey, string> = {
   NOT_IN_CATEGORY: "این کلمه برای این دسته پذیرفته نیست.",
   STALE_CARD: "این کارت قبلاً تعیین تکلیف شده است.", CARD_EXPIRED: "زمان این کارت تمام شد.",
   MATCH_FINISHED: "مسابقه تمام شده است.",
+  vsScreen: "مسابقه آفلاین: شما در برابر ربات", vsStart: "شروع بازی", vsBack: "بازگشت به منوی اصلی", vsHome: "خانه", leave: "ترک بازی",
 };
+
+const fa: Record<StringKey, string> = { ...faBase, ...SETTINGS_FA };
 
 export const STRINGS: Record<"fa" | "en", Record<StringKey, string>> = { fa, en };
 

@@ -8,6 +8,8 @@ export interface MenuActions {
   readonly lang: LanguageCode;
   readonly onOffline: () => void;
   readonly onToggleLanguage: () => void;
+  /** Opens Settings (the guide when started from How to Play). */
+  readonly onSettings: (view?: "guide") => void;
 }
 
 const asset = (name: string): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/${name}.webp`, document.baseURI).href;
@@ -36,14 +38,14 @@ export function buildMenu(a: MenuActions): HTMLElement {
     el("h1", { class: "sr-only" }, "Throne of Words"),
     el("nav", { "aria-label": "Top menu" }, ...TOP.map((id, i) =>
       el("button", { class: "hot hot-top", style: at(topRect(TOP_CENTERS[i]!), i), "aria-label": t(id),
-        onclick: id === "language" ? a.onToggleLanguage : soon }))),
+        onclick: id === "language" ? a.onToggleLanguage : id === "settings" ? () => a.onSettings() : soon }))),
     ...ROOM_CATALOG.map((room, i) => {
       const isOffline = room.id === "offline";
       return el("button", { class: "hot hot-room", "data-room": room.id, style: at(ROOM_RECTS[i]!, 4 + i),
         "aria-label": isOffline ? `${t("offline")} ${t("playVsBot")}` : room.displayName, onclick: isOffline ? a.onOffline : soon });
     }),
     el("button", { class: "hot hot-join", style: at(JOIN, 15), "aria-label": t("joinAdventure"), onclick: a.onOffline }),
-    el("button", { class: "pill-how", style: at(HOW, 16), dir: isRtl(a.lang) ? "rtl" : "ltr", onclick: soon }, t("howToPlay")),
+    el("button", { class: "pill-how", style: at(HOW, 16), dir: isRtl(a.lang) ? "rtl" : "ltr", onclick: () => a.onSettings("guide") }, t("howToPlay")),
     el("p", { class: "slogan", style: at(SLOGAN, 17), dir: isRtl(a.lang) ? "rtl" : "ltr" }, t("slogan")),
     toast,
   );
