@@ -1,4 +1,5 @@
 import { el } from "./dom";
+import { buildPlates, VS_PLATES } from "./plates";
 import { pos, type Rect } from "./layout";
 import { makeT } from "./strings";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -28,6 +29,7 @@ export function buildVsScreen(a: VsActions): HTMLElement {
     el("button", { class: `hot ${cls}`, style: at(r), "aria-label": t(key), title: t(key), onclick });
   const stage = el("div", { class: "stage vs-stage", role: "region", "aria-label": t("vsScreen") },
     el("h1", { class: "sr-only" }, `${t("vsScreen")}: ${t("you")} / ${t("bot")}`),
+    ...buildPlates(a.lang, VS_PLATES),
     btn("hot-back", VS_BACK, "vsBack", a.onBack),
     btn("hot-home", VS_HOME, "vsHome", a.onHome),
     btn("hot-start", VS_START, "vsStart", a.onStart));

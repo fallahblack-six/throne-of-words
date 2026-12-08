@@ -1,6 +1,7 @@
 import type { OfflineMatchConfig, OfflineMatchSession, OfflineMatchState } from "../../shared/offline";
 import type { LanguageCode, VocabFile } from "../../shared/vocabulary";
 import { el } from "./dom";
+import { buildPlates, PLAY_PLATES } from "./plates";
 import { pos, REF_W, type Rect } from "./layout";
 export type { Rect } from "./layout";
 import { buildResult } from "./result-view";
@@ -89,7 +90,7 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     el("button", { class: cls, style: at(r), "aria-label": label, title: label, onclick }, cls.includes("pill") ? label : "");
 
   const stage = el("div", { class: "stage play-stage", role: "region", "aria-label": t("vsScreen"), dir: "ltr" },
-    timer, round, scoreMe, scoreBot, category, letter, reveal, info, input,
+    timer, round, scoreMe, scoreBot, ...buildPlates(o.lang, PLAY_PLATES), category, letter, reveal, info, input,
     btn("hot hot-submit", PLAY_SUBMIT, t("submit"), submit),
     btn("pill-how pl-pill", PLAY_SETTINGS, t("settings"), o.onSettings),
     btn("pill-how pl-pill", PLAY_LEAVE, t("leave"), () => confirm.classList.remove("hidden")),

@@ -4,6 +4,7 @@ import { submitCredentials, type AuthError } from "../app/auth";
 import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from "../app/settings-store";
 import { copyText, gameLink, shareGame } from "../app/share";
 import { el } from "./dom";
+import { buildPlates, SETTINGS_PLATES } from "./plates";
 import { backButton, buildHubChildren, closeButton, HUB_ART } from "./settings-hub";
 import { asset, AVAILABLE, at, ICON, LANG_SLOTS, svg } from "./settings-parts";
 import { box, CROPS, cq, fit, fitCrop, FRAME_CONTENT, fs, H, r, W, type CropId } from "./settings-layout";
@@ -171,10 +172,10 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
     toastRef = null;
     root.style.setProperty("--bg", `url(${view === "hub" ? HUB_ART() : asset("desktop", "settings-panel-bg")})`);
     stage.setAttribute("aria-label", t(TITLES[view]));
-    if (view === "hub") { stage.replaceChildren(...buildHubChildren({ lang, lockLanguage: o.lockLanguage, onPick: go, onBack: close })); return; }
+    if (view === "hub") { stage.replaceChildren(...buildHubChildren({ lang, lockLanguage: o.lockLanguage, onPick: go, onBack: close }), ...buildPlates(lang, SETTINGS_PLATES)); return; }
     const content = view === "sound" ? soundView() : view === "language" ? languageView() : view === "login" ? loginView() : view === "about" ? aboutView() : view === "share" ? shareView() : guideView();
     stage.replaceChildren(
-      el("h1", { class: "sr-only" }, t(TITLES[view])), closeButton(lang, up), content, backButton(lang, up));
+      el("h1", { class: "sr-only" }, t(TITLES[view])), closeButton(lang, up), content, backButton(lang, up), ...buildPlates(lang, SETTINGS_PLATES));
   }
 
   root.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") { e.stopPropagation(); up(); } });
