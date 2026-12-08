@@ -84,10 +84,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pl-timer.low { color: #ff9a5a; }
 .pl-round { font-size: 1.2cqw; font-weight: 800; color: #ffe9a8; background: rgba(27, 6, 64, .78); border-radius: 999px; border: .12cqw solid #d9992e; }
 .pl-score { font-weight: 800; font-size: 3.2cqw; line-height: 1; background: linear-gradient(#3b0a4d, #2a0646); border-radius: .8cqw; }
-.pl-stars { grid-auto-flow: column; justify-content: center; gap: .15cqw; }
-.pl-stars .star { width: 3cqw; height: 3cqw; filter: drop-shadow(0 .1cqw .25cqw #000); }
-.star.on path { fill: #ffd23f; stroke: #b9780f; stroke-width: 1; }
-.star.off path { fill: #3a2a52; stroke: #7b6a99; stroke-width: 1; }
 .pl-plaque { border-radius: 2.2cqw; border: .3cqw solid transparent; padding: 0 1.2cqw; overflow: hidden; word-break: break-word;
   background: radial-gradient(circle at 50% 38%, #8a35d8, #3a0f78 55%, #1b0640) padding-box, linear-gradient(180deg, #fff0a8, #d9992e 50%, #9c5f12 60%, #f4d468) border-box;
   box-shadow: inset 0 0 2cqw rgba(0, 0, 0, .55), 0 0 2.4cqw rgba(255, 200, 80, .6); }
