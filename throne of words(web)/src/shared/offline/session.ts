@@ -24,6 +24,9 @@ export class OfflineMatchSession {
     this.replan();
   }
 
+  /** Pause after a bot answer before the next card starts, so the host can show the word. Card time is unaffected. */
+  botRevealMs = 0;
+
   get state(): OfflineMatchState {
     return this.current;
   }
@@ -60,7 +63,13 @@ export class OfflineMatchSession {
     const result = this.engine.applyAction(this.current, playerId, action, at(atMs));
     if (result.ok) {
       this.current = result.state;
-      if (this.current.round !== before) this.replan();
+      if (this.current.round !== before) {
+        if (playerId === this.bot.playerId && action.type === "submit_word") {
+          const s = this.current;
+          this.current = { ...s, cardStartedAt: s.cardStartedAt + this.botRevealMs, cardDeadline: s.cardDeadline + this.botRevealMs };
+        }
+        this.replan();
+      }
     }
     return result;
   }

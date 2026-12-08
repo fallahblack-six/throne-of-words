@@ -89,10 +89,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: inset 0 0 2cqw rgba(0, 0, 0, .55), 0 0 2.4cqw rgba(255, 200, 80, .6); }
 .pl-category { font-weight: 800; font-size: 3.2cqw; line-height: 1.1; color: #ffe38a; text-shadow: 0 0 1.4cqw rgba(255, 190, 60, .9), 0 .2cqw .4cqw #000; }
 .pl-letter { font: 800 12.5cqw/1 "Palatino Linotype", Georgia, serif; background: radial-gradient(circle at 50% 38%, #8a35d8, #3a0f78 55%, #1b0640) padding-box, linear-gradient(180deg, #fff0a8, #d9992e 50%, #9c5f12 60%, #f4d468) border-box; color: #ffd45a; text-shadow: 0 0 2cqw rgba(255, 190, 60, .95), 0 .3cqw .5cqw #000; }
-.pl-info { flex-direction: column; font-size: 1.35cqw; font-weight: 800; gap: .3cqw; pointer-events: none; }
-.pl-last { margin: 0; color: #ffe9a8; min-height: 1.3em; }
+.pl-info { flex-direction: column; justify-content: center; font-size: 2.1cqw; line-height: 1.25; font-weight: 800; gap: .4cqw; color: #000; text-shadow: none; pointer-events: none; }
+.pl-last, .pl-msg { padding: 0 1.6cqw; color: #000; background: linear-gradient(#fff6cf, #f4d468); border: .18cqw solid #6a2bb0; border-radius: 999px; }
+.pl-last:empty, .pl-msg:empty { visibility: hidden; }
+.pl-last { margin: 0; min-height: 1.3em; }
 .pl-msg { margin: 0; min-height: 1.3em; }
-.pl-msg.ok { color: #7cf09a; } .pl-msg.bad { color: #ffb877; }
+.pl-reveal { z-index: 3; align-content: center; gap: 1cqw; font-size: 2.4cqw; font-weight: 800; color: #fff; background: radial-gradient(circle at 50% 40%, #7a2cc8, #2a0a5c 70%, #1b0640); border: .45cqw solid #f4c24a; border-radius: 2.4cqw; box-shadow: 0 0 3cqw rgba(255, 190, 60, .7); transition: opacity .5s ease; }
+.pl-reveal.hidden { display: none; }
+.pl-reveal.fading { opacity: 0; }
+.pl-reveal-word { font-size: 7.5cqw; line-height: 1.25; color: #ffe38a; word-break: break-word; padding: 0 1.5cqw; }
 .pl-input { display: block; padding: 0 1.4cqw; font: 700 2.2cqw "Trebuchet MS", "Segoe UI", Tahoma, sans-serif; color: #fff; text-align: start; border: 0; border-radius: 1.2cqw;
   background: linear-gradient(#1f0540, #190333); -webkit-user-select: text; user-select: text; }
 .pl-input::placeholder { color: #b9a1e6; font-style: italic; }

@@ -13,7 +13,11 @@ export const PLAY_SCORE_ME: Rect = { x0: 352, y0: 78, x1: 476, y1: 128 };
 export const PLAY_SCORE_BOT: Rect = { x0: 1206, y0: 78, x1: 1326, y1: 128 };
 export const PLAY_CATEGORY: Rect = { x0: 535, y0: 290, x1: 852, y1: 552 };
 export const PLAY_LETTER: Rect = { x0: 880, y0: 335, x1: 1118, y1: 552 };
-export const PLAY_INFO: Rect = { x0: 440, y0: 626, x1: 1320, y1: 700 };
+export const PLAY_INFO: Rect = { x0: 440, y0: 606, x1: 1320, y1: 712 };
+export const PLAY_REVEAL: Rect = { x0: 456, y0: 270, x1: 1216, y1: 580 };
+/** How long the bot's word stays up (including the fade) before the next card appears. */
+export const BOT_REVEAL_MS = 3500;
+export const BOT_FADE_MS = 500;
 export const PLAY_INPUT: Rect = { x0: 530, y0: 722, x1: 1008, y1: 790 };
 export const PLAY_SUBMIT: Rect = { x0: 1040, y0: 712, x1: 1292, y1: 802 };
 export const PLAY_SETTINGS: Rect = { x0: 640, y0: 842, x1: 826, y1: 884 };
@@ -57,7 +61,13 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
   const letter = el("div", { class: "pl pl-plaque pl-letter", style: at(PLAY_LETTER), "aria-live": "polite" });
   const last = el("p", { class: "pl-last" });
   const msg = el("p", { class: "pl-msg", role: "status", "aria-live": "polite" });
-  const info = el("div", { class: "pl pl-info", style: at(PLAY_INFO) }, last, msg);
+  const info = el("div", { class: "pl pl-info", style: at(PLAY_INFO), dir: rtl ? "rtl" : "ltr" }, last, msg);
+  const revealWord = el("strong", { class: "pl-reveal-word" });
+  const reveal = el("div", { class: "pl pl-reveal hidden", style: at(PLAY_REVEAL), dir: rtl ? "rtl" : "ltr", role: "status" },
+    el("span", {}, `${t("bot")} ${t("answered")}`), revealWord);
+  session.botRevealMs = BOT_REVEAL_MS;
+  let revealUntil = 0;
+  let seenRounds = 0;
   const input = el("input", { class: "pl pl-input", style: at(PLAY_INPUT), type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: false,
     placeholder: t("typeWord"), "aria-label": t("typeWord"), dir: rtl ? "rtl" : "ltr", enterkeyhint: "send" });
   const confirm = el("div", { class: "overlay pl-overlay hidden" },
@@ -66,6 +76,7 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
       el("button", { class: "gbtn alt", onclick: () => confirm.classList.add("hidden") }, t("no")))));
 
   const submit = (): void => {
+    if (o.now() < revealUntil) return;
     const res = session.submitHumanWord(input.value, session.state.round);
     if (res.ok) { input.value = ""; msg.textContent = t("accepted"); msg.className = "pl-msg ok"; }
     else { msg.textContent = t(res.violation.code); msg.className = "pl-msg bad"; }
@@ -78,7 +89,7 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     el("button", { class: cls, style: at(r), "aria-label": label, title: label, onclick }, cls.includes("pill") ? label : "");
 
   const stage = el("div", { class: "stage play-stage", role: "region", "aria-label": t("vsScreen"), dir: "ltr" },
-    timer, round, scoreMe, scoreBot, category, letter, info, input,
+    timer, round, scoreMe, scoreBot, category, letter, reveal, info, input,
     btn("hot hot-submit", PLAY_SUBMIT, t("submit"), submit),
     btn("pill-how pl-pill", PLAY_SETTINGS, t("settings"), o.onSettings),
     btn("pill-how pl-pill", PLAY_LEAVE, t("leave"), () => confirm.classList.remove("hidden")),
@@ -94,6 +105,26 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
 
   function render(): void {
     const s: OfflineMatchState = session.advance();
+    const now = o.now();
+    const me = s.scores[humanId] ?? 0;
+    const bot = s.scores[botId] ?? 0;
+    if (me !== shownMe) { shownMe = me; scoreMe.textContent = String(me); }
+    if (bot !== shownBot) { shownBot = bot; scoreBot.textContent = String(bot); }
+    if (s.rounds.length > seenRounds) {
+      seenRounds = s.rounds.length;
+      const rec = s.rounds[s.rounds.length - 1]!;
+      if (rec.winnerId === botId && rec.word) {
+        revealUntil = s.phase === "playing" ? s.cardStartedAt : now + BOT_REVEAL_MS;
+        revealWord.textContent = rec.word;
+        msg.textContent = "";
+      }
+    }
+    // The cards (and the result panel) wait until the bot's word has been shown; quitting skips the wait.
+    const revealing = now < revealUntil && s.result?.reason !== "forfeit";
+    reveal.classList.toggle("hidden", !revealing);
+    reveal.classList.toggle("fading", revealing && revealUntil - now <= BOT_FADE_MS);
+    input.readOnly = revealing;
+    if (revealing) return;
     if (s.phase === "finished") {
       if (!finished) {
         finished = true;
@@ -108,10 +139,6 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     const left = Math.max(0, s.cardDeadline - o.now());
     timer.textContent = formatClock(left);
     timer.classList.toggle("low", left < 5000);
-    const me = s.scores[humanId] ?? 0;
-    const bot = s.scores[botId] ?? 0;
-    if (me !== shownMe) { shownMe = me; scoreMe.textContent = String(me); }
-    if (bot !== shownBot) { shownBot = bot; scoreBot.textContent = String(bot); }
     if (s.round !== shownRound) {
       shownRound = s.round;
       round.textContent = s.suddenDeath ? `${t("suddenDeath")} ${s.round}` : `${t("card")} ${s.round} / ${config.cardsPerMatch}`;
