@@ -8,7 +8,7 @@ describe("Offline economy (separate from the engine)", () => {
     const eco = new InMemoryEconomyService({ p1: { coins: 500, cups: 7 } });
     const r = await chargeOfflineEntry(eco, "p1", 100, new FakeClock(5));
     expect(r).toEqual({ ok: true, balanceAfter: 400 });
-    expect(await eco.getBalance("p1")).toEqual({ coins: 400, cups: 7 });
+    expect(await eco.getBalance("p1")).toEqual({ coins: 400, cups: 7, diamonds: 0 });
     expect(eco.ledger[0]).toMatchObject({ coinsDelta: -100, reason: "offline_entry_fee" });
   });
 
@@ -34,7 +34,7 @@ describe("Offline economy (separate from the engine)", () => {
       else while (s.state.phase === "playing") s.submitHumanWord(tinyAnswer(s.state.card.letter));
       const d = settleOfflineMatch();
       await eco.record({ playerId: "p1", coinsDelta: d.coinsDelta, cupsDelta: d.cupsDelta, reason: "offline_settlement", at: 1 });
-      expect(await eco.getBalance("p1")).toEqual({ coins: 500 - cfg.entryFee, cups: 10 });
+      expect(await eco.getBalance("p1")).toEqual({ coins: 500 - cfg.entryFee, cups: 10, diamonds: 0 });
     }
   });
 });

@@ -46,6 +46,6 @@ describe("Offline entry from the UI layer", () => {
     r.session.forfeit();
     expect(r.session.state.result?.reason).toBe("forfeit");
     expect(settleOfflineMatch()).toEqual({ coinsDelta: 0, cupsDelta: 0 });
-    expect(await economy.getBalance()).toEqual({ coins: 500 - cfg.entryFee, cups: 0 });
+    expect(await economy.getBalance()).toEqual({ coins: 500 - cfg.entryFee, cups: 0, diamonds: 0 });
   });
 });

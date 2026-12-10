@@ -1,11 +1,15 @@
 import offlineJson from "../../data/config/offline.json";
 import walletJson from "../../data/config/wallet.json";
+import wheelJson from "../../data/config/wheel.json";
+import { parseWheelConfig, WheelService } from "../shared/wheel";
+import { localWheelStore, secureRandom } from "./app/wheel-store";
+import { buildWheelScreen } from "./ui/wheel-screen";
 import { systemClock } from "../shared/engine/types";
 import { parseOfflineConfig } from "../shared/offline";
 import type { LanguageCode } from "../shared/vocabulary";
 import { GameAudio } from "./app/audio";
 import { MATCH_MIN_MS, PRELOAD_ART, preloadImages, STARTUP_MIN_MS } from "./app/loading";
-import { startOfflineGame } from "./app/offline-game";
+import { HUMAN_ID, startOfflineGame } from "./app/offline-game";
 import { loadSettings, saveSettings } from "./app/settings-store";
 import { LocalEconomyService } from "./app/local-economy";
 import { loadVocabulary } from "./app/vocabulary-loader";
@@ -24,6 +28,8 @@ const readLang = (): LanguageCode => { try { return localStorage.getItem(LANG_KE
 export function startApp(root: HTMLElement): void {
   const config = parseOfflineConfig(offlineJson);
   const economy = new LocalEconomyService(localStorage, (walletJson as { startingCoins: number }).startingCoins);
+  const wheelConfig = parseWheelConfig(wheelJson);
+  const wheelService = new WheelService(wheelConfig, localWheelStore(localStorage), economy, HUMAN_ID, systemClock, secureRandom);
   let lang = readLang();
   let settings = loadSettings(localStorage);
   const audio = new GameAudio();
@@ -38,7 +44,7 @@ export function startApp(root: HTMLElement): void {
   const menu = (): void => {
     applyLang();
     show(buildMenu({
-      lang, onOffline: vs, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     }));
   };
@@ -51,6 +57,14 @@ export function startApp(root: HTMLElement): void {
     onLanguage: saveLang,
   });
   const openSettings = (view?: SettingsView): void => { applyLang(); show(buildSettingsScreen(settingsOptions(view, false, menu, menu))); };
+
+  /** Wheel of Fortune: rewards go into the same wallet the Battle screen reads. */
+  const wheel = (): void => {
+    applyLang();
+    const w = buildWheelScreen({ lang, service: wheelService, freeSpinsPerDay: wheelConfig.freeSpinsPerDay, balance: () => economy.getBalance(), onBack: menu });
+    show(w.root);
+    dispose = w.dispose;
+  };
 
   /** Offline entry point: the VS screen comes first; nothing is charged until Start Game. */
   const vs = (): void => {
@@ -75,7 +89,7 @@ export function startApp(root: HTMLElement): void {
         el("button", { class: "gbtn", onclick: menu }, t("back")))));
       return;
     }
-    const screen = buildMatchScreen({ session: res.session, vocabulary: res.vocabulary, config, lang, balance: res.balanceAfter, now: () => systemClock.now(), onAgain: () => void play(), onMenu: menu,
+    const screen = buildMatchScreen({ session: res.session, vocabulary: res.vocabulary, config, lang, balance: res.balanceAfter, diamonds: (await economy.getBalance()).diamonds, now: () => systemClock.now(), onAgain: () => void play(), onMenu: menu,
       onSettings: () => {
         const node: HTMLElement = buildSettingsScreen(settingsOptions(undefined, true, () => node.remove(), () => { node.remove(); screen.askLeave(); }));
         root.append(node);

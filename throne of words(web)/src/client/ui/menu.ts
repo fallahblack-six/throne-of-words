@@ -1,12 +1,13 @@
 import { ROOM_CATALOG } from "../../shared/rooms/room-catalog";
 import { el } from "./dom";
-import { HOW, JOIN, pos, ROOM_RECTS, SLOGAN, TOP_CENTERS, topRect, type Rect } from "./layout";
+import { HOW, JOIN, WHEEL_PILL, pos, ROOM_RECTS, SLOGAN, TOP_CENTERS, topRect, type Rect } from "./layout";
 import { isRtl, makeT } from "./strings";
 import type { LanguageCode } from "../../shared/vocabulary";
 
 export interface MenuActions {
   readonly lang: LanguageCode;
   readonly onOffline: () => void;
+  readonly onWheel: () => void;
   readonly onToggleLanguage: () => void;
   /** Opens Settings (the guide when started from How to Play). */
   readonly onSettings: (view?: "guide") => void;
@@ -62,6 +63,7 @@ export function buildMenu(a: MenuActions): HTMLElement {
     }),
     el("button", { class: "hot hot-join", style: at(JOIN, 15), "aria-label": t("joinAdventure"), onclick: a.onOffline }),
     el("button", { class: "pill-how", style: at(HOW, 16), dir: isRtl(a.lang) ? "rtl" : "ltr", onclick: () => a.onSettings("guide") }, t("howToPlay")),
+    el("button", { class: "pill-how", style: at(WHEEL_PILL, 18), dir: isRtl(a.lang) ? "rtl" : "ltr", onclick: a.onWheel }, t("wheel")),
     el("p", { class: "slogan", style: at(SLOGAN, 17), dir: isRtl(a.lang) ? "rtl" : "ltr" }, t("slogan")),
     ...(a.lang === "fa" ? faPlates() : []),
     toast,

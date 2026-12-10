@@ -219,3 +219,35 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fa-plate small { font-size: .65em; }
 .fa-plate.top { font-size: .95cqw; background: #2c0c24; border-radius: .5cqw; }
 .fa-plate.small { font-size: 1.15cqw; color: #ffe9a8; background: #2a0a3c; }
+
+/* Wheel of Fortune: approved art is the background; the disc rotates, counters and buttons sit on its plates. */
+.wl { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; color: #fff; font-weight: 800; text-shadow: 0 .1cqw .2cqw #000; }
+.wl-bal { font-size: 1.55cqw; background: linear-gradient(#4a1878, #2c0a4c); border-radius: 1cqw; }
+.wl-name { font-size: 1.5cqw; background: linear-gradient(#5a1d90, #34105a); border-radius: 2cqw; }
+.wl-count { font: 800 3.4cqw/1 Georgia, serif; color: #ffe08a; background: #24073d; border-radius: 1cqw; }
+.wl-disc { position: absolute; border-radius: 50%; transform-origin: 50% 50%; will-change: transform; }
+.wl-seg { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font: 800 1.2cqw/1.1 Tahoma, sans-serif; color: #fff;
+  background: radial-gradient(#5d1a9a 60%, rgba(93, 26, 154, .85)); border-radius: .8cqw; text-shadow: 0 .1cqw .2cqw #000; }
+.wl-seg.gold { background: radial-gradient(#e7a43c 60%, rgba(231, 164, 60, .85)); color: #3a1600; text-shadow: none; }
+.wl-spin { border-radius: 5cqw; }
+.wl-spin:disabled { cursor: default; background: rgba(20, 6, 40, .35); box-shadow: none; }
+.wl-spin.off { background: rgba(20, 6, 40, .45); }
+.wl-back { font-size: 1.15cqw; }
+.wl-modal { border-radius: 0; z-index: 5; }
+.wl-panel h2 { margin: 4px 0 10px; color: #ffd45a; font-size: 2rem; text-shadow: 0 2px 4px #000; }
+.wl-body { position: relative; display: grid; place-items: center; min-height: 190px; }
+.wl-icon { width: 150px; max-width: 40vw; }
+.wl-prize { display: grid; place-items: center; gap: 8px; }
+.wl-prize strong { font-size: 2rem; color: #ffe58a; text-shadow: 0 2px 4px #000; }
+.wl-chest { animation: wl-shake .5s ease-in-out infinite; }
+.wl-chest.open { animation: wl-shake .25s ease-in-out infinite, wl-glow 1.4s ease-in forwards; }
+.wl-burst { position: absolute; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(rgba(255, 228, 130, .9), rgba(255, 190, 60, .25) 45%, transparent 70%); animation: wl-burst .9s ease-out forwards; }
+@keyframes wl-shake { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes wl-glow { to { transform: scale(1.35); filter: brightness(1.8) drop-shadow(0 0 24px #ffd45a); } }
+@keyframes wl-burst { from { transform: scale(.2); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+.wl-pop { animation: wl-pop .35s ease-out; }
+@keyframes wl-pop { from { transform: scale(.7); opacity: 0; } }
+.hot-wheel { border-radius: 999px; }
+.pl-wallet { position: absolute; display: flex; gap: 1.2cqw; align-items: center; justify-content: center; font-size: 1.25cqw; font-weight: 800; color: #ffe9a8;
+  background: linear-gradient(#4a1878, #2c0a4c); border: .14cqw solid #f0c24a; border-radius: 999px; pointer-events: none; text-shadow: 0 .1cqw .2cqw #000; }

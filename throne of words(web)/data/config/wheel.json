@@ -1,0 +1,23 @@
+{
+  "meta": {
+    "status": "PROVISIONAL - probabilities are placeholders; the owner sets the final values",
+    "rules": "segments in clockwise order starting at the top pointer (same order as the approved art); every chance list must sum to exactly 100"
+  },
+  "freeSpinsPerDay": 3,
+  "segments": [
+    { "id": "coins500", "kind": "coins", "amount": 500, "chance": 17 },
+    { "id": "diamonds200", "kind": "diamonds", "amount": 200, "chance": 10 },
+    { "id": "chest", "kind": "chest", "amount": 0, "chance": 13 },
+    { "id": "coins1000", "kind": "coins", "amount": 1000, "chance": 10 },
+    { "id": "diamonds500", "kind": "diamonds", "amount": 500, "chance": 5 },
+    { "id": "coins100", "kind": "coins", "amount": 100, "chance": 45 }
+  ],
+  "chest": [
+    { "id": "c250", "kind": "coins", "amount": 250, "chance": 30 },
+    { "id": "c500", "kind": "coins", "amount": 500, "chance": 22 },
+    { "id": "c1000", "kind": "coins", "amount": 1000, "chance": 10 },
+    { "id": "d50", "kind": "diamonds", "amount": 50, "chance": 20 },
+    { "id": "d100", "kind": "diamonds", "amount": 100, "chance": 12 },
+    { "id": "d200", "kind": "diamonds", "amount": 200, "chance": 6 }
+  ]
+}

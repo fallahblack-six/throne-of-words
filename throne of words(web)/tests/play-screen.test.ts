@@ -14,7 +14,7 @@ describe("Gameplay screen (Offline)", () => {
   });
   it("all live elements stay inside the art", () => {
     const rects = Object.entries(M).filter(([k]) => k.startsWith("PLAY_")).map(([, v]) => v as M.Rect);
-    expect(rects.length).toBe(12);
+    expect(rects.length).toBe(13);
     for (const r of rects) { expect(r.x0).toBeGreaterThanOrEqual(0); expect(r.y0).toBeGreaterThanOrEqual(0); expect(r.x1).toBeLessThanOrEqual(REF_W); expect(r.y1).toBeLessThanOrEqual(REF_H); expect(r.x1).toBeGreaterThan(r.x0); expect(r.y1).toBeGreaterThan(r.y0); }
   });
   it("formats the clock", () => {

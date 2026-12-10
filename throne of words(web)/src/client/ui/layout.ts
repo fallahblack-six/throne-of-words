@@ -16,6 +16,8 @@ export const ROOM_RECTS: Rect[] = ROW_Y.flatMap(([y0, y1]) => [
 ]);
 export const JOIN: Rect = { x0: 18, y0: 800, x1: 497, y1: 893 };
 export const HOW: Rect = { x0: 700, y0: 868, x1: 970, y1: 904 };
+/** Entry pill to the Wheel of Fortune (the menu art has no wheel button). */
+export const WHEEL_PILL: Rect = { x0: 990, y0: 868, x1: 1230, y1: 904 };
 export const SLOGAN: Rect = { x0: 560, y0: 908, x1: 1110, y1: 938 };
 export const TOP_CENTERS = [1194, 1292, 1390, 1489, 1587];
 export const topRect = (cx: number): Rect => ({ x0: cx - 48, y0: 18, x1: cx + 48, y1: 106 });

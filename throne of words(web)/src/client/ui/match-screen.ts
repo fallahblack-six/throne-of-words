@@ -17,6 +17,8 @@ export const PLAY_LETTER: Rect = { x0: 880, y0: 335, x1: 1118, y1: 552 };
 export const PLAY_INFO: Rect = { x0: 440, y0: 606, x1: 1320, y1: 712 };
 export const PLAY_REVEAL: Rect = { x0: 456, y0: 270, x1: 1216, y1: 580 };
 /** How long the bot's word stays up (including the fade) before the next card appears. */
+/** Coins and diamonds from the ONE wallet, under the player's plaque. */
+export const PLAY_WALLET: Rect = { x0: 150, y0: 138, x1: 470, y1: 176 };
 export const BOT_REVEAL_MS = 3500;
 export const BOT_FADE_MS = 500;
 export const PLAY_INPUT: Rect = { x0: 530, y0: 722, x1: 1008, y1: 790 };
@@ -39,6 +41,8 @@ export interface MatchScreenOptions {
   readonly lang: LanguageCode;
   /** Balance after the entry fee was charged. */
   readonly balance: number;
+  /** Diamonds in the same wallet (shown with the coins at the top of the Battle screen). */
+  readonly diamonds?: number;
   readonly now: () => number;
   readonly onAgain: () => void;
   readonly onMenu: () => void;
@@ -90,6 +94,7 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     el("button", { class: cls, style: at(r), "aria-label": label, title: label, onclick }, cls.includes("pill") ? label : "");
 
   const stage = el("div", { class: "stage play-stage", role: "region", "aria-label": t("vsScreen"), dir: "ltr" },
+    el("div", { class: "pl-wallet", style: at(PLAY_WALLET), dir: rtl ? "rtl" : "ltr" }, `🪙 ${o.balance}`, `💎 ${o.diamonds ?? 0}`),
     timer, round, scoreMe, scoreBot, ...buildPlates(o.lang, PLAY_PLATES), category, letter, reveal, info, input,
     btn("hot hot-submit", PLAY_SUBMIT, t("submit"), submit),
     btn("pill-how pl-pill", PLAY_SETTINGS, t("settings"), o.onSettings),
