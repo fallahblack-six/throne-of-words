@@ -224,7 +224,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wl { position: absolute; display: flex; align-items: center; justify-content: center; pointer-events: none; color: #fff; font-weight: 800; text-shadow: 0 .1cqw .2cqw #000; }
 .wl-bal { font-size: 1.55cqw; background: linear-gradient(#4a1878, #2c0a4c); border-radius: 1cqw; }
 .wl-name { font-size: 1.5cqw; background: linear-gradient(#5a1d90, #34105a); border-radius: 2cqw; }
-.wl-count { font: 800 3.4cqw/1 Georgia, serif; color: #ffe08a; background: #24073d; border-radius: 1cqw; }
+.wl-count { font: 800 3.4cqw/1 Georgia, serif; color: #ffd35a; background: #1e0430; border-radius: 1cqw; text-shadow: 0 .15cqw .3cqw #000; }
 .wl-disc { position: absolute; border-radius: 50%; transform-origin: 50% 50%; will-change: transform; }
 .wl-seg { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font: 800 1.2cqw/1.1 Tahoma, sans-serif; color: #fff;
   background: radial-gradient(#5d1a9a 60%, rgba(93, 26, 154, .85)); border-radius: .8cqw; text-shadow: 0 .1cqw .2cqw #000; }

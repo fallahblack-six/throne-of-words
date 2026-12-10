@@ -2,9 +2,9 @@ import type { WalletBalance } from "../../shared/economy";
 import type { PendingSpin, Prize, WheelService } from "../../shared/wheel";
 import type { LanguageCode } from "../../shared/vocabulary";
 import { el } from "./dom";
-import { pos, REF_H, REF_W, type Rect } from "./layout";
+import { REF_H, REF_W, type Rect } from "./layout";
 import { isRtl, makeT } from "./strings";
-import { at, DISC, ICONS, SEG_LABELS, SPIN_MS, targetRotation, W_BACK, W_COINS, W_COUNTER, W_CUPS, W_DIAMONDS, W_FA_PLATES, W_NAME, W_SPIN } from "./wheel-layout";
+import { at, DISC, ICONS, SPIN_MS, targetRotation, W_BACK, W_COUNTER, W_SPIN } from "./wheel-layout";
 
 export interface WheelScreenOptions {
   readonly lang: LanguageCode;
@@ -28,13 +28,9 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
   const t = makeT(o.lang);
   const rtl = isRtl(o.lang);
   const dir = rtl ? "rtl" : "ltr";
-  const plate = (r: Rect, cls: string, text = ""): HTMLElement => el("div", { class: `wl ${cls}`, style: at(r) }, text);
-  const coins = plate(W_COINS, "wl-bal"), diamonds = plate(W_DIAMONDS, "wl-bal"), cups = plate(W_CUPS, "wl-bal");
   const counter = el("div", { class: "wl wl-count", style: at(W_COUNTER), "aria-live": "polite" });
   const d = DISC.x1 - DISC.x0;
-  const disc = el("div", { class: "wl-disc", style: `${at(DISC)};background:url(${art()}) ${(DISC.x0 / (REF_W - d)) * 100}% ${(DISC.y0 / (REF_H - d)) * 100}% / ${(REF_W / d) * 100}% ${(REF_H / d) * 100}% no-repeat` },
-    ...(o.lang === "fa" ? SEG_LABELS.map(([k, x0, y0, x1, y1, gold]) => el("div", { class: `wl-seg${gold ? " gold" : ""}`, dir: "rtl",
-      style: `left:${(x0 / d) * 100}%;top:${(y0 / d) * 100}%;width:${((x1 - x0) / d) * 100}%;height:${((y1 - y0) / d) * 100}%` }, t(k))) : []));
+  const disc = el("div", { class: "wl-disc", style: `${at(DISC)};background:url(${art()}) ${(DISC.x0 / (REF_W - d)) * 100}% ${(DISC.y0 / (REF_H - d)) * 100}% / ${(REF_W / d) * 100}% ${(REF_H / d) * 100}% no-repeat` });
   const toast = el("div", { class: "toast", role: "status", "aria-live": "polite" });
   const spinBtn = el("button", { class: "hot wl-spin", style: at(W_SPIN), "aria-label": t("spinNow"), title: t("spinNow") }) as HTMLButtonElement;
   const modal = el("div", { class: "overlay wl-modal hidden", dir });
@@ -45,9 +41,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     window.clearTimeout(timer); timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
   };
   const refresh = async (): Promise<void> => {
-    const b = await o.balance();
-    coins.textContent = num(b.coins, o.lang); diamonds.textContent = num(b.diamonds, o.lang); cups.textContent = num(b.cups, o.lang);
-    counter.textContent = `${num(o.service.freeLeft(), o.lang)} / ${num(o.freeSpinsPerDay, o.lang)}`;
+    counter.textContent = `${o.service.freeLeft()} / ${o.freeSpinsPerDay}`; // Latin digits, as on the art
     spinBtn.disabled = spinning || !modal.classList.contains("hidden");
     spinBtn.classList.toggle("off", o.service.freeLeft() === 0 && !o.service.state().pending);
   };
@@ -97,10 +91,8 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
 
   const stage = el("div", { class: "stage wl-stage", role: "region", "aria-label": t("wheelTitle") },
     el("h1", { class: "sr-only" }, t("wheelTitle")), disc,
-    ...(o.lang === "fa" ? W_FA_PLATES.map(([k, x0, y0, x1, y1, size, bg]) => el("div", { class: "fa-plate", dir: "rtl", "aria-hidden": "true",
-      style: `${Object.entries(pos({ x0, y0, x1, y1 })).map(([a, v]) => `${a}:${v}`).join(";")};font-size:${size}cqw;background:${bg}` }, el("span", {}, t(k)))) : []),
-    plate(W_NAME, "wl-name", t("player")), coins, diamonds, cups, counter, spinBtn,
-    el("button", { class: "pill-how wl-back", style: at(W_BACK), onclick: o.onBack }, t("stBack")),
+    counter, spinBtn,
+    el("button", { class: "hot wl-back", style: at(W_BACK), "aria-label": t("stBack"), title: t("stBack"), onclick: o.onBack }),
     modal, toast);
   const root = el("div", { class: "dk", style: `--bg:url(${art()})` }, stage);
 

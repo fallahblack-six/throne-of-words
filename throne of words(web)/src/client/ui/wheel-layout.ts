@@ -1,9 +1,9 @@
 import { pos, type Rect } from "./layout";
 
 /** Geometry of the approved Wheel of Fortune art (1672 x 941 px). Live elements sit exactly over it. */
-export const WHEEL_CENTER = { x: 1283, y: 500 } as const;
+export const WHEEL_CENTER = { x: 1332, y: 507 } as const;
 /** Radius of the rotating disc (the six segments and the crown hub); the gold rim and the pointer stay fixed. */
-export const WHEEL_R = 258;
+export const WHEEL_R = 260;
 export const DISC: Rect = { x0: WHEEL_CENTER.x - WHEEL_R, y0: WHEEL_CENTER.y - WHEEL_R, x1: WHEEL_CENTER.x + WHEEL_R, y1: WHEEL_CENTER.y + WHEEL_R };
 /** Segment k is centred at k * 60 degrees clockwise from the top pointer (art order: 500 coins at the top). */
 export const SEGMENT_DEG = 60;
@@ -13,9 +13,10 @@ export const W_NAME: Rect = { x0: 165, y0: 40, x1: 318, y1: 84 };
 export const W_COINS: Rect = { x0: 1160, y0: 32, x1: 1256, y1: 68 };
 export const W_DIAMONDS: Rect = { x0: 1372, y0: 32, x1: 1442, y1: 68 };
 export const W_CUPS: Rect = { x0: 1555, y0: 32, x1: 1615, y1: 68 };
-export const W_COUNTER: Rect = { x0: 705, y0: 600, x1: 872, y1: 664 };
-export const W_SPIN: Rect = { x0: 545, y0: 712, x1: 975, y1: 838 };
-export const W_BACK: Rect = { x0: 172, y0: 96, x1: 306, y1: 130 };
+export const W_COUNTER: Rect = { x0: 728, y0: 612, x1: 872, y1: 676 };
+export const W_SPIN: Rect = { x0: 555, y0: 722, x1: 1020, y1: 850 };
+/** The art's own Back button (bottom-left). */
+export const W_BACK: Rect = { x0: 25, y0: 838, x1: 218, y1: 918 };
 
 /** Persian plates over the English art text: [key, x0, y0, x1, y1, font cqw, background]. */
 export const W_FA_PLATES: readonly (readonly [string, number, number, number, number, number, string])[] = [
@@ -29,7 +30,7 @@ export const SEG_LABELS: readonly (readonly [string, number, number, number, num
 ];
 /** Icon crops from the art: coin pile, diamonds, treasure chest. */
 export const ICONS: Record<"coins" | "diamonds" | "chest", Rect> = {
-  coins: { x0: 1232, y0: 608, x1: 1350, y1: 692 }, diamonds: { x0: 1398, y0: 312, x1: 1502, y1: 384 }, chest: { x0: 1412, y0: 486, x1: 1534, y1: 578 },
+  coins: { x0: 1275, y0: 615, x1: 1385, y1: 695 }, diamonds: { x0: 1435, y0: 320, x1: 1550, y1: 395 }, chest: { x0: 1450, y0: 490, x1: 1565, y1: 580 },
 };
 
 export const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
