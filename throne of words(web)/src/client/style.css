@@ -251,3 +251,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hot-wheel { border-radius: 999px; }
 .pl-wallet { position: absolute; display: flex; gap: 1.2cqw; align-items: center; justify-content: center; font-size: 1.25cqw; font-weight: 800; color: #ffe9a8;
   background: linear-gradient(#4a1878, #2c0a4c); border: .14cqw solid #f0c24a; border-radius: 999px; pointer-events: none; text-shadow: 0 .1cqw .2cqw #000; }
+.fa-plate.side { font-size: 1.05cqw; background: #34095a; border-radius: .8cqw; }
+.fa-plate.room { font-size: 1.7cqw; background: #4a0d7a; }
+.fa-plate.room.two { font-size: 1.35cqw; line-height: 1.1; }
+.wl-stage .fa-plate span { white-space: normal; text-align: center; padding: 0 .4cqw; }

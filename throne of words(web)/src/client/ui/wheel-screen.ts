@@ -95,8 +95,8 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     void refresh();
   });
 
-  const stage = el("div", { class: "stage wl-stage", role: "region", "aria-label": t("wheel") },
-    el("h1", { class: "sr-only" }, t("wheel")), disc,
+  const stage = el("div", { class: "stage wl-stage", role: "region", "aria-label": t("wheelTitle") },
+    el("h1", { class: "sr-only" }, t("wheelTitle")), disc,
     ...(o.lang === "fa" ? W_FA_PLATES.map(([k, x0, y0, x1, y1, size, bg]) => el("div", { class: "fa-plate", dir: "rtl", "aria-hidden": "true",
       style: `${Object.entries(pos({ x0, y0, x1, y1 })).map(([a, v]) => `${a}:${v}`).join(";")};font-size:${size}cqw;background:${bg}` }, el("span", {}, t(k)))) : []),
     plate(W_NAME, "wl-name", t("player")), coins, diamonds, cups, counter, spinBtn,

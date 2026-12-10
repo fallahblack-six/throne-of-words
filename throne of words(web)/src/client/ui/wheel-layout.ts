@@ -19,13 +19,13 @@ export const W_BACK: Rect = { x0: 172, y0: 96, x1: 306, y1: 130 };
 
 /** Persian plates over the English art text: [key, x0, y0, x1, y1, font cqw, background]. */
 export const W_FA_PLATES: readonly (readonly [string, number, number, number, number, number, string])[] = [
-  ["wheel", 566, 118, 926, 262, 3.4, "#4a0f78"], ["wheelTag", 572, 386, 914, 478, 1.45, "#2a0848"],
-  ["freeToday", 592, 552, 898, 598, 1.6, "#2a0848"], ["spinNow", 612, 742, 912, 810, 2.9, "#6a14b8"],
+  ["wheelTitle", 566, 118, 926, 262, 3.4, "#4a0f78"], ["wheelTag", 572, 386, 914, 478, 1.2, "#2a0848"],
+  ["freeToday", 592, 552, 898, 598, 1.6, "#2a0848"], ["spinNow", 606, 738, 916, 818, 2.9, "#6a14b8"],
 ];
 /** Segment label plates in disc coordinates (0..516), same order as the config segments. */
 export const SEG_LABELS: readonly (readonly [string, number, number, number, number, boolean])[] = [
   ["segCoins500", 214, 84, 300, 156, true], ["segDiamonds200", 360, 146, 488, 218, false], ["segChest", 396, 334, 490, 400, false],
-  ["segCoins1000", 218, 446, 320, 516, true], ["segDiamonds500", 38, 326, 148, 398, false], ["segCoins100", 56, 151, 132, 218, false],
+  ["segCoins1000", 218, 446, 320, 516, true], ["segDiamonds500", 24, 326, 148, 398, false], ["segCoins100", 56, 151, 132, 218, false],
 ];
 /** Icon crops from the art: coin pile, diamonds, treasure chest. */
 export const ICONS: Record<"coins" | "diamonds" | "chest", Rect> = {

@@ -44,7 +44,7 @@ export function startApp(root: HTMLElement): void {
   const menu = (): void => {
     applyLang();
     show(buildMenu({
-      lang, onOffline: vs, onWheel: wheel, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, balance: () => economy.getBalance(), onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     }));
   };
