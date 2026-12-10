@@ -1,7 +1,7 @@
 import type { WalletBalance } from "../../shared/economy";
 import { ROOM_CATALOG } from "../../shared/rooms/room-catalog";
 import { el } from "./dom";
-import { MENU_BALANCES, MENU_NAME, pos, ROOM_RECTS, SIDE_BUTTONS, type Rect } from "./layout";
+import { pos, ROOM_RECTS, SIDE_BUTTONS, type Rect } from "./layout";
 import { makeT } from "./strings";
 import type { LanguageCode } from "../../shared/vocabulary";
 
@@ -12,8 +12,8 @@ export interface MenuActions {
   readonly onToggleLanguage: () => void;
   /** Opens Settings (the guide when started from How to Play). */
   readonly onSettings: (view?: "guide") => void;
-  /** The ONE wallet: shown live on the coin, diamond and cup counters. */
-  readonly balance: () => Promise<WalletBalance>;
+  /** The ONE wallet (kept for later; the approved art is shown exactly as delivered, with no overlays). */
+  readonly balance?: () => Promise<WalletBalance>;
 }
 
 const asset = (name: string): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/${name}.webp`, document.baseURI).href;
@@ -28,7 +28,6 @@ export const FA_ROOMS = ["آفلاین", "آنلاین", "جام", "موضوعی
  */
 export function buildMenu(a: MenuActions): HTMLElement {
   const t = makeT(a.lang);
-  const fa = a.lang === "fa";
   const toast = el("div", { class: "toast", role: "status", "aria-live": "polite" });
   let timer: number | undefined;
   const soon = (): void => {
@@ -38,15 +37,9 @@ export function buildMenu(a: MenuActions): HTMLElement {
     timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
   };
   const action: Record<string, () => void> = { language: a.onToggleLanguage, settings: () => a.onSettings(), wheel: a.onWheel };
-  const plate = (r: Rect, text: string, cls: string, sub = ""): HTMLElement =>
-    el("div", { class: `fa-plate ${cls}`, style: at(r), dir: "rtl", "aria-hidden": "true" }, el("span", {}, text), ...(sub ? [el("small", {}, sub)] : []));
-  const live = MENU_BALANCES.map((r) => el("div", { class: "wl wl-bal", style: at(r) }));
 
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("mainMenu") },
     el("h1", { class: "sr-only" }, "Throne of Words"),
-    el("div", { class: "wl wl-name", style: at(MENU_NAME) }, t("player")), ...live,
-    ...(fa ? SIDE_BUTTONS.map(([id, , lr]) => plate(lr, t(id), "side")) : []),
-    ...(fa ? ROOM_RECTS.map((r, i) => plate({ x0: r.x0 + (i % 2 ? 118 : 120), y0: r.y0 + 12, x1: r.x1 - 30, y1: r.y1 - 12 }, FA_ROOMS[i]!, i < 2 ? "room two" : "room", i === 0 ? "بازی با ربات" : i === 1 ? "۲ بازیکن" : "")) : []),
     el("nav", { "aria-label": "Menu" }, ...SIDE_BUTTONS.map(([id, r], i) =>
       el("button", { class: "hot hot-top", "data-id": id, style: at(r, i), "aria-label": t(id), onclick: action[id] ?? soon }))),
     ...ROOM_CATALOG.map((room, i) => {
@@ -56,8 +49,6 @@ export function buildMenu(a: MenuActions): HTMLElement {
     }),
     toast,
   );
-  const num = (n: number): string => n.toLocaleString(fa ? "fa-IR" : "en-US");
-  void a.balance().then((w) => { [w.coins, w.diamonds, w.cups].forEach((n, i) => { live[i]!.textContent = num(n); }); });
   return el("div", { class: "dk", style: `--bg:url(${asset("menu-bg")})` }, stage);
 }
 
