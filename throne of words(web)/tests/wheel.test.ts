@@ -95,7 +95,7 @@ describe("Wheel animation and screen", () => {
     }
   });
   it("art asset exists and texts exist in Persian and English", () => {
-    expect(existsSync(fileURLToPath(new URL("../public/assets/desktop/wheel-bg.webp", import.meta.url)))).toBe(true);
+    expect(existsSync(fileURLToPath(new URL("../public/assets/desktop/wheel-bg-v2.webp", import.meta.url)))).toBe(true);
     for (const k of ["wheel", "spinNow", "chestWon", "collect", "freeToday"] as const) { expect(STRINGS.fa[k]).toBeTruthy(); expect(STRINGS.en[k]).toBeTruthy(); }
   });
 });

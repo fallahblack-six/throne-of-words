@@ -14,7 +14,7 @@ export interface WheelScreenOptions {
   readonly onBack: () => void;
 }
 
-const art = (): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/wheel-bg.webp`, document.baseURI).href;
+const art = (): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/wheel-bg-v2.webp`, document.baseURI).href;
 const num = (n: number, lang: LanguageCode): string => n.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
 
 /** A piece of the approved art (icon) shown at any size: background crop of the same image. */

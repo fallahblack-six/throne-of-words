@@ -29,7 +29,7 @@ export function preloadImages(urls: readonly string[], onProgress: (fraction: nu
 
 export const PRELOAD_ART = [
   "desktop/menu-bg", "desktop/menu-edge-left", "desktop/menu-edge-right", "desktop/menu-edge-top", "desktop/menu-edge-bottom",
-  "desktop/vs-bg", "desktop/play-bg", "desktop/wheel-bg", "desktop/settings-hub-bg", "desktop/settings-panel-bg",
+  "desktop/vs-bg", "desktop/play-bg", "desktop/wheel-bg-v2", "desktop/settings-hub-bg", "desktop/settings-panel-bg",
   "windows/language-bg", "windows/login-bg", "windows/about-bg", "windows/share-bg",
   "windows/flag-en", "windows/flag-fa", "windows/flag-tr", "windows/flag-ar",
 ] as const;
