@@ -147,6 +147,8 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     timer.classList.toggle("low", left < 5000);
     if (s.round !== shownRound) {
       shownRound = s.round;
+      // New letter and category: start with an empty box (no need to erase the old word by hand).
+      input.value = "";
       round.textContent = s.suddenDeath ? `${t("suddenDeath")} ${s.round}` : `${t("card")} ${s.round} / ${config.cardsPerMatch}`;
       letter.textContent = o.lang === "en" ? s.card.letter.toUpperCase() : s.card.letter;
       category.textContent = o.vocabulary.categories[s.card.categoryId]?.name ?? s.card.categoryId;
