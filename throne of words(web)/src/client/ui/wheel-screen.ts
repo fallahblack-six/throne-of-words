@@ -2,6 +2,7 @@ import type { WalletBalance } from "../../shared/economy";
 import type { PendingSpin, Prize, WheelService } from "../../shared/wheel";
 import type { LanguageCode } from "../../shared/vocabulary";
 import { el } from "./dom";
+import { artText, artUrl, discText } from "./art-text";
 import { REF_H, REF_W, type Rect } from "./layout";
 import { isRtl, makeT } from "./strings";
 import { at, DISC, ICONS, SPIN_MS, targetRotation, W_BACK, W_COUNTER, W_SPIN } from "./wheel-layout";
@@ -14,13 +15,12 @@ export interface WheelScreenOptions {
   readonly onBack: () => void;
 }
 
-const art = (): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/wheel-bg-v2.webp`, document.baseURI).href;
 const num = (n: number, lang: LanguageCode): string => n.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
 
 /** A piece of the approved art (icon) shown at any size: background crop of the same image. */
-export function artCrop(r: Rect, cls: string): HTMLElement {
+export function artCrop(r: Rect, cls: string, src: string): HTMLElement {
   const w = r.x1 - r.x0, h = r.y1 - r.y0;
-  return el("div", { class: cls, "aria-hidden": "true", style: `aspect-ratio:${w}/${h};background:url(${art()}) ${(r.x0 / (REF_W - w)) * 100}% ${(r.y0 / (REF_H - h)) * 100}% / ${(REF_W / w) * 100}% ${(REF_H / h) * 100}% no-repeat` });
+  return el("div", { class: cls, "aria-hidden": "true", style: `aspect-ratio:${w}/${h};background:url(${src}) ${(r.x0 / (REF_W - w)) * 100}% ${(r.y0 / (REF_H - h)) * 100}% / ${(REF_W / w) * 100}% ${(REF_H / h) * 100}% no-repeat` });
 }
 
 /** Wheel of Fortune: approved art as background; rotating disc, live counters and real buttons on top. */
@@ -30,7 +30,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
   const dir = rtl ? "rtl" : "ltr";
   const counter = el("div", { class: "wl wl-count", style: at(W_COUNTER), "aria-live": "polite" });
   const d = DISC.x1 - DISC.x0;
-  const disc = el("div", { class: "wl-disc", style: `${at(DISC)};background:url(${art()}) ${(DISC.x0 / (REF_W - d)) * 100}% ${(DISC.y0 / (REF_H - d)) * 100}% / ${(REF_W / d) * 100}% ${(REF_H / d) * 100}% no-repeat` });
+  const disc = el("div", { class: "wl-disc", style: `${at(DISC)};background:url(${artUrl("wheel", o.lang)}) ${(DISC.x0 / (REF_W - d)) * 100}% ${(DISC.y0 / (REF_H - d)) * 100}% / ${(REF_W / d) * 100}% ${(REF_H / d) * 100}% no-repeat` }, ...discText(o.lang, DISC));
   const toast = el("div", { class: "toast", role: "status", "aria-live": "polite" });
   const spinBtn = el("button", { class: "hot wl-spin", style: at(W_SPIN), "aria-label": t("spinNow"), title: t("spinNow") }) as HTMLButtonElement;
   const modal = el("div", { class: "overlay wl-modal hidden", dir });
@@ -46,7 +46,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     spinBtn.classList.toggle("off", o.service.freeLeft() === 0 && !o.service.state().pending);
   };
 
-  const prizeView = (p: Prize): HTMLElement => el("div", { class: "wl-prize wl-pop" }, artCrop(ICONS[p.kind], "wl-icon"),
+  const prizeView = (p: Prize): HTMLElement => el("div", { class: "wl-prize wl-pop" }, artCrop(ICONS[p.kind], "wl-icon", artUrl("wheel", "en")),
     el("strong", {}, `${num(p.amount, o.lang)} ${t(p.kind === "coins" ? "coins" : "diamonds")}`));
 
   const showPrize = (s: PendingSpin): void => {
@@ -61,7 +61,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     const body = el("div", { class: "wl-body" });
     const panel = el("div", { class: "mpanel pop wl-panel" }, el("h2", {}, t(s.fromChest ? "chestWon" : "youWon")), body, el("div", { class: "row" }, collect));
     if (s.fromChest) {
-      const chest = artCrop(ICONS.chest, "wl-icon wl-chest");
+      const chest = artCrop(ICONS.chest, "wl-icon wl-chest", artUrl("wheel", "en"));
       body.append(chest, el("p", { class: "muted" }, t("chestOpening")));
       window.setTimeout(() => { chest.classList.add("open"); }, 300);
       window.setTimeout(() => { body.replaceChildren(el("div", { class: "wl-burst" }), prizeView(s.prize)); collect.disabled = false; }, 1700);
@@ -90,11 +90,11 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
   });
 
   const stage = el("div", { class: "stage wl-stage", role: "region", "aria-label": t("wheelTitle") },
-    el("h1", { class: "sr-only" }, t("wheelTitle")), disc,
+    el("h1", { class: "sr-only" }, t("wheelTitle")), disc, ...artText(o.lang, "wheel"),
     counter, spinBtn,
     el("button", { class: "hot wl-back", style: at(W_BACK), "aria-label": t("stBack"), title: t("stBack"), onclick: o.onBack }),
     modal, toast);
-  const root = el("div", { class: "dk", style: `--bg:url(${art()})` }, stage);
+  const root = el("div", { class: "dk", style: `--bg:url(${artUrl("wheel", o.lang)})` }, stage);
 
   // A spin decided before a refresh or a closed tab is shown again (same prize, no new draw, no extra spin used).
   const pending = o.service.state().pending;

@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "description": "Throne of Words - clean-architecture rebuild (Web Desktop, phase 1: technical foundation)",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",
@@ -17,5 +19,8 @@
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
     "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "@fontsource/vazirmatn": "^5.3.1"
   }
 }

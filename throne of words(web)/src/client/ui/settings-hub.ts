@@ -30,7 +30,7 @@ export interface HubOptions {
 export const closeButton = (lang: LanguageCode, onclick: () => void): HTMLElement =>
   el("button", { class: "hot hot-top", style: at(HUB_CLOSE), "aria-label": makeT(lang)("close"), onclick });
 export const backButton = (lang: LanguageCode, onclick: () => void): HTMLElement =>
-  el("button", { class: "hot hot-join", style: at(HUB_BACK), "aria-label": makeT(lang)("stBack"), onclick }, ...(isRtl(lang) ? [el("span", { class: "hub-fa-back" }, makeT(lang)("stBack"))] : []));
+  el("button", { class: "hot hot-join", style: at(HUB_BACK), "aria-label": makeT(lang)("stBack"), onclick });
 
 /** Hub children. The art carries English texts; for Persian the text zone of each tile is redrawn in the same purple. */
 export function buildHubChildren(o: HubOptions): HTMLElement[] {

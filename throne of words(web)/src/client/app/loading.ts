@@ -1,3 +1,5 @@
+import artText from "../../../data/config/art-text.json";
+
 /** How long the loading screen stays at least (ms). Raise these numbers to make loading last longer. */
 export const STARTUP_MIN_MS = 5000;
 export const MATCH_MIN_MS = 2500;
@@ -27,9 +29,14 @@ export function preloadImages(urls: readonly string[], onProgress: (fraction: nu
   }))).then(() => undefined);
 }
 
+/** Approved art for both languages: the original (English) and the Persian variant with only its letters erased. */
+const ART_FILES = Object.entries(artText).filter(([k]) => !k.startsWith("_"))
+  .flatMap(([, c]) => { const v = c as { art: string; live?: unknown }; return [v.live ? `${v.art}-en` : v.art, `${v.art}-fa`]; });
+
 export const PRELOAD_ART = [
   "desktop/menu-bg", "desktop/menu-edge-left", "desktop/menu-edge-right", "desktop/menu-edge-top", "desktop/menu-edge-bottom",
-  "desktop/vs-bg", "desktop/play-bg", "desktop/wheel-bg-v2", "desktop/settings-hub-bg", "desktop/settings-panel-bg",
+  "desktop/vs-bg", "desktop/play-bg", "desktop/settings-hub-bg", "desktop/settings-panel-bg",
+  ...ART_FILES.map((f) => `desktop/${f}`),
   "windows/language-bg", "windows/login-bg", "windows/about-bg", "windows/share-bg",
   "windows/flag-en", "windows/flag-fa", "windows/flag-tr", "windows/flag-ar",
-] as const;
+];

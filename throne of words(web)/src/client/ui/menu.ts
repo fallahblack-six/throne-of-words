@@ -3,6 +3,7 @@ import { ROOM_CATALOG } from "../../shared/rooms/room-catalog";
 import { el } from "./dom";
 import { pos, ROOM_RECTS, SIDE_BUTTONS, type Rect } from "./layout";
 import { makeT } from "./strings";
+import { artText, artUrl } from "./art-text";
 import type { LanguageCode } from "../../shared/vocabulary";
 
 export interface MenuActions {
@@ -18,9 +19,6 @@ export interface MenuActions {
 
 const asset = (name: string): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/${name}.webp`, document.baseURI).href;
 const at = (r: Rect, i = 0): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";") + `;--i:${i}`;
-
-/** Persian names of the rooms (same order as ROOM_CATALOG). */
-export const FA_ROOMS = ["آفلاین", "آنلاین", "جام", "موضوعی", "شانسی", "پنالتی", "دوئل", "اتاق خصوصی", "بازی روزانه", "جام جهانی"];
 
 /**
  * The approved art (castle, king, queen, logo, gold buttons) is the background; real accessible buttons
@@ -40,6 +38,7 @@ export function buildMenu(a: MenuActions): HTMLElement {
 
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("mainMenu") },
     el("h1", { class: "sr-only" }, "Throne of Words"),
+    ...artText(a.lang, "menu"),
     el("nav", { "aria-label": "Menu" }, ...SIDE_BUTTONS.map(([id, r], i) =>
       el("button", { class: "hot hot-top", "data-id": id, style: at(r, i), "aria-label": t(id), onclick: action[id] ?? soon }))),
     ...ROOM_CATALOG.map((room, i) => {
@@ -49,7 +48,7 @@ export function buildMenu(a: MenuActions): HTMLElement {
     }),
     toast,
   );
-  return el("div", { class: "dk", style: `--bg:url(${asset("menu-bg")})` }, stage);
+  return el("div", { class: "dk", style: `--bg:url(${artUrl("menu", a.lang)})` }, stage);
 }
 
 export { asset as menuAsset };

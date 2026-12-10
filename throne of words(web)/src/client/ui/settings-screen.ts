@@ -4,7 +4,7 @@ import { submitCredentials, type AuthError } from "../app/auth";
 import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from "../app/settings-store";
 import { copyText, gameLink, shareGame } from "../app/share";
 import { el } from "./dom";
-import { buildPlates, SETTINGS_PLATES } from "./plates";
+import { artText, artUrl } from "./art-text";
 import { backButton, buildHubChildren, closeButton, HUB_ART } from "./settings-hub";
 import { asset, AVAILABLE, at, ICON, LANG_SLOTS, svg } from "./settings-parts";
 import { box, CROPS, cq, fit, fitCrop, FRAME_CONTENT, fs, H, r, W, type CropId } from "./settings-layout";
@@ -39,7 +39,7 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
   let t = makeT(lang);
 
   const stage = el("div", { class: "stage set-stage", role: "region", dir: "ltr" });
-  const root = el("div", { class: "dk", tabindex: -1, style: `--bg:url(${asset("desktop", "settings-panel-bg")});--edge-l:url(${asset("desktop", "menu-edge-left")});--edge-r:url(${asset("desktop", "menu-edge-right")});--edge-t:url(${asset("desktop", "menu-edge-top")});--edge-b:url(${asset("desktop", "menu-edge-bottom")})` }, stage);
+  const root = el("div", { class: "dk", tabindex: -1, style: `--bg:url(${artUrl("settingsPanel", lang)});--edge-l:url(${asset("desktop", "menu-edge-left")});--edge-r:url(${asset("desktop", "menu-edge-right")});--edge-t:url(${asset("desktop", "menu-edge-top")});--edge-b:url(${asset("desktop", "menu-edge-bottom")})` }, stage);
 
   const leaveSound = (): void => { o.onPreview(null); };
   const go = (v: SettingsView): void => { if (view === "sound" && v !== "sound") leaveSound(); view = v; render(); };
@@ -170,12 +170,12 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
     t = makeT(lang);
     document.documentElement.lang = lang; document.documentElement.dir = isRtl(lang) ? "rtl" : "ltr";
     toastRef = null;
-    root.style.setProperty("--bg", `url(${view === "hub" ? HUB_ART() : asset("desktop", "settings-panel-bg")})`);
+    root.style.setProperty("--bg", `url(${artUrl(view === "hub" ? "settingsHub" : "settingsPanel", lang)})`);
     stage.setAttribute("aria-label", t(TITLES[view]));
-    if (view === "hub") { stage.replaceChildren(...buildHubChildren({ lang, lockLanguage: o.lockLanguage, onPick: go, onBack: close }), ...buildPlates(lang, SETTINGS_PLATES)); return; }
+    if (view === "hub") { stage.replaceChildren(...buildHubChildren({ lang, lockLanguage: o.lockLanguage, onPick: go, onBack: close }), ...artText(lang, "settingsHub")); return; }
     const content = view === "sound" ? soundView() : view === "language" ? languageView() : view === "login" ? loginView() : view === "about" ? aboutView() : view === "share" ? shareView() : guideView();
     stage.replaceChildren(
-      el("h1", { class: "sr-only" }, t(TITLES[view])), closeButton(lang, up), content, backButton(lang, up), ...buildPlates(lang, SETTINGS_PLATES));
+      el("h1", { class: "sr-only" }, t(TITLES[view])), closeButton(lang, up), content, backButton(lang, up), ...artText(lang, "settingsPanel"));
   }
 
   root.addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key === "Escape") { e.stopPropagation(); up(); } });

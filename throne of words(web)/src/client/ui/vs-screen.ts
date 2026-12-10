@@ -1,5 +1,5 @@
 import { el } from "./dom";
-import { buildPlates, VS_PLATES } from "./plates";
+import { artText, artUrl } from "./art-text";
 import { pos, type Rect } from "./layout";
 import { makeT } from "./strings";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -16,7 +16,6 @@ export interface VsActions {
   readonly onHome: () => void;
 }
 
-const art = (): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/vs-bg.webp`, document.baseURI).href;
 const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
 
 /**
@@ -29,9 +28,9 @@ export function buildVsScreen(a: VsActions): HTMLElement {
     el("button", { class: `hot ${cls}`, style: at(r), "aria-label": t(key), title: t(key), onclick });
   const stage = el("div", { class: "stage vs-stage", role: "region", "aria-label": t("vsScreen") },
     el("h1", { class: "sr-only" }, `${t("vsScreen")}: ${t("you")} / ${t("bot")}`),
-    ...buildPlates(a.lang, VS_PLATES),
+    ...artText(a.lang, "vs"),
     btn("hot-back", VS_BACK, "vsBack", a.onBack),
     btn("hot-home", VS_HOME, "vsHome", a.onHome),
     btn("hot-start", VS_START, "vsStart", a.onStart));
-  return el("div", { class: "dk", style: `--bg:url(${art()})` }, stage);
+  return el("div", { class: "dk", style: `--bg:url(${artUrl("vs", a.lang)})` }, stage);
 }

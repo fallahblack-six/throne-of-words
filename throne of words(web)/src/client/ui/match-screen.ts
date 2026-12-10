@@ -1,7 +1,7 @@
 import type { OfflineMatchConfig, OfflineMatchSession, OfflineMatchState } from "../../shared/offline";
 import type { LanguageCode, VocabFile } from "../../shared/vocabulary";
 import { el } from "./dom";
-import { buildPlates, PLAY_PLATES } from "./plates";
+import { artText, artUrl } from "./art-text";
 import { pos, REF_W, type Rect } from "./layout";
 export type { Rect } from "./layout";
 import { buildResult } from "./result-view";
@@ -26,7 +26,6 @@ export const PLAY_SUBMIT: Rect = { x0: 1040, y0: 712, x1: 1292, y1: 802 };
 export const PLAY_SETTINGS: Rect = { x0: 640, y0: 842, x1: 826, y1: 884 };
 export const PLAY_LEAVE: Rect = { x0: 846, y0: 842, x1: 1032, y1: 884 };
 
-const art = (): string => new URL(`${import.meta.env.BASE_URL}assets/desktop/play-bg.webp`, document.baseURI).href;
 const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
 const cq = (px: number): string => `${((px / REF_W) * 100).toFixed(3)}cqw`;
 export const formatClock = (ms: number): string => {
@@ -95,12 +94,12 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
 
   const stage = el("div", { class: "stage play-stage", role: "region", "aria-label": t("vsScreen"), dir: "ltr" },
     el("div", { class: "pl-wallet", style: at(PLAY_WALLET), dir: rtl ? "rtl" : "ltr" }, `🪙 ${o.balance}`, `💎 ${o.diamonds ?? 0}`),
-    timer, round, scoreMe, scoreBot, ...buildPlates(o.lang, PLAY_PLATES), category, letter, reveal, info, input,
+    timer, round, scoreMe, scoreBot, ...artText(o.lang, "play"), category, letter, reveal, info, input,
     btn("hot hot-submit", PLAY_SUBMIT, t("submit"), submit),
     btn("pill-how pl-pill", PLAY_SETTINGS, t("settings"), o.onSettings),
     btn("pill-how pl-pill", PLAY_LEAVE, t("leave"), () => confirm.classList.remove("hidden")),
     confirm);
-  const root = el("div", { class: "dk", style: `--bg:url(${art()})` }, stage);
+  const root = el("div", { class: "dk", style: `--bg:url(${artUrl("play", o.lang)})` }, stage);
 
 
   let shownRound = -1;
