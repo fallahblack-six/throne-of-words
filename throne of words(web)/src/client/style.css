@@ -89,7 +89,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: inset 0 0 2cqw rgba(0, 0, 0, .55), 0 0 2.4cqw rgba(255, 200, 80, .6); }
 .pl-category { font-weight: 800; font-size: 3.2cqw; line-height: 1.1; color: #ffe38a; text-shadow: 0 0 1.4cqw rgba(255, 190, 60, .9), 0 .2cqw .4cqw #000; }
 .pl-letter { font: 800 12.5cqw/1 "Palatino Linotype", Georgia, serif; background: radial-gradient(circle at 50% 38%, #8a35d8, #3a0f78 55%, #1b0640) padding-box, linear-gradient(180deg, #fff0a8, #d9992e 50%, #9c5f12 60%, #f4d468) border-box; color: #ffd45a; text-shadow: 0 0 2cqw rgba(255, 190, 60, .95), 0 .3cqw .5cqw #000; }
-.pl-letter.has-emblem { padding: 0; }
+.pl-letter.has-emblem, .pl-category.has-emblem { padding: 0; }
 .pl-emblem { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
 .pl-info { flex-direction: column; justify-content: center; font-size: 2.1cqw; line-height: 1.25; font-weight: 800; gap: .4cqw; color: #000; text-shadow: none; pointer-events: none; }
 .pl-last, .pl-msg { padding: 0 1.6cqw; color: #000; background: linear-gradient(#fff6cf, #f4d468); border: .18cqw solid #6a2bb0; border-radius: 999px; }
