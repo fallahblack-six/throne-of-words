@@ -5,6 +5,7 @@ import { artText, artUrl } from "./art-text";
 import { pos, REF_W, type Rect } from "./layout";
 export type { Rect } from "./layout";
 import { buildResult } from "./result-view";
+import { emblemUrl, preloadEmblems } from "./letter-emblem";
 import { isRtl, makeT } from "./strings";
 
 /** Geometry of the approved Gameplay art (1672 x 941 px, same grid as menu and VS). Live elements sit exactly on top of it. */
@@ -149,13 +150,18 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
       // New letter and category: start with an empty box (no need to erase the old word by hand).
       input.value = "";
       round.textContent = s.suddenDeath ? `${t("suddenDeath")} ${s.round}` : `${t("card")} ${s.round} / ${config.cardsPerMatch}`;
-      letter.textContent = o.lang === "en" ? s.card.letter.toUpperCase() : s.card.letter;
+      const shown = o.lang === "en" ? s.card.letter.toUpperCase() : s.card.letter;
+      const src = o.lang === "en" ? emblemUrl(shown) : null;
+      letter.classList.toggle("has-emblem", !!src);
+      if (src) letter.replaceChildren(el("img", { class: "pl-emblem", src, alt: shown, draggable: false, "data-letter": shown }));
+      else letter.textContent = shown;
       category.textContent = o.vocabulary.categories[s.card.categoryId]?.name ?? s.card.categoryId;
       const prev = s.rounds[s.rounds.length - 1];
       last.textContent = prev ? `${t("lastCard")}: ${prev.winnerId ? `${label(prev.winnerId)} ${t("answered")} «${prev.word}»` : t("noAnswer")}` : "";
     }
   }
 
+  if (o.lang === "en") preloadEmblems();
   const tick = window.setInterval(render, 100);
   render();
   queueMicrotask(() => input.focus());
