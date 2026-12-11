@@ -81,14 +81,14 @@
     "color": "white"
    },
    {
-    "key": "achievements",
+    "key": "dailyChallenge",
     "rect": [
-     1526,
-     587,
-     1660,
-     621
+     1528,
+     590,
+     1656,
+     624
     ],
-    "size": 1.05,
+    "size": 0.95,
     "color": "white"
    },
    {
@@ -116,31 +116,20 @@
    {
     "key": "friends",
     "rect": [
-     528,
+     612,
      868,
-     642,
+     728,
      902
     ],
     "size": 1.15,
     "color": "white"
    },
    {
-    "key": "dailyChallenge",
-    "rect": [
-     676,
-     868,
-     838,
-     902
-    ],
-    "size": 1.05,
-    "color": "white"
-   },
-   {
     "key": "news",
     "rect": [
+     785,
      868,
-     868,
-     992,
+     905,
      902
     ],
     "size": 1.15,
@@ -149,9 +138,9 @@
    {
     "key": "comments",
     "rect": [
-     1040,
+     955,
      868,
-     1174,
+     1085,
      902
     ],
     "size": 1.15,

@@ -21,9 +21,8 @@ const b = (id: string, x0: number, y0: number, x1: number, y1: number, ly0: numb
 export const SIDE_BUTTONS: readonly SideButton[] = [
   b("language", 25, 168, 145, 292, 258), b("settings", 25, 305, 145, 425, 392), b("achievements", 18, 440, 150, 552, 522, 14, 154), b("exit", 25, 568, 145, 688, 654),
   b("wheel", 1530, 98, 1655, 218, 186), b("freeCoins", 1530, 240, 1655, 358, 326), b("dailyRewards", 1525, 385, 1660, 498, 465),
-  b("achievements", 1525, 508, 1660, 622, 589), b("shop", 1530, 635, 1655, 748, 712), b("vip", 1530, 762, 1655, 882, 842),
-  b("friends", 515, 772, 652, 908, 869, 525, 642), b("dailyChallenge", 675, 772, 838, 908, 869, 680, 834),
-  b("news", 862, 772, 998, 908, 869, 868, 992), b("comments", 1035, 772, 1178, 908, 869, 1040, 1174),
+  b("dailyChallenge", 1525, 508, 1660, 622, 592, 1530, 1654), b("shop", 1530, 635, 1655, 748, 712), b("vip", 1530, 762, 1655, 882, 842),
+  b("friends", 600, 772, 740, 908, 869, 612, 728), b("news", 775, 772, 915, 908, 869, 785, 905), b("comments", 948, 772, 1092, 908, 869, 955, 1085),
 ];
 export const MENU_NAME: Rect = { x0: 150, y0: 40, x1: 326, y1: 82 };
 export const MENU_BALANCES: readonly Rect[] = [{ x0: 1185, y0: 28, x1: 1268, y1: 64 }, { x0: 1378, y0: 28, x1: 1448, y1: 64 }, { x0: 1560, y0: 28, x1: 1612, y1: 64 }];
