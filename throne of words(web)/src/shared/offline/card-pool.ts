@@ -1,3 +1,4 @@
+import { canonicalLetter } from "../vocabulary/letters";
 import { isAcceptedStatus } from "../vocabulary/validate";
 import type { CategoryId, VocabFile } from "../vocabulary/types";
 import { randomInt } from "./rng";
@@ -29,9 +30,10 @@ export function buildCardPool(file: VocabFile, opts: CardPoolOptions): CardPool 
   const groups = new Map<string, { card: Card; words: Map<string, string> }>();
   for (const e of file.entries) {
     if (!isAcceptedStatus(e.status)) continue;
+    const letter = canonicalLetter(file.language, e.initial_letter); // alef and alef-madda are one card
     const card: Card = opts.level === "subcategory"
-      ? { letter: e.initial_letter, categoryId: e.category_id, subcategoryId: e.subcategory_id }
-      : { letter: e.initial_letter, categoryId: e.category_id };
+      ? { letter, categoryId: e.category_id, subcategoryId: e.subcategory_id }
+      : { letter, categoryId: e.category_id };
     const key = cardKey(card);
     let g = groups.get(key);
     if (!g) groups.set(key, (g = { card, words: new Map() }));

@@ -42,8 +42,8 @@ import { PLAY_LETTER_EMBLEM_FA } from "../src/client/ui/match-screen";
 const faFile = (l: string): string => fileURLToPath(new URL(`../public/${faEmblemPath(l)}`, import.meta.url));
 
 describe("Offline letter emblems (Persian)", () => {
-  it("has 33 letters, each with its own transparent PNG of the same size", () => {
-    expect(FA_EMBLEM_LETTERS.length).toBe(33);
+  it("has 32 letters (alef and alef-madda share one), each with its own transparent PNG of the same size", () => {
+    expect(FA_EMBLEM_LETTERS.length).toBe(32);
     for (const l of FA_EMBLEM_LETTERS) {
       expect(existsSync(faFile(l))).toBe(true);
       const b = readFileSync(faFile(l));
@@ -53,7 +53,7 @@ describe("Offline letter emblems (Persian)", () => {
     }
   });
   it("no two letters share the same image", () => {
-    expect(new Set(FA_EMBLEM_LETTERS.map((l) => createHash("sha256").update(readFileSync(faFile(l))).digest("hex"))).size).toBe(33);
+    expect(new Set(FA_EMBLEM_LETTERS.map((l) => createHash("sha256").update(readFileSync(faFile(l))).digest("hex"))).size).toBe(32);
   });
   it("every Persian initial letter in the word bank has an emblem (including alef-madda)", () => {
     const bank = JSON.parse(readFileSync(fileURLToPath(new URL("../data/vocabulary/fa.json", import.meta.url)), "utf8")) as { entries: { initial_letter: string }[] };
@@ -62,8 +62,8 @@ describe("Offline letter emblems (Persian)", () => {
     expect(missing).toEqual([]);
   });
   it("maps letters to the right file and Arabic look-alikes to the Persian letter", () => {
-    expect(faEmblemFile("ا")).toBe("0627.png");
     expect(faEmblemFile("آ")).toBe("0622.png");
+    expect(faEmblemFile("ا")).toBe("0622.png"); // alef and alef-madda are one letter: both show the alef-madda emblem
     expect(faEmblemFile("ک")).toBe("06a9.png");
     expect(faEmblemFile("ك")).toBe("06a9.png");
     expect(faEmblemFile("ي")).toBe("06cc.png");

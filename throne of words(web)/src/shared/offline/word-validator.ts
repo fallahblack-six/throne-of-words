@@ -1,4 +1,5 @@
 import type { LanguageCode } from "../vocabulary/languages";
+import { canonicalLetter } from "../vocabulary/letters";
 import { normalizeWord } from "../vocabulary/normalize";
 import type { VocabEntry, VocabFile } from "../vocabulary/types";
 import { isAcceptedStatus } from "../vocabulary/validate";
@@ -33,7 +34,7 @@ export function createWordValidator(language: LanguageCode, file: VocabFile): Wo
     validate(card, rawWord) {
       const n = normalizeWord(language, rawWord);
       if (!n) return { ok: false, code: "EMPTY_WORD" };
-      if (firstChar(n) !== card.letter) return { ok: false, code: "WRONG_LETTER" };
+      if (canonicalLetter(language, firstChar(n)) !== canonicalLetter(language, card.letter)) return { ok: false, code: "WRONG_LETTER" };
       const hit = byWord.get(n)?.find(
         (e) => e.category_id === card.categoryId && (!card.subcategoryId || e.subcategory_id === card.subcategoryId),
       );
