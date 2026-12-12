@@ -14,8 +14,14 @@ describe("Gameplay screen (Offline)", () => {
   });
   it("all live elements stay inside the art", () => {
     const rects = Object.entries(M).filter(([k]) => k.startsWith("PLAY_")).map(([, v]) => v as M.Rect);
-    expect(rects.length).toBe(13);
+    expect(rects.length).toBe(15); // 13 + category and letter emblem slots
     for (const r of rects) { expect(r.x0).toBeGreaterThanOrEqual(0); expect(r.y0).toBeGreaterThanOrEqual(0); expect(r.x1).toBeLessThanOrEqual(REF_W); expect(r.y1).toBeLessThanOrEqual(REF_H); expect(r.x1).toBeGreaterThan(r.x0); expect(r.y1).toBeGreaterThan(r.y0); }
+  });
+  it("emblem slots keep the emblem proportions and sit on the pedestals (no box)", () => {
+    const ratio = (r: M.Rect): number => (r.x1 - r.x0) / (r.y1 - r.y0);
+    expect(ratio(M.PLAY_CATEGORY_EMBLEM)).toBeCloseTo(344 / 400, 1);
+    expect(ratio(M.PLAY_LETTER_EMBLEM)).toBeCloseTo(300 / 264, 1);
+    expect(M.PLAY_CATEGORY_EMBLEM.x1).toBeLessThan(M.PLAY_LETTER_EMBLEM.x1);
   });
   it("formats the clock", () => {
     expect(M.formatClock(22000)).toBe("00:22");

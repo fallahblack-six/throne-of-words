@@ -16,6 +16,9 @@ export const PLAY_SCORE_ME: Rect = { x0: 352, y0: 78, x1: 476, y1: 128 };
 export const PLAY_SCORE_BOT: Rect = { x0: 1206, y0: 78, x1: 1326, y1: 128 };
 export const PLAY_CATEGORY: Rect = { x0: 535, y0: 290, x1: 852, y1: 552 };
 export const PLAY_LETTER: Rect = { x0: 880, y0: 335, x1: 1118, y1: 552 };
+/** Emblem slots: the emblem image (gold icon + laurels + base) sits straight on the background, no box. */
+export const PLAY_CATEGORY_EMBLEM: Rect = { x0: 532, y0: 285, x1: 848, y1: 653 };
+export const PLAY_LETTER_EMBLEM: Rect = { x0: 824, y0: 357, x1: 1170, y1: 661 };
 export const PLAY_INFO: Rect = { x0: 440, y0: 606, x1: 1320, y1: 712 };
 export const PLAY_REVEAL: Rect = { x0: 456, y0: 270, x1: 1216, y1: 580 };
 /** How long the bot's word stays up (including the fade) before the next card appears. */
@@ -29,6 +32,11 @@ export const PLAY_SETTINGS: Rect = { x0: 640, y0: 842, x1: 826, y1: 884 };
 export const PLAY_LEAVE: Rect = { x0: 846, y0: 842, x1: 1032, y1: 884 };
 
 const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
+/** Emblem: no box, the image sits on the background. No emblem (e.g. Persian letters): the old plaque + text. */
+const slot = (elm: HTMLElement, cls: string, plaque: Rect, emblem: Rect, on: boolean): void => {
+  const next = on ? `pl pl-emblem-slot ${cls}` : `pl pl-plaque ${cls}`;
+  if (elm.className !== next) { elm.className = next; elm.setAttribute("style", at(on ? emblem : plaque)); }
+};
 const cq = (px: number): string => `${((px / REF_W) * 100).toFixed(3)}cqw`;
 export const formatClock = (ms: number): string => {
   const s = Math.max(0, Math.ceil(ms / 1000));
@@ -153,12 +161,12 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
       round.textContent = s.suddenDeath ? `${t("suddenDeath")} ${s.round}` : `${t("card")} ${s.round} / ${config.cardsPerMatch}`;
       const shown = o.lang === "en" ? s.card.letter.toUpperCase() : s.card.letter;
       const src = o.lang === "en" ? emblemUrl(shown) : null;
-      letter.classList.toggle("has-emblem", !!src);
+      slot(letter, "pl-letter", PLAY_LETTER, PLAY_LETTER_EMBLEM, !!src);
       if (src) letter.replaceChildren(el("img", { class: "pl-emblem", src, alt: shown, draggable: false, "data-letter": shown }));
       else letter.textContent = shown;
       const catName = o.vocabulary.categories[s.card.categoryId]?.name ?? s.card.categoryId;
       const catSrc = categoryEmblemUrl(s.card.categoryId);
-      category.classList.toggle("has-emblem", !!catSrc);
+      slot(category, "pl-category", PLAY_CATEGORY, PLAY_CATEGORY_EMBLEM, !!catSrc);
       category.title = catName;
       if (catSrc) category.replaceChildren(el("img", { class: "pl-emblem", src: catSrc, alt: catName, draggable: false, "data-category": s.card.categoryId }));
       else category.textContent = catName;
