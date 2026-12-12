@@ -17,8 +17,8 @@ export const PLAY_SCORE_BOT: Rect = { x0: 1206, y0: 78, x1: 1326, y1: 128 };
 export const PLAY_CATEGORY: Rect = { x0: 535, y0: 290, x1: 852, y1: 552 };
 export const PLAY_LETTER: Rect = { x0: 880, y0: 335, x1: 1118, y1: 552 };
 /** Emblem slots: the emblem image (gold icon + laurels + base) sits straight on the background, no box. */
-export const PLAY_CATEGORY_EMBLEM: Rect = { x0: 532, y0: 285, x1: 848, y1: 653 };
-export const PLAY_LETTER_EMBLEM: Rect = { x0: 824, y0: 357, x1: 1170, y1: 661 };
+export const PLAY_CATEGORY_EMBLEM: Rect = { x0: 500, y0: 270, x1: 830, y1: 654 };
+export const PLAY_LETTER_EMBLEM: Rect = { x0: 809, y0: 332, x1: 1185, y1: 662 };
 export const PLAY_INFO: Rect = { x0: 440, y0: 606, x1: 1320, y1: 712 };
 export const PLAY_REVEAL: Rect = { x0: 456, y0: 270, x1: 1216, y1: 580 };
 /** How long the bot's word stays up (including the fade) before the next card appears. */
