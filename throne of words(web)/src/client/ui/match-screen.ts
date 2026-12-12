@@ -3,6 +3,7 @@ import type { LanguageCode, VocabFile } from "../../shared/vocabulary";
 import { el } from "./dom";
 import { artText, artUrl } from "./art-text";
 import { pos, REF_W, type Rect } from "./layout";
+import type { WalletView } from "./counters";
 export type { Rect } from "./layout";
 import { buildResult } from "./result-view";
 import { letterEmblemUrl, preloadEmblems, preloadFaEmblems } from "./letter-emblem";
@@ -52,8 +53,8 @@ export interface MatchScreenOptions {
   readonly lang: LanguageCode;
   /** Balance after the entry fee was charged. */
   readonly balance: number;
-  /** Diamonds in the same wallet (shown with the coins at the top of the Battle screen). */
-  readonly diamonds?: number;
+  /** The ONE wallet: the coins and diamonds on this screen follow it live. */
+  readonly wallet: WalletView;
   readonly now: () => number;
   readonly onAgain: () => void;
   readonly onMenu: () => void;
@@ -69,6 +70,8 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
   const humanId = session.state.humanId;
   const botId = session.state.botId;
 
+  const wallet = el("div", { class: "pl-wallet", style: at(PLAY_WALLET), dir: rtl ? "rtl" : "ltr" });
+  const unsubscribe = o.wallet.subscribe((b) => wallet.textContent = `🪙 ${b.coins}  💎 ${b.diamonds}`);
   const timer = el("div", { class: "pl pl-timer", style: at(PLAY_TIMER), "aria-live": "off" });
   const round = el("div", { class: "pl pl-round", style: at(PLAY_ROUND), dir: rtl ? "rtl" : "ltr" });
   const scoreMe = el("div", { class: "pl pl-score", style: at(PLAY_SCORE_ME) });
@@ -104,8 +107,7 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     el("button", { class: cls, style: at(r), "aria-label": label, title: label, onclick }, cls.includes("pill") ? label : "");
 
   const stage = el("div", { class: "stage play-stage", role: "region", "aria-label": t("vsScreen"), dir: "ltr" },
-    el("div", { class: "pl-wallet", style: at(PLAY_WALLET), dir: rtl ? "rtl" : "ltr" }, `🪙 ${o.balance}`, `💎 ${o.diamonds ?? 0}`),
-    timer, round, scoreMe, scoreBot, ...artText(o.lang, "play"), category, letter, reveal, info, input,
+    wallet, timer, round, scoreMe, scoreBot, ...artText(o.lang, "play"), category, letter, reveal, info, input,
     btn("hot hot-submit", PLAY_SUBMIT, t("submit"), submit),
     btn("pill-how pl-pill", PLAY_SETTINGS, t("settings"), o.onSettings),
     btn("pill-how pl-pill", PLAY_LEAVE, t("leave"), () => confirm.classList.remove("hidden")),
@@ -180,5 +182,5 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
   const tick = window.setInterval(render, 100);
   render();
   queueMicrotask(() => input.focus());
-  return { root, askLeave: () => confirm.classList.remove("hidden"), dispose: () => { window.clearInterval(tick); } };
+  return { root, askLeave: () => confirm.classList.remove("hidden"), dispose: () => { window.clearInterval(tick); unsubscribe(); } };
 }

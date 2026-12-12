@@ -1,6 +1,8 @@
 import type { Clock } from "../engine/types";
 import { OFFLINE_ECONOMY_RULE, type Coins, type Cups, type EconomyService } from "./types";
 
+let entries = 0;
+
 export type OfflineEntryResult =
   | { readonly ok: true; readonly balanceAfter: Coins }
   | { readonly ok: false; readonly reason: "insufficient_funds" };
@@ -11,9 +13,11 @@ export type OfflineEntryResult =
  */
 export async function chargeOfflineEntry(
   economy: EconomyService, playerId: string, entryFee: Coins, clock: Clock,
+  txId: string = `offline-entry:${clock.now()}:${++entries}`,
 ): Promise<OfflineEntryResult> {
   if (!Number.isInteger(entryFee) || entryFee <= 0) throw new Error("Entry fee must be a positive integer.");
-  return economy.debitCoins(playerId, entryFee, "offline_entry_fee", clock.now());
+  const res = await economy.apply({ id: txId, playerId, coinsDelta: -entryFee, diamondsDelta: 0, cupsDelta: 0, reason: "offline_entry_fee", at: clock.now() });
+  return res.ok ? { ok: true, balanceAfter: res.balance.coins } : { ok: false, reason: "insufficient_funds" };
 }
 
 export interface OfflineSettlement {

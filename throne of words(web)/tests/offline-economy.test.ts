@@ -33,7 +33,7 @@ describe("Offline economy (separate from the engine)", () => {
       if (quit) s.forfeit();
       else while (s.state.phase === "playing") s.submitHumanWord(tinyAnswer(s.state.card.letter));
       const d = settleOfflineMatch();
-      await eco.record({ playerId: "p1", coinsDelta: d.coinsDelta, cupsDelta: d.cupsDelta, reason: "offline_settlement", at: 1 });
+      await eco.apply({ id: "settle", playerId: "p1", coinsDelta: d.coinsDelta, diamondsDelta: 0, cupsDelta: d.cupsDelta, reason: "offline_settlement", at: 1 });
       expect(await eco.getBalance("p1")).toEqual({ coins: 500 - cfg.entryFee, cups: 10, diamonds: 0 });
     }
   });

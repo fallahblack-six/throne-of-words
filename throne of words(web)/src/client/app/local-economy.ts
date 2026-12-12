@@ -1,43 +1,67 @@
-import type { Coins, DebitResult, EconomyService, LedgerEntry, WalletBalance } from "../../shared/economy";
+import { computeBalance, type ApplyResult, type Coins, type EconomyService, type Transaction, type WalletBalance } from "../../shared/economy";
 
-const KEY = "tow.wallet.v1";
+export const WALLET_KEY = "tow.wallet.v2";
+const OLD_KEY = "tow.wallet.v1";
+const HISTORY = 500;
+
+interface Saved { balance: WalletBalance; ids: string[]; history: Transaction[] }
+type Store = Pick<Storage, "getItem" | "setItem">;
+
+const valid = (b: Partial<WalletBalance> | undefined): b is WalletBalance =>
+  !!b && Number.isInteger(b.coins) && Number.isInteger(b.cups);
+const clean = (b: WalletBalance): WalletBalance =>
+  ({ coins: Math.max(0, b.coins), cups: Math.max(0, b.cups), diamonds: Number.isInteger(b.diamonds) ? Math.max(0, b.diamonds) : 0 });
 
 /**
- * Browser-local stand-in for the server economy (same EconomyService port): the ONE wallet used by
- * Offline (Battle), the Wheel of Fortune and every counter. The server implementation replaces it later without UI changes.
+ * Browser-local stand-in for the server economy (same EconomyService port): the ONE wallet used by every
+ * screen and reward. Balance, used ids and history are saved in a single write, so they cannot drift apart.
  */
 export class LocalEconomyService implements EconomyService {
-  constructor(private readonly storage: Pick<Storage, "getItem" | "setItem">, private readonly startingCoins: Coins) {}
+  private readonly listeners = new Set<(b: WalletBalance) => void>();
+  private memory: Saved | null = null; // used only when storage refuses to save
 
-  private load(): WalletBalance {
+  constructor(private readonly storage: Store, private readonly startingCoins: Coins) {}
+
+  private load(): Saved {
+    if (this.memory) return this.memory;
     try {
-      const raw = this.storage.getItem(KEY);
+      const raw = this.storage.getItem(WALLET_KEY);
       if (raw) {
-        const b = JSON.parse(raw) as Partial<WalletBalance>;
-        // wallets saved before diamonds existed start with 0 diamonds
-        if (Number.isInteger(b.coins) && Number.isInteger(b.cups)) return { coins: b.coins!, cups: b.cups!, diamonds: Number.isInteger(b.diamonds) ? b.diamonds! : 0 };
+        const s = JSON.parse(raw) as Partial<Saved>;
+        if (valid(s.balance)) return { balance: clean(s.balance), ids: s.ids ?? [], history: s.history ?? [] };
+      }
+      const old = this.storage.getItem(OLD_KEY); // keep the balance of players from the earlier version
+      if (old) {
+        const b = JSON.parse(old) as WalletBalance;
+        if (valid(b)) return { balance: clean(b), ids: [], history: [] };
       }
     } catch { /* corrupted or unavailable storage: start fresh */ }
-    return { coins: this.startingCoins, cups: 0, diamonds: 0 };
+    return { balance: { coins: this.startingCoins, cups: 0, diamonds: 0 }, ids: [], history: [] };
   }
 
-  private save(b: WalletBalance): void {
-    try { this.storage.setItem(KEY, JSON.stringify(b)); } catch { /* storage unavailable: balance lives for this session only */ }
+  /** Current balance, for drawing counters immediately. */
+  snapshot(): WalletBalance { return { ...this.load().balance }; }
+  transactions(): readonly Transaction[] { return this.load().history; }
+
+  async getBalance(): Promise<WalletBalance> { return this.snapshot(); }
+
+  async apply(tx: Transaction): Promise<ApplyResult> {
+    const s = this.load(); // read, check and write with no await in between
+    const res = computeBalance(s.balance, tx, s.ids.includes(tx.id));
+    if (!res.ok) return res;
+    const next: Saved = { balance: res.balance, ids: [...s.ids, tx.id], history: [...s.history, tx].slice(-HISTORY) };
+    try { this.storage.setItem(WALLET_KEY, JSON.stringify(next)); } catch { this.memory = next; }
+    this.refresh();
+    return res;
   }
 
-  async getBalance(): Promise<WalletBalance> {
-    return this.load();
+  /** Calls `listener` now and after every change; returns the unsubscribe function. */
+  subscribe(listener: (b: WalletBalance) => void): () => void {
+    this.listeners.add(listener);
+    listener(this.snapshot());
+    return () => void this.listeners.delete(listener);
   }
 
-  async record(entry: LedgerEntry): Promise<void> {
-    const b = this.load();
-    this.save({ coins: b.coins + entry.coinsDelta, cups: Math.max(0, b.cups + entry.cupsDelta), diamonds: Math.max(0, b.diamonds + (entry.diamondsDelta ?? 0)) });
-  }
-
-  async debitCoins(playerId: string, amount: Coins, reason: string, at: number): Promise<DebitResult> {
-    const b = this.load();
-    if (b.coins < amount) return { ok: false, reason: "insufficient_funds" };
-    await this.record({ playerId, coinsDelta: -amount, cupsDelta: 0, reason, at });
-    return { ok: true, balanceAfter: b.coins - amount };
-  }
+  /** Re-reads the wallet and updates every counter (also used when another tab changes it). */
+  refresh(): void { for (const l of this.listeners) l(this.snapshot()); }
 }

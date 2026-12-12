@@ -1,9 +1,9 @@
-import type { WalletBalance } from "../../shared/economy";
+import { buildCounters, type WalletView } from "./counters";
 import type { PendingSpin, Prize, WheelService } from "../../shared/wheel";
 import type { LanguageCode } from "../../shared/vocabulary";
 import { el } from "./dom";
 import { artText, artUrl, discText } from "./art-text";
-import { REF_H, REF_W, type Rect } from "./layout";
+import { REF_H, REF_W, WHEEL_BALANCES, type Rect } from "./layout";
 import { isRtl, makeT } from "./strings";
 import { at, DISC, ICONS, SPIN_MS, targetRotation, W_BACK, W_COUNTER, W_SPIN } from "./wheel-layout";
 
@@ -11,7 +11,7 @@ export interface WheelScreenOptions {
   readonly lang: LanguageCode;
   readonly service: WheelService;
   readonly freeSpinsPerDay: number;
-  readonly balance: () => Promise<WalletBalance>;
+  readonly wallet: WalletView;
   readonly onBack: () => void;
 }
 
@@ -26,6 +26,7 @@ export function artCrop(r: Rect, cls: string, src: string): HTMLElement {
 /** Wheel of Fortune: approved art as background; rotating disc, live counters and real buttons on top. */
 export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; dispose: () => void } {
   const t = makeT(o.lang);
+  const counters = buildCounters(o.wallet, WHEEL_BALANCES);
   const rtl = isRtl(o.lang);
   const dir = rtl ? "rtl" : "ltr";
   const counter = el("div", { class: "wl wl-count", style: at(W_COUNTER), "aria-live": "polite" });
@@ -91,7 +92,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
 
   const stage = el("div", { class: "stage wl-stage", role: "region", "aria-label": t("wheelTitle") },
     el("h1", { class: "sr-only" }, t("wheelTitle")), disc, ...artText(o.lang, "wheel"),
-    counter, spinBtn,
+    ...counters.nodes, counter, spinBtn,
     el("button", { class: "hot wl-back", style: at(W_BACK), "aria-label": t("stBack"), title: t("stBack"), onclick: o.onBack }),
     modal, toast);
   const root = el("div", { class: "dk", style: `--bg:url(${artUrl("wheel", o.lang)})` }, stage);
@@ -104,5 +105,5 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     showPrize(pending);
   }
   void refresh();
-  return { root, dispose: () => { window.clearTimeout(timer); window.clearTimeout(fallback); } };
+  return { root, dispose: () => { window.clearTimeout(timer); window.clearTimeout(fallback); counters.dispose(); } };
 }

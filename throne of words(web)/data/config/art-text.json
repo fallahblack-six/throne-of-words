@@ -1,7 +1,8 @@
 {
  "_rules": "English text painted on the approved art, by screen. The Persian art variant (<art>-fa.webp) is the same image with only these text areas erased (tools/clean-art.py); Persian text is then drawn in the same place. 'live' areas are erased in both languages (live values). Rects are in art pixels (1672x941).",
  "menu": {
-  "art": "menu-bg",
+  "art": "menu-bg-v2",
+  "live": [[1182, 30, 1261, 63], [1377, 30, 1443, 63], [1562, 30, 1622, 63]],
   "text": [
    {
     "key": "language",
@@ -261,7 +262,7 @@
   ]
  },
  "wheel": {
-  "art": "wheel-bg-v2",
+  "art": "wheel-bg-v3",
   "text": [
    {
     "key": "wheelTitle",
@@ -398,6 +399,9 @@
    }
   ],
   "live": [
+   [1145, 30, 1240, 66],
+   [1365, 30, 1436, 66],
+   [1557, 30, 1611, 66],
    [
     712,
     606,

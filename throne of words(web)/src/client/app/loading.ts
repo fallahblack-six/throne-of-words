@@ -34,7 +34,7 @@ const ART_FILES = Object.entries(artText).filter(([k]) => !k.startsWith("_"))
   .flatMap(([, c]) => { const v = c as { art: string; live?: unknown }; return [v.live ? `${v.art}-en` : v.art, `${v.art}-fa`]; });
 
 export const PRELOAD_ART = [
-  "desktop/menu-bg", "desktop/menu-edge-left", "desktop/menu-edge-right", "desktop/menu-edge-top", "desktop/menu-edge-bottom",
+  "desktop/menu-bg-v2", "desktop/menu-edge-left", "desktop/menu-edge-right", "desktop/menu-edge-top", "desktop/menu-edge-bottom",
   "desktop/vs-bg", "desktop/play-bg-v3", "desktop/settings-hub-bg", "desktop/settings-panel-bg",
   ...ART_FILES.map((f) => `desktop/${f}`),
   "windows/language-bg", "windows/login-bg", "windows/about-bg", "windows/share-bg",

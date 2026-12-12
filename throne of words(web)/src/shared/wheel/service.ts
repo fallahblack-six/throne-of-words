@@ -45,7 +45,7 @@ export class WheelService {
     const seg = this.cfg.segments[segment]!;
     const fromChest = seg.kind === "chest";
     const prize: Prize = fromChest ? this.cfg.chest[pickWeighted(this.cfg.chest, this.random())]! : { id: seg.id, kind: seg.kind as Prize["kind"], amount: seg.amount, chance: seg.chance };
-    const spin: PendingSpin = { id: `${s.day}#${s.seq + 1}`, segment, prize, fromChest };
+    const spin: PendingSpin = { id: `${s.day}#${s.seq + 1}@${this.clock.now()}`, segment, prize, fromChest };
     this.store.save({ day: s.day, used: s.used + 1, seq: s.seq + 1, pending: spin });
     return { ok: true, spin, resumed: false };
   }
@@ -57,10 +57,12 @@ export class WheelService {
     this.busy = true;
     try {
       const prize = s.pending.prize;
-      this.store.save({ ...s, pending: null }); // cleared first: a second claim can never find it
-      await this.economy.record({ playerId: this.playerId, coinsDelta: prize.kind === "coins" ? prize.amount : 0, cupsDelta: 0,
-        diamondsDelta: prize.kind === "diamonds" ? prize.amount : 0, reason: `wheel:${id}`, at: this.clock.now() });
-      return { ok: true, prize };
+      // paid first, cleared second: a crash in between is safe because the same id is never paid twice
+      const paid = await this.economy.apply({ id: `wheel:${id}`, playerId: this.playerId, coinsDelta: prize.kind === "coins" ? prize.amount : 0,
+        diamondsDelta: prize.kind === "diamonds" ? prize.amount : 0, cupsDelta: 0, reason: "wheel_prize", at: this.clock.now() });
+      if (!paid.ok && paid.reason !== "duplicate") return { ok: false, reason: "nothing_to_claim" };
+      this.store.save({ ...this.state(), pending: null });
+      return paid.ok ? { ok: true, prize } : { ok: false, reason: "nothing_to_claim" };
     } finally { this.busy = false; }
   }
 }

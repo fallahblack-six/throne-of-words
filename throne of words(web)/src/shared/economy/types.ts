@@ -10,7 +10,6 @@ export interface WalletBalance { coins: Coins; cups: Cups; diamonds: Diamonds }
  * - the player pays an entry fee in coins (deducted from balance),
  * - beating the bot grants NO coins and NO cups,
  * - Offline is ordinary practice play.
- * The entry fee AMOUNT is intentionally absent: it is not specified yet.
  */
 export const OFFLINE_ECONOMY_RULE = {
   chargesEntryFee: true,
@@ -18,23 +17,27 @@ export const OFFLINE_ECONOMY_RULE = {
   rewardCups: 0,
 } as const;
 
-export interface LedgerEntry {
+/** One change of the wallet. `id` is unique: the same id is never applied twice. */
+export interface Transaction {
+  readonly id: string;
   readonly playerId: string;
   readonly coinsDelta: Coins;
+  readonly diamondsDelta: Diamonds;
   readonly cupsDelta: Cups;
-  readonly diamondsDelta?: Diamonds;
   readonly reason: string;
   readonly at: number;
 }
 
-/** Port implemented on the server. Economy never lives in the UI. */
-export type DebitResult =
-  | { readonly ok: true; readonly balanceAfter: Coins }
-  | { readonly ok: false; readonly reason: "insufficient_funds" };
+export type ApplyResult =
+  | { readonly ok: true; readonly balance: WalletBalance }
+  | { readonly ok: false; readonly reason: "duplicate" | "insufficient_funds" | "invalid" };
 
+/**
+ * The only door to the wallet. Online play needs a server implementation of this port:
+ * the server validates and applies every transaction; client data is never trusted.
+ */
 export interface EconomyService {
   getBalance(playerId: string): Promise<WalletBalance>;
-  record(entry: LedgerEntry): Promise<void>;
-  /** Atomic: checks the balance and debits in one step (the server must not allow overdraft or double spend). */
-  debitCoins(playerId: string, amount: Coins, reason: string, at: number): Promise<DebitResult>;
+  /** Atomic: duplicate check, funds check and balance change happen in one step. */
+  apply(tx: Transaction): Promise<ApplyResult>;
 }

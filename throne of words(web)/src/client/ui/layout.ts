@@ -25,4 +25,7 @@ export const SIDE_BUTTONS: readonly SideButton[] = [
   b("friends", 600, 772, 740, 908, 869, 612, 728), b("news", 775, 772, 915, 908, 869, 785, 905), b("comments", 948, 772, 1092, 908, 869, 955, 1085),
 ];
 export const MENU_NAME: Rect = { x0: 150, y0: 40, x1: 326, y1: 82 };
-export const MENU_BALANCES: readonly Rect[] = [{ x0: 1185, y0: 28, x1: 1268, y1: 64 }, { x0: 1378, y0: 28, x1: 1448, y1: 64 }, { x0: 1560, y0: 28, x1: 1612, y1: 64 }];
+const rects = (list: number[][]): readonly Rect[] => list.map(([x0, y0, x1, y1]) => ({ x0: x0!, y0: y0!, x1: x1!, y1: y1! }));
+/** Coin, diamond and cup plates of the top bar (menu and wheel art). */
+export const MENU_BALANCES = rects([[1182, 30, 1261, 63], [1377, 30, 1443, 63], [1562, 30, 1622, 63]]);
+export const WHEEL_BALANCES = rects([[1145, 30, 1240, 66], [1365, 30, 1436, 66], [1557, 30, 1611, 66]]);

@@ -29,7 +29,7 @@ export async function startOfflineGame(o: StartOfflineOptions): Promise<StartOff
   } catch {
     return { ok: false, reason: "load_failed" };
   }
-  const paid = await chargeOfflineEntry(o.economy, HUMAN_ID, o.config.entryFee, o.clock);
+  const paid = await chargeOfflineEntry(o.economy, HUMAN_ID, o.config.entryFee, o.clock, `offline-entry:${o.clock.now()}:${o.seed}`);
   if (!paid.ok) return { ok: false, reason: "insufficient_funds" };
   const session = createOfflineMatch({ config: o.config, language: o.language, vocabulary, humanId: HUMAN_ID, seed: o.seed, clock: o.clock });
   return { ok: true, session, vocabulary, balanceAfter: paid.balanceAfter };

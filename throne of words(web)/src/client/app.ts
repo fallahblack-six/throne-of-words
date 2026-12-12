@@ -11,7 +11,7 @@ import { GameAudio } from "./app/audio";
 import { MATCH_MIN_MS, PRELOAD_ART, preloadImages, STARTUP_MIN_MS } from "./app/loading";
 import { HUMAN_ID, startOfflineGame } from "./app/offline-game";
 import { loadSettings, saveSettings } from "./app/settings-store";
-import { LocalEconomyService } from "./app/local-economy";
+import { LocalEconomyService, WALLET_KEY } from "./app/local-economy";
 import { loadVocabulary } from "./app/vocabulary-loader";
 import { el } from "./ui/dom";
 import { buildLoadingScreen } from "./ui/loading-screen";
@@ -43,10 +43,12 @@ export function startApp(root: HTMLElement): void {
 
   const menu = (): void => {
     applyLang();
-    show(buildMenu({
-      lang, onOffline: vs, onWheel: wheel, balance: () => economy.getBalance(), onSettings: (view) => openSettings(view),
+    const m = buildMenu({
+      lang, onOffline: vs, onWheel: wheel, wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
-    }));
+    });
+    show(m.root);
+    dispose = m.dispose;
   };
 
   /** Settings, built once per use; `over` mounts it on top of a running match instead of replacing the screen. */
@@ -61,7 +63,7 @@ export function startApp(root: HTMLElement): void {
   /** Wheel of Fortune: rewards go into the same wallet the Battle screen reads. */
   const wheel = (): void => {
     applyLang();
-    const w = buildWheelScreen({ lang, service: wheelService, freeSpinsPerDay: wheelConfig.freeSpinsPerDay, balance: () => economy.getBalance(), onBack: menu });
+    const w = buildWheelScreen({ lang, service: wheelService, freeSpinsPerDay: wheelConfig.freeSpinsPerDay, wallet: economy, onBack: menu });
     show(w.root);
     dispose = w.dispose;
   };
@@ -89,7 +91,7 @@ export function startApp(root: HTMLElement): void {
         el("button", { class: "gbtn", onclick: menu }, t("back")))));
       return;
     }
-    const screen = buildMatchScreen({ session: res.session, vocabulary: res.vocabulary, config, lang, balance: res.balanceAfter, diamonds: (await economy.getBalance()).diamonds, now: () => systemClock.now(), onAgain: () => void play(), onMenu: menu,
+    const screen = buildMatchScreen({ session: res.session, vocabulary: res.vocabulary, config, lang, balance: res.balanceAfter, wallet: economy, now: () => systemClock.now(), onAgain: () => void play(), onMenu: menu,
       onSettings: () => {
         const node: HTMLElement = buildSettingsScreen(settingsOptions(undefined, true, () => node.remove(), () => { node.remove(); screen.askLeave(); }));
         root.append(node);
@@ -97,6 +99,9 @@ export function startApp(root: HTMLElement): void {
     show(screen.root);
     dispose = screen.dispose;
   };
+
+  // another tab changed the wallet: update the counters here too
+  window.addEventListener("storage", (e) => { if (e.key === WALLET_KEY) economy.refresh(); });
 
   // Startup: real preloading of the art and the word bank behind the Loading screen.
   const base = import.meta.env.BASE_URL;
