@@ -11,6 +11,7 @@ import { GameAudio } from "./app/audio";
 import { MATCH_MIN_MS, PRELOAD_ART, preloadImages, STARTUP_MIN_MS } from "./app/loading";
 import { HUMAN_ID, startOfflineGame } from "./app/offline-game";
 import { loadSettings, saveSettings } from "./app/settings-store";
+import { loadAvatar } from "./app/profile-store";
 import { LocalEconomyService, WALLET_KEY } from "./app/local-economy";
 import { loadVocabulary } from "./app/vocabulary-loader";
 import { el } from "./ui/dom";
@@ -91,7 +92,7 @@ export function startApp(root: HTMLElement): void {
         el("button", { class: "gbtn", onclick: menu }, t("back")))));
       return;
     }
-    const screen = buildMatchScreen({ session: res.session, vocabulary: res.vocabulary, config, lang, balance: res.balanceAfter, wallet: economy, now: () => systemClock.now(), onAgain: () => void play(), onMenu: menu,
+    const screen = buildMatchScreen({ session: res.session, vocabulary: res.vocabulary, config, lang, avatar: loadAvatar(localStorage), wallet: economy, now: () => systemClock.now(), onAgain: () => void play(), onMenu: menu,
       onSettings: () => {
         const node: HTMLElement = buildSettingsScreen(settingsOptions(undefined, true, () => node.remove(), () => { node.remove(); screen.askLeave(); }));
         root.append(node);

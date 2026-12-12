@@ -5,7 +5,8 @@ import { artText, artUrl } from "./art-text";
 import { pos, REF_W, type Rect } from "./layout";
 import type { WalletView } from "./counters";
 export type { Rect } from "./layout";
-import { buildResult } from "./result-view";
+import { buildResultScreen, preloadResultArt } from "./result-screen";
+import type { AvatarId } from "../../shared/player/avatar";
 import { letterEmblemUrl, preloadEmblems, preloadFaEmblems } from "./letter-emblem";
 import { categoryEmblemUrl, preloadCategoryEmblems } from "./category-emblem";
 import { isRtl, makeT } from "./strings";
@@ -51,8 +52,8 @@ export interface MatchScreenOptions {
   readonly vocabulary: VocabFile;
   readonly config: OfflineMatchConfig;
   readonly lang: LanguageCode;
-  /** Balance after the entry fee was charged. */
-  readonly balance: number;
+  /** Avatar saved in the player's profile. */
+  readonly avatar: AvatarId;
   /** The ONE wallet: the coins and diamonds on this screen follow it live. */
   readonly wallet: WalletView;
   readonly now: () => number;
@@ -146,10 +147,8 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     if (s.phase === "finished") {
       if (!finished) {
         finished = true;
-        const panel = el("div", { class: "mpanel pop", dir: rtl ? "rtl" : "ltr" },
-          buildResult(s, { t, balance: o.balance, entryFee: config.entryFee, onAgain: o.onAgain, onMenu: o.onMenu }));
-        confirm.replaceChildren(panel);
-        confirm.classList.remove("hidden");
+        confirm.classList.add("hidden");
+        root.append(buildResultScreen({ state: s, lang: o.lang, avatar: o.avatar, entryFee: config.entryFee, onAgain: o.onAgain, onMenu: o.onMenu }));
         input.disabled = true;
       }
       return;
@@ -179,6 +178,7 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
   if (o.lang === "en") preloadEmblems();
   if (o.lang === "fa") preloadFaEmblems();
   preloadCategoryEmblems();
+  preloadResultArt(o.avatar, o.lang);
   const tick = window.setInterval(render, 100);
   render();
   queueMicrotask(() => input.focus());
