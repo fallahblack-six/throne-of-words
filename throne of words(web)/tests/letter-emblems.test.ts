@@ -35,3 +35,47 @@ describe("Offline letter emblems (English A-Z)", () => {
     for (const l of ["ب", "آ", "", "AB", "1", "é"]) expect(emblemFile(l)).toBeNull();
   });
 });
+
+import { FA_EMBLEM_LETTERS, FA_EMBLEM_SIZE, faEmblemFile, faEmblemPath, letterEmblemPath } from "../src/client/ui/letter-emblem";
+import { PLAY_LETTER_EMBLEM_FA } from "../src/client/ui/match-screen";
+
+const faFile = (l: string): string => fileURLToPath(new URL(`../public/${faEmblemPath(l)}`, import.meta.url));
+
+describe("Offline letter emblems (Persian)", () => {
+  it("has 32 letters, each with its own transparent PNG of the same size", () => {
+    expect(FA_EMBLEM_LETTERS.length).toBe(32);
+    for (const l of FA_EMBLEM_LETTERS) {
+      expect(existsSync(faFile(l))).toBe(true);
+      const b = readFileSync(faFile(l));
+      expect(b.subarray(0, 8).toString("hex")).toBe("89504e470d0a1a0a");
+      expect(b[25]).toBe(6);
+      expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([FA_EMBLEM_SIZE.w, FA_EMBLEM_SIZE.h]);
+    }
+  });
+  it("no two letters share the same image", () => {
+    expect(new Set(FA_EMBLEM_LETTERS.map((l) => createHash("sha256").update(readFileSync(faFile(l))).digest("hex"))).size).toBe(32);
+  });
+  it("every Persian initial letter in the word bank is covered, except آ (no art yet)", () => {
+    const bank = JSON.parse(readFileSync(fileURLToPath(new URL("../data/vocabulary/fa.json", import.meta.url)), "utf8")) as { entries: { initial_letter: string }[] };
+    const initials = [...new Set(bank.entries.map((e) => e.initial_letter))];
+    const missing = initials.filter((l) => faEmblemFile(l) === null);
+    expect(missing).toEqual(["آ"]);
+  });
+  it("maps letters to the right file and Arabic look-alikes to the Persian letter", () => {
+    expect(faEmblemFile("ا")).toBe("0627.png");
+    expect(faEmblemFile("ک")).toBe("06a9.png");
+    expect(faEmblemFile("ك")).toBe("06a9.png");
+    expect(faEmblemFile("ي")).toBe("06cc.png");
+    expect(faEmblemFile("ش")).toBe("0634.png");
+  });
+  it("language decides which set is used", () => {
+    expect(letterEmblemPath("A", "en")).toBe("assets/letters/en/A.png");
+    expect(letterEmblemPath("ب", "fa")).toBe("assets/letters/fa/0628.png");
+    expect(letterEmblemPath("ب", "en")).toBeNull();
+    expect(letterEmblemPath("A", "fa")).toBeNull();
+  });
+  it("Persian slot keeps the emblem proportions", () => {
+    const r = PLAY_LETTER_EMBLEM_FA;
+    expect((r.x1 - r.x0) / (r.y1 - r.y0)).toBeCloseTo(520 / 560, 1);
+  });
+});

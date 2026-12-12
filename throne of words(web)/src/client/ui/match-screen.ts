@@ -5,7 +5,7 @@ import { artText, artUrl } from "./art-text";
 import { pos, REF_W, type Rect } from "./layout";
 export type { Rect } from "./layout";
 import { buildResult } from "./result-view";
-import { emblemUrl, preloadEmblems } from "./letter-emblem";
+import { letterEmblemUrl, preloadEmblems, preloadFaEmblems } from "./letter-emblem";
 import { categoryEmblemUrl, preloadCategoryEmblems } from "./category-emblem";
 import { isRtl, makeT } from "./strings";
 
@@ -19,6 +19,8 @@ export const PLAY_LETTER: Rect = { x0: 880, y0: 335, x1: 1118, y1: 552 };
 /** Emblem slots: the emblem image (gold icon + laurels + base) sits straight on the background, no box. */
 export const PLAY_CATEGORY_EMBLEM: Rect = { x0: 500, y0: 270, x1: 830, y1: 654 };
 export const PLAY_LETTER_EMBLEM: Rect = { x0: 809, y0: 332, x1: 1185, y1: 662 };
+/** Persian letter emblems have their own canvas (taller), same base size and bottom as the English ones. */
+export const PLAY_LETTER_EMBLEM_FA: Rect = { x0: 827, y0: 295, x1: 1167, y1: 662 };
 export const PLAY_INFO: Rect = { x0: 440, y0: 656, x1: 1320, y1: 712 };
 export const PLAY_REVEAL: Rect = { x0: 456, y0: 270, x1: 1216, y1: 580 };
 /** How long the bot's word stays up (including the fade) before the next card appears. */
@@ -159,8 +161,8 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
       input.value = "";
       round.textContent = s.suddenDeath ? `${t("suddenDeath")} ${s.round}` : `${t("card")} ${s.round} / ${config.cardsPerMatch}`;
       const shown = o.lang === "en" ? s.card.letter.toUpperCase() : s.card.letter;
-      const src = o.lang === "en" ? emblemUrl(shown) : null;
-      slot(letter, "pl-letter", PLAY_LETTER, PLAY_LETTER_EMBLEM, !!src);
+      const src = letterEmblemUrl(shown, o.lang);
+      slot(letter, "pl-letter", PLAY_LETTER, o.lang === "fa" ? PLAY_LETTER_EMBLEM_FA : PLAY_LETTER_EMBLEM, !!src);
       if (src) letter.replaceChildren(el("img", { class: "pl-emblem", src, alt: shown, draggable: false, "data-letter": shown }));
       else letter.textContent = shown;
       const catName = o.vocabulary.categories[s.card.categoryId]?.name ?? s.card.categoryId;
@@ -173,6 +175,7 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
   }
 
   if (o.lang === "en") preloadEmblems();
+  if (o.lang === "fa") preloadFaEmblems();
   preloadCategoryEmblems();
   const tick = window.setInterval(render, 100);
   render();

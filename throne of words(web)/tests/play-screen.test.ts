@@ -14,7 +14,7 @@ describe("Gameplay screen (Offline)", () => {
   });
   it("all live elements stay inside the art", () => {
     const rects = Object.entries(M).filter(([k]) => k.startsWith("PLAY_")).map(([, v]) => v as M.Rect);
-    expect(rects.length).toBe(15); // 13 + category and letter emblem slots
+    expect(rects.length).toBe(16); // 13 + category, English-letter and Persian-letter emblem slots
     for (const r of rects) { expect(r.x0).toBeGreaterThanOrEqual(0); expect(r.y0).toBeGreaterThanOrEqual(0); expect(r.x1).toBeLessThanOrEqual(REF_W); expect(r.y1).toBeLessThanOrEqual(REF_H); expect(r.x1).toBeGreaterThan(r.x0); expect(r.y1).toBeGreaterThan(r.y0); }
   });
   it("emblem slots keep the emblem proportions and sit on the pedestals (no box)", () => {
