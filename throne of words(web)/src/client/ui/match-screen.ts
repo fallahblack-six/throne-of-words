@@ -73,9 +73,8 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
   const scoreBot = el("div", { class: "pl pl-score", style: at(PLAY_SCORE_BOT) });
   const category = el("div", { class: "pl pl-plaque pl-category", style: at(PLAY_CATEGORY) });
   const letter = el("div", { class: "pl pl-plaque pl-letter", style: at(PLAY_LETTER), "aria-live": "polite" });
-  const last = el("p", { class: "pl-last" });
   const msg = el("p", { class: "pl-msg", role: "status", "aria-live": "polite" });
-  const info = el("div", { class: "pl pl-info", style: at(PLAY_INFO), dir: rtl ? "rtl" : "ltr" }, last, msg);
+  const info = el("div", { class: "pl pl-info", style: at(PLAY_INFO), dir: rtl ? "rtl" : "ltr" }, msg);
   const revealWord = el("strong", { class: "pl-reveal-word" });
   const reveal = el("div", { class: "pl pl-reveal hidden", style: at(PLAY_REVEAL), dir: rtl ? "rtl" : "ltr", role: "status" },
     el("span", {}, `${t("bot")} ${t("answered")}`), revealWord);
@@ -170,8 +169,6 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
       category.title = catName;
       if (catSrc) category.replaceChildren(el("img", { class: "pl-emblem", src: catSrc, alt: catName, draggable: false, "data-category": s.card.categoryId }));
       else category.textContent = catName;
-      const prev = s.rounds[s.rounds.length - 1];
-      last.textContent = prev ? `${t("lastCard")}: ${prev.winnerId ? `${label(prev.winnerId)} ${t("answered")} «${prev.word}»` : t("noAnswer")}` : "";
     }
   }
 
