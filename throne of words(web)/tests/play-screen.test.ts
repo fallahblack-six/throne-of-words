@@ -7,7 +7,7 @@ import { STRINGS } from "../src/client/ui/strings";
 
 describe("Gameplay screen (Offline)", () => {
   it("has the approved art in place", () => {
-    expect(existsSync(fileURLToPath(new URL("../public/assets/desktop/play-bg.webp", import.meta.url)))).toBe(true);
+    expect(existsSync(fileURLToPath(new URL("../public/assets/desktop/play-bg-v3.webp", import.meta.url)))).toBe(true);
   });
   it("new texts exist in Persian and English", () => {
     for (const k of ["leave", "settings", "submit", "typeWord"] as const) { expect(STRINGS.fa[k]).toBeTruthy(); expect(STRINGS.en[k]).toBeTruthy(); }
