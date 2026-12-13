@@ -12,6 +12,7 @@ export interface ShopOptions {
   readonly wallet: WalletView;
   readonly onBack: () => void;
   readonly onCoins: () => void;
+  readonly onDiamonds: () => void;
 }
 
 const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
@@ -34,7 +35,7 @@ export function buildShopScreen(o: ShopOptions): { root: HTMLElement; dispose: (
     el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),
     ...counters.nodes,
     ...SHOP_CATEGORIES.map(([id, key, r]) =>
-      el("button", { class: "hot", "data-category": id, style: at(r), "aria-label": t(key), onclick: id === "coins" ? o.onCoins : () => soon(t(key)) })),
+      el("button", { class: "hot", "data-category": id, style: at(r), "aria-label": t(key), onclick: id === "coins" ? o.onCoins : id === "diamonds" ? o.onDiamonds : () => soon(t(key)) })),
     el("button", { class: "gbtn alt shop-back", style: at(SHOP_BACK), onclick: o.onBack }, t("back")),
     toast,
   );

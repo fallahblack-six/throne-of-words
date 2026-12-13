@@ -19,7 +19,7 @@ import { buildLoadingScreen } from "./ui/loading-screen";
 import { buildMatchScreen } from "./ui/match-screen";
 import { buildMenu } from "./ui/menu";
 import { buildSettingsScreen, type SettingsView } from "./ui/settings-screen";
-import { buildCoinsScreen } from "./ui/coins-screen";
+import { buildCoinsScreen, buildDiamondsScreen } from "./ui/coins-screen";
 import { buildShopScreen } from "./ui/shop-screen";
 import { buildVsScreen } from "./ui/vs-screen";
 import { isRtl, makeT } from "./ui/strings";
@@ -74,7 +74,7 @@ export function startApp(root: HTMLElement): void {
   /** Shop main page: display only, nothing can be bought yet. */
   const shop = (): void => {
     applyLang();
-    const s = buildShopScreen({ lang, wallet: economy, onBack: menu, onCoins: coins });
+    const s = buildShopScreen({ lang, wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds });
     show(s.root);
     dispose = s.dispose;
   };
@@ -85,6 +85,13 @@ export function startApp(root: HTMLElement): void {
     const c = buildCoinsScreen({ lang, wallet: economy, onBack: shop });
     show(c.root);
     dispose = c.dispose;
+  };
+
+  const diamonds = (): void => {
+    applyLang();
+    const d = buildDiamondsScreen({ lang, wallet: economy, onBack: shop });
+    show(d.root);
+    dispose = d.dispose;
   };
 
   /** Offline entry point: the VS screen comes first; nothing is charged until Start Game. */

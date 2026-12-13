@@ -37,3 +37,22 @@ for name, rects in (("coins-bg-en", COIN_LIVE), ("coins-bg-fa", COIN_LIVE + COIN
     for r in rects:
         erase(img, *r)
     Image.fromarray(img.round().astype("uint8")).save(f"public/assets/desktop/{name}.webp", quality=92, method=6)
+
+# Diamonds page (same rules as the coins page).
+from PIL import ImageDraw
+src = np.array(Image.open("assets/reference/diamonds-reference.png").convert("RGB")).astype(float)
+GEM_LIVE = [(172, 42, 322, 88), (1180, 28, 1250, 64), (1386, 28, 1438, 64), (1553, 28, 1602, 64),
+            (515, 282, 710, 320), (872, 282, 1080, 320), (1240, 282, 1448, 320),
+            (500, 554, 724, 593), (867, 554, 1090, 593), (1240, 554, 1466, 593),
+            (560, 461, 666, 508), (926, 461, 1032, 508), (1298, 461, 1408, 508),
+            (558, 753, 670, 800), (920, 753, 1036, 800), (1294, 753, 1412, 800)]
+GEM_TEXT = [(668, 120, 1043, 206), (595, 857, 1082, 898), (126, 854, 212, 898), (1476, 298, 1570, 361)]
+tip = Image.new("L", (src.shape[1], src.shape[0]), 0)
+ImageDraw.Draw(tip).polygon([(806, 110), (892, 110), (849, 152)], fill=255)
+keep = np.array(tip) > 0  # the bottom point of the big title diamond survives the title erase
+for name, rects in (("diamonds-bg-en", GEM_LIVE), ("diamonds-bg-fa", GEM_LIVE + GEM_TEXT)):
+    img = src.copy()
+    for r in rects:
+        erase(img, *r)
+    img[keep] = src[keep]
+    Image.fromarray(img.round().astype("uint8")).save(f"public/assets/desktop/{name}.webp", quality=92, method=6)

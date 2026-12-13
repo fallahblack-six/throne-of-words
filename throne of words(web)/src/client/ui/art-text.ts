@@ -10,7 +10,7 @@ import { makeT } from "./strings";
  * Persian: the same art with only those letters erased (tools/clean-art.py -> <art>-fa.webp), and the Persian text
  * drawn straight in the same place: no plate, box, background or covering layer.
  */
-export type ArtScreen = "menu" | "wheel" | "vs" | "shop" | "coins" | "play" | "settingsHub" | "settingsPanel";
+export type ArtScreen = "menu" | "wheel" | "vs" | "shop" | "coins" | "diamonds" | "play" | "settingsHub" | "settingsPanel";
 export interface ArtLabel { readonly key: string; readonly sub?: string; readonly rect: number[]; readonly size: number; readonly color: string }
 interface ScreenCfg { readonly art: string; readonly text: ArtLabel[]; readonly disc?: ArtLabel[]; readonly live?: number[][] }
 export const ART_TEXT = cfg as unknown as Record<ArtScreen, ScreenCfg>;

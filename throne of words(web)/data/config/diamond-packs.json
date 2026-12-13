@@ -1,0 +1,8 @@
+{ "packs": [
+  { "id": "diamonds-100", "diamonds": 100, "price": "$2.99" },
+  { "id": "diamonds-300", "diamonds": 300, "price": "$4.99" },
+  { "id": "diamonds-800", "diamonds": 800, "price": "$9.99" },
+  { "id": "diamonds-1800", "diamonds": 1800, "price": "$19.99" },
+  { "id": "diamonds-5700", "diamonds": 5700, "price": "$49.99" },
+  { "id": "diamonds-15000", "diamonds": 15000, "price": "$99.99" }
+] }
