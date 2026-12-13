@@ -1,0 +1,8 @@
+{ "packs": [
+  { "id": "coins-10000", "coins": 10000, "price": "$2.99" },
+  { "id": "coins-30000", "coins": 30000, "price": "$4.99" },
+  { "id": "coins-70000", "coins": 70000, "price": "$9.99" },
+  { "id": "coins-160000", "coins": 160000, "price": "$19.99" },
+  { "id": "coins-500000", "coins": 500000, "price": "$49.99" },
+  { "id": "coins-1300000", "coins": 1300000, "price": "$99.99" }
+] }
