@@ -19,6 +19,7 @@ import { buildLoadingScreen } from "./ui/loading-screen";
 import { buildMatchScreen } from "./ui/match-screen";
 import { buildMenu } from "./ui/menu";
 import { buildSettingsScreen, type SettingsView } from "./ui/settings-screen";
+import { buildShopScreen } from "./ui/shop-screen";
 import { buildVsScreen } from "./ui/vs-screen";
 import { isRtl, makeT } from "./ui/strings";
 
@@ -45,7 +46,7 @@ export function startApp(root: HTMLElement): void {
   const menu = (): void => {
     applyLang();
     const m = buildMenu({
-      lang, onOffline: vs, onWheel: wheel, wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
@@ -67,6 +68,14 @@ export function startApp(root: HTMLElement): void {
     const w = buildWheelScreen({ lang, service: wheelService, freeSpinsPerDay: wheelConfig.freeSpinsPerDay, wallet: economy, onBack: menu });
     show(w.root);
     dispose = w.dispose;
+  };
+
+  /** Shop main page: display only, nothing can be bought yet. */
+  const shop = (): void => {
+    applyLang();
+    const s = buildShopScreen({ lang, wallet: economy, onBack: menu });
+    show(s.root);
+    dispose = s.dispose;
   };
 
   /** Offline entry point: the VS screen comes first; nothing is charged until Start Game. */

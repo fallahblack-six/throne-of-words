@@ -1,0 +1,42 @@
+import type { LanguageCode } from "../../shared/vocabulary";
+import { artText, artUrl } from "./art-text";
+import { buildCounters, type WalletView } from "./counters";
+import { el } from "./dom";
+import { pos, type Rect } from "./layout";
+import { SHOP_BACK, SHOP_BALANCES, SHOP_CATEGORIES, SHOP_NAME } from "./shop-layout";
+import { makeT } from "./strings";
+
+export interface ShopOptions {
+  readonly lang: LanguageCode;
+  /** Read-only view of the central wallet: the Shop only displays it. */
+  readonly wallet: WalletView;
+  readonly onBack: () => void;
+}
+
+const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
+
+/** Shop main page: approved art, five category cards ("Coming Soon" for now) and Back. */
+export function buildShopScreen(o: ShopOptions): { root: HTMLElement; dispose: () => void } {
+  const t = makeT(o.lang);
+  const counters = buildCounters(o.wallet, SHOP_BALANCES);
+  const toast = el("div", { class: "toast shop-toast", role: "status", "aria-live": "polite" });
+  let timer: number | undefined;
+  const soon = (name: string): void => {
+    toast.textContent = `${name}: ${t("shopSoon")}`;
+    toast.classList.add("show");
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+  };
+  const stage = el("div", { class: "stage", role: "region", "aria-label": t("shopTitle") },
+    el("h1", { class: "sr-only" }, t("shopTitle")),
+    ...artText(o.lang, "shop"),
+    el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),
+    ...counters.nodes,
+    ...SHOP_CATEGORIES.map(([id, key, r]) =>
+      el("button", { class: "hot", "data-category": id, style: at(r), "aria-label": t(key), onclick: () => soon(t(key)) })),
+    el("button", { class: "gbtn alt shop-back", style: at(SHOP_BACK), onclick: o.onBack }, t("back")),
+    toast,
+  );
+  const root = el("div", { class: "dk", style: `--bg:url(${artUrl("shop", o.lang)})` }, stage);
+  return { root, dispose: () => { window.clearTimeout(timer); counters.dispose(); } };
+}

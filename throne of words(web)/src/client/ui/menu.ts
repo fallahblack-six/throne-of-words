@@ -10,6 +10,7 @@ export interface MenuActions {
   readonly lang: LanguageCode;
   readonly onOffline: () => void;
   readonly onWheel: () => void;
+  readonly onShop: () => void;
   readonly onToggleLanguage: () => void;
   /** Opens Settings (the guide when started from How to Play). */
   readonly onSettings: (view?: "guide") => void;
@@ -35,7 +36,7 @@ export function buildMenu(a: MenuActions): { root: HTMLElement; dispose: () => v
     window.clearTimeout(timer);
     timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
   };
-  const action: Record<string, () => void> = { language: a.onToggleLanguage, settings: () => a.onSettings(), wheel: a.onWheel };
+  const action: Record<string, () => void> = { language: a.onToggleLanguage, settings: () => a.onSettings(), wheel: a.onWheel, shop: a.onShop };
 
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("mainMenu") },
     el("h1", { class: "sr-only" }, "Throne of Words"),

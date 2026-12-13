@@ -275,3 +275,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .rs-name { font-size: 4cqw; }
 .rs-luck { font-size: 3.4cqw; }
 .rs-label { font-size: 4.2cqw; }
+
+/* Shop */
+.shop-name { font-size: 1.7cqw; font-weight: 800; font-family: "Vazirmatn", "Trebuchet MS", Tahoma, sans-serif; }
+.shop-back { position: absolute; min-height: 0; padding: 0; font-size: 1.3cqw; font-family: "Vazirmatn", Tahoma, sans-serif; }
+.shop-toast { font-size: 1.5cqw; bottom: 3.6%; width: 36%; text-align: center; z-index: 2; background: #2b0a5e; }

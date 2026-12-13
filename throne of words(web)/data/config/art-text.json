@@ -678,5 +678,14 @@
     "mode": "fill"
    }
   ]
- }
+ },
+  "shop": { "art": "shop-bg", "live": [[172,42,322,88]], "text": [
+    {"key": "shopTitle", "rect": [640, 82, 1060, 180], "size": 4.2, "color": "gold"},
+    {"key": "shopCoins", "rect": [480, 440, 730, 490], "size": 2, "color": "white"},
+    {"key": "shopDiamonds", "rect": [838, 440, 1088, 490], "size": 2, "color": "white"},
+    {"key": "shopAvatars", "rect": [1210, 442, 1466, 492], "size": 2, "color": "white"},
+    {"key": "shopStickers", "rect": [540, 730, 868, 782], "size": 2.1, "color": "white"},
+    {"key": "shopCards", "rect": [1052, 730, 1422, 782], "size": 2.1, "color": "white"},
+    {"key": "shopSlogan", "rect": [555, 855, 1122, 902], "size": 1.4, "color": "white"}
+  ] }
 }
