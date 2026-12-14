@@ -64,25 +64,29 @@ describe("Daily limit", () => {
   });
 });
 
-describe("Spin Again credit", () => {
-  it("waives the ad once", async () => {
+describe("Spin Again", () => {
+  it("gives one extra free spin of the same wheel, after a free spin", async () => {
     const x = make();
-    await play(x, "free"); await play(x, "free", "respin");
-    expect(x.svc.spin("ad").ok).toBe(true);
-    expect(x.svc.state().credit).toBe(false);
+    await play(x, "free", "respin");
+    expect([x.svc.next(), x.svc.left("free")]).toEqual(["free", 2]);
+    await play(x, "free"); await play(x, "free");
+    expect(x.svc.next()).toBe("ad");
   });
-  it("waives the payment and does not add a fifth spin", async () => {
+  it("after an ad spin needs no second ad and keeps the paid spin", async () => {
     const x = make();
     await play(x, "free"); await play(x, "free"); await play(x, "ad", "respin");
-    const res = x.svc.spin("paid");
-    expect(res.ok && res.spin.face).toBe("paid");
+    expect(x.build().next()).toBe("ad"); // survives a reload
+    x.t.u = 0; // the bonus spin lands on coins
+    const res = x.svc.spin("ad");
+    expect(res.ok && res.spin.face).toBe("free");
     if (res.ok) await x.svc.claim(res.spin.id);
-    expect(x.svc.next()).toBeNull();
+    expect([x.svc.next(), x.svc.left("paid")]).toEqual(["paid", 1]);
   });
-  it("is used up by the next free spin", async () => {
+  it("can be won again on the bonus spin, and each bonus is used once", async () => {
     const x = make();
-    await play(x, "free", "respin"); await play(x, "free");
-    expect(x.svc.spin("ad")).toEqual({ ok: false, reason: "needs_ad" });
+    await play(x, "free", "respin"); await play(x, "free", "respin"); await play(x, "free");
+    expect(x.svc.state().bonus).toBeNull();
+    expect(x.svc.state().used).toBe(1);
   });
 });
 

@@ -87,7 +87,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     }
     const until = o.words.pausedUntil(), lines: string[] = [];
     if (next === null) lines.push(t("noSpins"));
-    if (o.service.state().credit) lines.push(t("hasCredit"));
+    if (o.service.state().bonus) lines.push(t("hasCredit"));
     if (until) lines.push(`${t("pausedUntil")} ${new Date(until).toLocaleString(o.lang === "fa" ? "fa-IR" : "en-US", { weekday: "short", hour: "2-digit", minute: "2-digit" })}`);
     status.textContent = lines.join(" • ");
     status.classList.toggle("hidden", lines.length === 0);
@@ -95,19 +95,22 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
 
   const showPrize = (s: PendingSpin): void => {
     const [name] = look(s.prize);
-    const finish = (deleteWords: boolean): void => {
+    const finish = (deleteWords: boolean, again = false): void => {
       close();
       void o.service.claim(s.id, deleteWords).then(() => {
         const next = o.service.next();
         const face: WheelFace = next === "paid" ? "paid" : "free";
         if (face !== shown) { rotation = 0; draw(face); }
         refresh();
+        const bonus = o.service.state().bonus;
+        if (again && bonus) start(bonus, false);
       });
     };
     const head = [el("h2", {}, t("youWon")), el("div", { class: "w8-prize" }, icon(name), el("strong", {}, prizeName(s.prize)))];
     if (s.prize.kind === "clearAll") {
       open(...head, el("p", {}, t("confirmClean")), el("div", { class: "row" }, btn("yesDelete", () => finish(true)), btn("noKeep", () => finish(false), "gbtn alt")));
-    } else open(...head, el("div", { class: "row" }, btn("collect", () => finish(false))));
+    } else if (s.prize.kind === "respin") open(...head, el("div", { class: "row" }, btn("spinNow", () => finish(false, true))));
+    else open(...head, el("div", { class: "row" }, btn("collect", () => finish(false))));
     refresh();
   };
 
@@ -140,8 +143,8 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
 
   function press(method: SpinMethod): void {
     if (spinning || !modal.classList.contains("hidden") || o.service.next() !== method) return;
-    if (method === "ad" && !o.service.state().credit) testAd();
-    else start(method, false); // paid without payment or credit is refused by the rules
+    if (method === "ad" && !o.service.state().bonus) testAd();
+    else start(method, false); // paid without payment or a bonus is refused by the rules
   }
 
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("wheelTitle") },
