@@ -19,8 +19,8 @@ export type StartOfflineResult =
   | { readonly ok: false; readonly reason: "insufficient_funds" | "load_failed" };
 
 /**
- * Enters Offline: loads the bank first (a failed load never costs coins), charges the entry fee,
- * then creates the match. Finishing a match changes no coins or cups, so nothing is settled afterwards.
+ * Enters Offline: loads the bank first (a failed load never costs coins), creates the match,
+ * then charges the entry fee (no charge when the match cannot be built). Finishing a match changes no coins or cups, so nothing is settled afterwards.
  */
 export async function startOfflineGame(o: StartOfflineOptions): Promise<StartOfflineResult> {
   let vocabulary: VocabFile;
@@ -29,8 +29,14 @@ export async function startOfflineGame(o: StartOfflineOptions): Promise<StartOff
   } catch {
     return { ok: false, reason: "load_failed" };
   }
+  // the match is built first: if that fails, nothing has been charged
+  let session: OfflineMatchSession;
+  try {
+    session = createOfflineMatch({ config: o.config, language: o.language, vocabulary, humanId: HUMAN_ID, seed: o.seed, clock: o.clock });
+  } catch {
+    return { ok: false, reason: "load_failed" };
+  }
   const paid = await chargeOfflineEntry(o.economy, HUMAN_ID, o.config.entryFee, o.clock, `offline-entry:${o.clock.now()}:${o.seed}`);
   if (!paid.ok) return { ok: false, reason: "insufficient_funds" };
-  const session = createOfflineMatch({ config: o.config, language: o.language, vocabulary, humanId: HUMAN_ID, seed: o.seed, clock: o.clock });
   return { ok: true, session, vocabulary, balanceAfter: paid.balanceAfter };
 }

@@ -35,6 +35,7 @@ export function startApp(root: HTMLElement): void {
   const wheelConfig = parseWheelConfig(wheelJson);
   const wordLock = new WordLockService(localWordStore(localStorage), () => systemClock.now());
   const wheelService = new WheelService(wheelConfig, localWheelStore(localStorage), economy, wordLock, HUMAN_ID, systemClock, secureRandom);
+  void wheelService.settle(); // a spin interrupted by a reload is paid now
   let lang = readLang();
   let settings = loadSettings(localStorage);
   const audio = new GameAudio();
@@ -110,10 +111,14 @@ export function startApp(root: HTMLElement): void {
     dispose = ld.dispose;
   };
 
+  let starting = false;
   const play = async (): Promise<void> => {
+    if (starting) return; // a double tap must never charge the entry fee twice
+    starting = true;
     const t = makeT(lang);
     const res = await new Promise<Awaited<ReturnType<typeof startOfflineGame>>>((done) => withLoading(MATCH_MIN_MS,
       () => startOfflineGame({ economy, config, language: lang, loadVocabulary, clock: systemClock, seed: (Math.random() * 2 ** 32) >>> 0 }), done));
+    starting = false;
     if (!res.ok) {
       show(el("div", { class: "dk" }, el("div", { class: "mpanel" }, el("p", { class: "msg bad" }, t(res.reason === "load_failed" ? "loadFailed" : "notEnough")),
         el("button", { class: "gbtn", onclick: menu }, t("back")))));

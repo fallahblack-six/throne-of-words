@@ -55,6 +55,12 @@ export class WheelService {
     return { ok: true, spin };
   }
 
+  /** Pays a decided prize right away. Only the full clean-up waits, for the player's answer. */
+  async settle(): Promise<void> {
+    const p = this.state().pending;
+    if (p && p.prize.kind !== "clearAll") await this.claim(p.id);
+  }
+
   /** Applies the pending prize once. `deleteWords` is the player's answer for the full clean-up. */
   async claim(id: string, deleteWords = false): Promise<boolean> {
     const s = this.state();

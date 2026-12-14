@@ -94,6 +94,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
   };
 
   const showPrize = (s: PendingSpin): void => {
+    void o.service.settle(); // coins and diamonds reach the wallet as soon as the wheel stops
     const [name] = look(s.prize);
     const finish = (deleteWords: boolean, again = false): void => {
       close();
@@ -166,5 +167,5 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     turn(0); showPrize(pending);
   }
   refresh();
-  return { root, dispose: () => { timers.forEach((id) => window.clearTimeout(id)); counters.dispose(); } };
+  return { root, dispose: () => { void o.service.settle(); timers.forEach((id) => window.clearTimeout(id)); counters.dispose(); } };
 }
