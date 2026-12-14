@@ -83,9 +83,9 @@ describe("one wallet", () => {
   const root = fileURLToPath(new URL("../src", import.meta.url));
   const files = (readdirSync(root, { recursive: true }) as string[]).filter((f) => f.endsWith(".ts")).map((f) => f.replace(/\\/g, "/"));
   const having = (re: RegExp) => files.filter((f) => re.test(readFileSync(`${root}/${f}`, "utf8"))).sort();
-  it("is stored by one file and changed only by the three economy paths", () => {
+  it("is stored by one file and changed only by the four economy paths", () => {
     expect(having(/tow\.wallet/)).toEqual(["client/app/local-economy.ts"]);
-    expect(having(/economy\.apply\(/)).toEqual(["shared/economy/offline-entry.ts", "shared/economy/purchase.ts", "shared/wheel/service.ts"]);
+    expect(having(/economy\.apply\(/)).toEqual(["shared/economy/offline-entry.ts", "shared/economy/purchase.ts", "shared/player/avatar-shop.ts", "shared/wheel/service.ts"]);
   });
   it("has no daily reward, free coin or mission payout: those buttons are not active", () => {
     expect(readFileSync(`${root}/client/ui/menu.ts`, "utf8")).toContain("{ language: a.onToggleLanguage, settings: () => a.onSettings(), wheel: a.onWheel, shop: a.onShop }");

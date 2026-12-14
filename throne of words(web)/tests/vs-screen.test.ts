@@ -26,6 +26,6 @@ describe("VS screen (Offline)", () => {
   it("Offline opens the VS screen first and only Start Game begins the match (charge happens in play)", () => {
     const app = readFileSync(root("src/client/app.ts"), "utf8");
     expect(app).toMatch(/onOffline: vs/);
-    expect(app).toMatch(/buildVsScreen\(\{ lang, onStart: \(\) => void play\(\), onBack: menu, onHome: menu \}\)/);
+    expect(app).toMatch(/buildVsScreen\(\{ lang, avatar: loadAvatar\(localStorage\), onStart: \(\) => void play\(\), onBack: menu, onHome: menu \}\)/);
   });
 });

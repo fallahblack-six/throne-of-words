@@ -13,6 +13,9 @@ import { MATCH_MIN_MS, PRELOAD_ART, preloadImages, STARTUP_MIN_MS } from "./app/
 import { HUMAN_ID, startOfflineGame } from "./app/offline-game";
 import { loadSettings, saveSettings } from "./app/settings-store";
 import { loadAvatar } from "./app/profile-store";
+import avatarsJson from "../../data/config/avatars.json";
+import type { AvatarPrices } from "../shared/player/avatar-shop";
+import { buildAvatarScreen } from "./ui/avatar-screen";
 import { LocalEconomyService, WALLET_KEY } from "./app/local-economy";
 import { loadVocabulary } from "./app/vocabulary-loader";
 import { el } from "./ui/dom";
@@ -77,9 +80,17 @@ export function startApp(root: HTMLElement): void {
   /** Shop main page: display only, nothing can be bought yet. */
   const shop = (): void => {
     applyLang();
-    const s = buildShopScreen({ lang, wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds });
+    const s = buildShopScreen({ lang, wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds, onAvatars: avatars });
     show(s.root);
     dispose = s.dispose;
+  };
+
+  const avatars = (): void => {
+    applyLang();
+    const v = buildAvatarScreen({ lang, wallet: economy, playerId: HUMAN_ID, prices: avatarsJson.avatars as AvatarPrices,
+      storage: localStorage, onClose: shop, onCoins: coins, onDiamonds: diamonds });
+    show(v.root);
+    dispose = v.dispose;
   };
 
   /** Coin packs: display only until payments are connected. */
@@ -100,7 +111,7 @@ export function startApp(root: HTMLElement): void {
   /** Offline entry point: the VS screen comes first; nothing is charged until Start Game. */
   const vs = (): void => {
     applyLang();
-    show(buildVsScreen({ lang, onStart: () => void play(), onBack: menu, onHome: menu }));
+    show(buildVsScreen({ lang, avatar: loadAvatar(localStorage), onStart: () => void play(), onBack: menu, onHome: menu }));
   };
 
   /** Runs `task` behind the Loading screen (at least `minMs`), then hands its result on. */

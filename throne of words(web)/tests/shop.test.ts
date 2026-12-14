@@ -30,7 +30,7 @@ describe("Shop main page", () => {
   });
   it("is opened from the menu Shop button and goes back to the menu", () => {
     expect(read("src/client/ui/menu.ts")).toContain("shop: a.onShop");
-    expect(read("src/client/app.ts")).toContain("buildShopScreen({ lang, wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds })");
+    expect(read("src/client/app.ts")).toContain("buildShopScreen({ lang, wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds, onAvatars: avatars })");
   });
   it("has its art for both languages", () => {
     for (const l of ["en", "fa"]) expect(existsSync(path(`public/assets/desktop/shop-bg-${l}.webp`))).toBe(true);

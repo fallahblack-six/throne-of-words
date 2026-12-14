@@ -295,3 +295,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .w8-prize { display: grid; place-items: center; gap: 8px; min-height: 130px; }
 .w8-prize img { height: 90px; }
 .w8-prize strong { font-size: 1.8rem; color: #ffe58a; }
+
+/* Avatar selection */
+.av-full, .av-round, .av-name, .av-grid, .av-select, .av-plate { position: absolute; margin: 0; box-sizing: border-box; }
+.av-full { object-fit: contain; object-position: center bottom; pointer-events: none; }
+.av-round { border-radius: 50%; object-fit: cover; border: .25cqw solid #f0c24a; background: #4a1e8c; }
+.av-name, .av-plate, .av-select, .av-stage .bal { display: grid; place-items: center; background: #24084f; color: #fff; font-weight: 800; border-radius: .8cqw; }
+.av-name { font-size: 1.4cqw; }
+.av-plate { font-size: 2.2cqw; color: #ffe9a8; background: linear-gradient(#7a2fd1, #3a0f78); }
+.av-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 49%; gap: .6cqw; padding: .4cqw; overflow-y: auto; background: #180a30; scrollbar-width: thin; }
+.av-card { display: flex; flex-direction: column; min-height: 0; padding: 0; gap: .25cqw; background: none; border: 0; cursor: pointer; }
+.av-card img { flex: 1; min-height: 0; width: 100%; object-fit: cover; border: .2cqw solid #7a4bd0; border-radius: .9cqw; }
+.av-card.on { position: relative; }
+.av-card.on img { border-color: #ffd45a; box-shadow: 0 0 1.2cqw #ffc83c; }
+.av-card.on::after { content: "✓"; position: absolute; right: 8%; bottom: 20%; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; display: grid; place-items: center; font: 900 1.8cqw/1 sans-serif; color: #ffd45a; background: #3a1c05; border: .15cqw solid #ffd45a; }
+.av-tag { font-size: .95cqw; font-weight: 800; color: #fff; background: #2a0f55; border: .12cqw solid #d9992e; border-radius: 999px; padding: .2cqw; white-space: nowrap; }
+.av-select { font-size: 2.4cqw; background: linear-gradient(#7a2fd1, #3a0f78); border: .2cqw solid #f0c24a; cursor: pointer; }
+.av-dialog { display: none; position: absolute; left: 35%; top: 36%; width: 30%; padding: 2cqw; text-align: center; font-size: 1.5cqw; color: #ffe9a8; background: #24084f; border: .3cqw solid #f0c24a; border-radius: 1.6cqw; z-index: 4; }
+.av-dialog.show { display: block; }
+.av-dialog button { margin: .4cqw; }
+.pf-face { position: absolute; border-radius: 50%; object-fit: cover; border: .3cqw solid #f0c24a; background: #4a1e8c; pointer-events: none; }

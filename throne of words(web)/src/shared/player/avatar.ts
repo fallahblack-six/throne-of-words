@@ -1,5 +1,7 @@
-/** Avatars a player can have. A new one needs: result/avatar-<id>-{win,lose}.webp and result/portrait-<id>-{win,lose}.webp. */
-export const AVATAR_IDS = ["king"] as const;
+/** Avatars a player can have. Each needs avatars/<id>.webp (full body) and avatars/<id>-face.webp. */
+export const AVATAR_IDS = [
+  "king", "sorceress", "archer", "knight", "queen", "alchemist", "chef", "pirate", "hunter", "wizard", "warrior", "spearman", "assassin", "fencer", "bunny", "lumberjack", "witch", "claws", "dancer", "hammer", "boy", "champion", "scholar", "sage", "whip",
+] as const;
 export type AvatarId = (typeof AVATAR_IDS)[number];
 export const DEFAULT_AVATAR: AvatarId = "king";
 

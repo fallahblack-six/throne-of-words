@@ -6,6 +6,7 @@ import { pos, REF_W, type Rect } from "./layout";
 import type { WalletView } from "./counters";
 export type { Rect } from "./layout";
 import { buildResultScreen, preloadResultArt } from "./result-screen";
+import { avatarUrl } from "./avatar-art";
 import type { AvatarId } from "../../shared/player/avatar";
 import { letterEmblemUrl, preloadEmblems, preloadFaEmblems } from "./letter-emblem";
 import { categoryEmblemUrl, preloadCategoryEmblems } from "./category-emblem";
@@ -113,6 +114,7 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     btn("pill-how pl-pill", PLAY_SETTINGS, t("settings"), o.onSettings),
     btn("pill-how pl-pill", PLAY_LEAVE, t("leave"), () => confirm.classList.remove("hidden")),
     confirm);
+  if (o.avatar !== "king") stage.prepend(el("img", { class: "pf-face", src: avatarUrl(o.avatar, true), alt: "", style: at({ x0: 148, y0: 16, x1: 294, y1: 162 }) }));
   const root = el("div", { class: "dk", style: `--bg:url(${artUrl("play", o.lang)})` }, stage);
 
 

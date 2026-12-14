@@ -1,3 +1,4 @@
+import { avatarUrl } from "./avatar-art";
 import type { AvatarId } from "../../shared/player/avatar";
 import type { OfflineMatchState } from "../../shared/offline";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -33,7 +34,8 @@ const box = (x0: number, y0: number, x1: number, y1: number): string =>
 export function resultLayers(outcome: Outcome, avatar: AvatarId, lang: LanguageCode): string[] {
   const pose = outcome === "lose" ? "lose" : "win";
   const frame = outcome === "draw" ? "ui-win-fa" : `ui-${outcome}-${lang === "fa" ? "fa" : "en"}`;
-  return ["bg", "bot", `avatar-${avatar}-${pose}`, frame];
+  // only the king has posed result art; other avatars are drawn from their own pictures
+  return ["bg", "bot", ...(avatar === "king" ? [`avatar-king-${pose}`] : []), frame];
 }
 
 export function buildResultScreen(o: ResultScreenOptions): HTMLElement {
@@ -50,8 +52,11 @@ export function buildResultScreen(o: ResultScreenOptions): HTMLElement {
   const title = t(outcome === "win" ? "youWin" : outcome === "lose" ? "youLost" : "drawTitle");
 
   const card = el("div", { class: "rs-card", role: "dialog", "aria-label": title, "data-outcome": outcome },
-    ...resultLayers(outcome, o.avatar, o.lang).map((n) => img(n)),
-    img(`portrait-${o.avatar}-${pose}`, box(90, 649, 202, 761)),
+    ...resultLayers(outcome, o.avatar, o.lang).flatMap((n, i) => (i === 1 && o.avatar !== "king"
+      ? [img(n), el("img", { class: "rs-img", src: avatarUrl(o.avatar), alt: "", style: `${box(66, 53, 483, 600)};object-fit:contain;object-position:center top` })]
+      : [img(n)])),
+    o.avatar === "king" ? img(`portrait-king-${pose}`, box(90, 649, 202, 761))
+      : el("img", { class: "rs-img", src: avatarUrl(o.avatar, true), alt: "", style: `${box(90, 649, 202, 761)};border-radius:50%` }),
     img("portrait-bot", box(630, 649, 742, 761)),
     el("h2", { class: "sr-only" }, title),
     text("rs-score rs-you", box(245, 692, 405, 754), score(o.state.humanId)),
@@ -72,5 +77,5 @@ export function buildResultScreen(o: ResultScreenOptions): HTMLElement {
 /** Fetches the art while the match runs, so the result appears at once. */
 export function preloadResultArt(avatar: AvatarId, lang: LanguageCode): void {
   for (const outcome of ["win", "lose"] as const)
-    for (const n of [...resultLayers(outcome, avatar, lang), `portrait-${avatar}-${outcome}`, "portrait-bot"]) new Image().src = url(n);
+    for (const n of [...resultLayers(outcome, avatar, lang), ...(avatar === "king" ? [`portrait-king-${outcome}`] : []), "portrait-bot"]) new Image().src = url(n);
 }

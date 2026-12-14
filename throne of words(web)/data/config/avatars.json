@@ -1,0 +1,32 @@
+{
+  "_note": "Owner sets prices: {\"currency\":\"coins\"|\"diamonds\",\"price\":N} or {\"currency\":\"free\"}. null = not priced yet, cannot be bought.",
+  "avatars": {
+    "king": {
+      "currency": "free"
+    },
+    "sorceress": null,
+    "archer": null,
+    "knight": null,
+    "queen": null,
+    "alchemist": null,
+    "chef": null,
+    "pirate": null,
+    "hunter": null,
+    "wizard": null,
+    "warrior": null,
+    "spearman": null,
+    "assassin": null,
+    "fencer": null,
+    "bunny": null,
+    "lumberjack": null,
+    "witch": null,
+    "claws": null,
+    "dancer": null,
+    "hammer": null,
+    "boy": null,
+    "champion": null,
+    "scholar": null,
+    "sage": null,
+    "whip": null
+  }
+}
