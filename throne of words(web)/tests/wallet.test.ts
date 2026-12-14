@@ -3,7 +3,8 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { Transaction, WalletBalance } from "../src/shared/economy";
 import { LocalEconomyService, WALLET_KEY } from "../src/client/app/local-economy";
-import { localWheelStore } from "../src/client/app/wheel-store";
+import { WordLockService } from "../src/shared/words/lock";
+import { localWheelStore, localWordStore } from "../src/client/app/wheel-store";
 import { parseWheelConfig, WheelService } from "../src/shared/wheel";
 import { artFile } from "../src/client/ui/art-text";
 import wheelJson from "../data/config/wheel.json";
@@ -56,14 +57,14 @@ describe("central wallet", () => {
   });
   it("a wheel prize paid just before a crash is not paid again", async () => {
     const st = memory(), w = new LocalEconomyService(st, 0), store = localWheelStore(st);
-    const svc = new WheelService(parseWheelConfig(wheelJson), store, w, "p", new FakeClock(5), () => 0);
-    const r = svc.spin();
+    const svc = new WheelService(parseWheelConfig(wheelJson), store, w, new WordLockService(localWordStore(st), () => 5), "p", new FakeClock(5), () => 0);
+    const r = svc.spin("free");
     if (!r.ok) throw new Error("no spin");
     const beforeClaim = store.load()!;
     await svc.claim(r.spin.id);
     const paid = w.snapshot().coins;
     store.save(beforeClaim); // the pending prize is still stored, as after a crash
-    expect((await svc.claim(r.spin.id)).ok).toBe(false);
+    expect(await svc.claim(r.spin.id)).toBe(true); // clears the pending prize
     expect(w.snapshot().coins).toBe(paid);
     expect(store.load()!.pending).toBeNull();
   });

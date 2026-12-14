@@ -2,7 +2,26 @@
  "_rules": "English text painted on the approved art, by screen. The Persian art variant (<art>-fa.webp) is the same image with only these text areas erased (tools/clean-art.py); Persian text is then drawn in the same place. 'live' areas are erased in both languages (live values). Rects are in art pixels (1672x941).",
  "menu": {
   "art": "menu-bg-v2",
-  "live": [[1182, 30, 1261, 63], [1377, 30, 1443, 63], [1562, 30, 1622, 63]],
+  "live": [
+   [
+    1182,
+    30,
+    1261,
+    63
+   ],
+   [
+    1377,
+    30,
+    1443,
+    63
+   ],
+   [
+    1562,
+    30,
+    1622,
+    63
+   ]
+  ],
   "text": [
    {
     "key": "language",
@@ -262,152 +281,71 @@
   ]
  },
  "wheel": {
-  "art": "wheel-bg-v3",
+  "art": "wheel-bg-v4",
+  "live": [
+   [
+    155,
+    46,
+    305,
+    88
+   ]
+  ],
   "text": [
    {
     "key": "wheelTitle",
     "rect": [
-     628,
-     108,
-     1035,
-     258
+     684,
+     30,
+     1010,
+     140
     ],
-    "size": 3.3,
-    "color": "gold",
-    "mode": "fill"
+    "size": 3.2,
+    "color": "gold"
    },
    {
     "key": "wheelTag",
     "rect": [
-     566,
-     420,
-     950,
-     500
+     1232,
+     235,
+     1600,
+     325
     ],
-    "size": 1.75,
-    "color": "white",
-    "mode": "fill"
+    "size": 1.5,
+    "color": "gold"
    },
    {
-    "key": "freeToday",
+    "key": "freeSpin",
     "rect": [
-     612,
-     565,
-     908,
-     606
+     1358,
+     408,
+     1610,
+     462
     ],
-    "size": 1.85,
-    "color": "white",
-    "mode": "fill"
+    "size": 2,
+    "color": "white"
    },
    {
-    "key": "spinNow",
+    "key": "watchAd",
     "rect": [
-     628,
-     746,
-     955,
-     828
+     1358,
+     551,
+     1610,
+     605
     ],
-    "size": 3.6,
-    "color": "gold",
-    "mode": "fill"
+    "size": 2,
+    "color": "white"
    },
    {
-    "key": "stBack",
+    "key": "backWord",
     "rect": [
-     100,
-     850,
-     200,
-     905
+     108,
+     848,
+     206,
+     895
     ],
-    "size": 2.0,
+    "size": 1.6,
     "color": "white"
    }
-  ],
-  "disc": [
-   {
-    "key": "segCoins500",
-    "rect": [
-     1288,
-     326,
-     1378,
-     400
-    ],
-    "size": 1.55,
-    "color": "white",
-    "mode": "letters"
-   },
-   {
-    "key": "segDiamonds200",
-    "rect": [
-     1436,
-     393,
-     1562,
-     462
-    ],
-    "size": 1.55,
-    "color": "white",
-    "mode": "fill"
-   },
-   {
-    "key": "segChest",
-    "rect": [
-     1448,
-     580,
-     1556,
-     658
-    ],
-    "size": 1.55,
-    "color": "white",
-    "mode": "fill"
-   },
-   {
-    "key": "segCoins1000",
-    "rect": [
-     1282,
-     693,
-     1392,
-     767
-    ],
-    "size": 1.55,
-    "color": "white",
-    "mode": "letters"
-   },
-   {
-    "key": "segDiamonds500",
-    "rect": [
-     1092,
-     568,
-     1222,
-     642
-    ],
-    "size": 1.55,
-    "color": "white",
-    "mode": "fill"
-   },
-   {
-    "key": "segCoins100",
-    "rect": [
-     1128,
-     396,
-     1212,
-     462
-    ],
-    "size": 1.55,
-    "color": "white",
-    "mode": "fill"
-   }
-  ],
-  "live": [
-   [1145, 30, 1240, 66],
-   [1365, 30, 1436, 66],
-   [1557, 30, 1611, 66],
-   [
-    712,
-    606,
-    884,
-    680
-   ]
   ]
  },
  "vs": {
@@ -679,25 +617,208 @@
    }
   ]
  },
-  "shop": { "art": "shop-bg", "live": [[172,42,322,88]], "text": [
-    {"key": "shopTitle", "rect": [640, 82, 1060, 180], "size": 4.2, "color": "gold"},
-    {"key": "shopCoins", "rect": [480, 440, 730, 490], "size": 2, "color": "white"},
-    {"key": "shopDiamonds", "rect": [838, 440, 1088, 490], "size": 2, "color": "white"},
-    {"key": "shopAvatars", "rect": [1210, 442, 1466, 492], "size": 2, "color": "white"},
-    {"key": "shopStickers", "rect": [540, 730, 868, 782], "size": 2.1, "color": "white"},
-    {"key": "shopCards", "rect": [1052, 730, 1422, 782], "size": 2.1, "color": "white"},
-    {"key": "shopSlogan", "rect": [555, 855, 1122, 902], "size": 1.4, "color": "white"}
-  ] },
-  "coins": { "art": "coins-bg", "live": [[172,42,322,88]], "text": [
-    {"key": "shopCoins", "rect": [803, 92, 1040, 182], "size": 4.2, "color": "gold"},
-    {"key": "coinsSlogan", "rect": [555, 855, 1122, 902], "size": 1.4, "color": "white"},
-    {"key": "backWord", "rect": [118, 850, 222, 904], "size": 1.7, "color": "white"},
-    {"key": "popular", "rect": [1430, 258, 1540, 326], "size": 1.3, "color": "white"}
-  ] },
-  "diamonds": { "art": "diamonds-bg", "live": [[172,42,322,88]], "text": [
-    {"key": "shopDiamonds", "rect": [668, 126, 1043, 204], "size": 4.2, "color": "gold"},
-    {"key": "coinsSlogan", "rect": [555, 855, 1122, 902], "size": 1.4, "color": "white"},
-    {"key": "backWord", "rect": [118, 850, 222, 904], "size": 1.7, "color": "white"},
-    {"key": "popular", "rect": [1468, 290, 1578, 370], "size": 1.3, "color": "white"}
-  ] }
+ "shop": {
+  "art": "shop-bg",
+  "live": [
+   [
+    172,
+    42,
+    322,
+    88
+   ]
+  ],
+  "text": [
+   {
+    "key": "shopTitle",
+    "rect": [
+     640,
+     82,
+     1060,
+     180
+    ],
+    "size": 4.2,
+    "color": "gold"
+   },
+   {
+    "key": "shopCoins",
+    "rect": [
+     480,
+     440,
+     730,
+     490
+    ],
+    "size": 2,
+    "color": "white"
+   },
+   {
+    "key": "shopDiamonds",
+    "rect": [
+     838,
+     440,
+     1088,
+     490
+    ],
+    "size": 2,
+    "color": "white"
+   },
+   {
+    "key": "shopAvatars",
+    "rect": [
+     1210,
+     442,
+     1466,
+     492
+    ],
+    "size": 2,
+    "color": "white"
+   },
+   {
+    "key": "shopStickers",
+    "rect": [
+     540,
+     730,
+     868,
+     782
+    ],
+    "size": 2.1,
+    "color": "white"
+   },
+   {
+    "key": "shopCards",
+    "rect": [
+     1052,
+     730,
+     1422,
+     782
+    ],
+    "size": 2.1,
+    "color": "white"
+   },
+   {
+    "key": "shopSlogan",
+    "rect": [
+     555,
+     855,
+     1122,
+     902
+    ],
+    "size": 1.4,
+    "color": "white"
+   }
+  ]
+ },
+ "coins": {
+  "art": "coins-bg",
+  "live": [
+   [
+    172,
+    42,
+    322,
+    88
+   ]
+  ],
+  "text": [
+   {
+    "key": "shopCoins",
+    "rect": [
+     803,
+     92,
+     1040,
+     182
+    ],
+    "size": 4.2,
+    "color": "gold"
+   },
+   {
+    "key": "coinsSlogan",
+    "rect": [
+     555,
+     855,
+     1122,
+     902
+    ],
+    "size": 1.4,
+    "color": "white"
+   },
+   {
+    "key": "backWord",
+    "rect": [
+     118,
+     850,
+     222,
+     904
+    ],
+    "size": 1.7,
+    "color": "white"
+   },
+   {
+    "key": "popular",
+    "rect": [
+     1430,
+     258,
+     1540,
+     326
+    ],
+    "size": 1.3,
+    "color": "white"
+   }
+  ]
+ },
+ "diamonds": {
+  "art": "diamonds-bg",
+  "live": [
+   [
+    172,
+    42,
+    322,
+    88
+   ]
+  ],
+  "text": [
+   {
+    "key": "shopDiamonds",
+    "rect": [
+     668,
+     126,
+     1043,
+     204
+    ],
+    "size": 4.2,
+    "color": "gold"
+   },
+   {
+    "key": "coinsSlogan",
+    "rect": [
+     555,
+     855,
+     1122,
+     902
+    ],
+    "size": 1.4,
+    "color": "white"
+   },
+   {
+    "key": "backWord",
+    "rect": [
+     118,
+     850,
+     222,
+     904
+    ],
+    "size": 1.7,
+    "color": "white"
+   },
+   {
+    "key": "popular",
+    "rect": [
+     1468,
+     290,
+     1578,
+     370
+    ],
+    "size": 1.3,
+    "color": "white"
+   }
+  ]
+ }
 }

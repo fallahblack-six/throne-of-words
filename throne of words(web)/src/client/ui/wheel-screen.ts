@@ -1,109 +1,167 @@
-import { buildCounters, type WalletView } from "./counters";
-import type { PendingSpin, Prize, WheelService } from "../../shared/wheel";
 import type { LanguageCode } from "../../shared/vocabulary";
+import type { PendingSpin, Prize, SpinMethod, WheelConfig, WheelFace, WheelService } from "../../shared/wheel";
+import type { WordLockService } from "../../shared/words/lock";
+import { artText, artUrl } from "./art-text";
+import { buildCounters, type WalletView } from "./counters";
 import { el } from "./dom";
-import { artText, artUrl, discText } from "./art-text";
-import { REF_H, REF_W, WHEEL_BALANCES, type Rect } from "./layout";
+import { pos, WHEEL_BALANCES, type Rect } from "./layout";
 import { isRtl, makeT } from "./strings";
-import { at, DISC, ICONS, SPIN_MS, targetRotation, W_BACK, W_COUNTER, W_SPIN } from "./wheel-layout";
+import { DISC, HUB, SEGMENT_DEG, shuffled, SPIN_MS, targetRotation, W_BACK, W_BUTTONS, W_NAME, W_STATUS } from "./wheel-layout";
 
 export interface WheelScreenOptions {
   readonly lang: LanguageCode;
   readonly service: WheelService;
-  readonly freeSpinsPerDay: number;
+  readonly config: WheelConfig;
+  readonly words: WordLockService;
   readonly wallet: WalletView;
   readonly onBack: () => void;
 }
 
-const num = (n: number, lang: LanguageCode): string => n.toLocaleString(lang === "fa" ? "fa-IR" : "en-US");
+const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
+const icon = (name: string): HTMLElement => el("img", { src: `./assets/desktop/wheel/${name}.webp`, alt: "" });
 
-/** A piece of the approved art (icon) shown at any size: background crop of the same image. */
-export function artCrop(r: Rect, cls: string, src: string): HTMLElement {
-  const w = r.x1 - r.x0, h = r.y1 - r.y0;
-  return el("div", { class: cls, "aria-hidden": "true", style: `aspect-ratio:${w}/${h};background:url(${src}) ${(r.x0 / (REF_W - w)) * 100}% ${(r.y0 / (REF_H - h)) * 100}% / ${(REF_W / w) * 100}% ${(REF_H / h) * 100}% no-repeat` });
-}
-
-/** Wheel of Fortune: approved art as background; rotating disc, live counters and real buttons on top. */
+/** Wheel of Fortune: approved art, an 8-segment disc drawn live from the rules, three spin buttons. */
 export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; dispose: () => void } {
   const t = makeT(o.lang);
+  const dir = isRtl(o.lang) ? "rtl" : "ltr";
+  const num = (n: number): string => n.toLocaleString(o.lang === "fa" ? "fa-IR" : "en-US");
   const counters = buildCounters(o.wallet, WHEEL_BALANCES);
-  const rtl = isRtl(o.lang);
-  const dir = rtl ? "rtl" : "ltr";
-  const counter = el("div", { class: "wl wl-count", style: at(W_COUNTER), "aria-live": "polite" });
-  const d = DISC.x1 - DISC.x0;
-  const disc = el("div", { class: "wl-disc", style: `${at(DISC)};background:url(${artUrl("wheel", o.lang)}) ${(DISC.x0 / (REF_W - d)) * 100}% ${(DISC.y0 / (REF_H - d)) * 100}% / ${(REF_W / d) * 100}% ${(REF_H / d) * 100}% no-repeat` }, ...discText(o.lang, DISC));
-  const toast = el("div", { class: "toast", role: "status", "aria-live": "polite" });
-  const spinBtn = el("button", { class: "hot wl-spin", style: at(W_SPIN), "aria-label": t("spinNow"), title: t("spinNow") }) as HTMLButtonElement;
-  const modal = el("div", { class: "overlay wl-modal hidden", dir });
-  let rotation = 0, spinning = false, timer: number | undefined, fallback: number | undefined;
+  const order = { free: shuffled(o.config.free, Math.random), paid: shuffled(o.config.paid, Math.random) };
+  const timers: number[] = [];
+  const later = (fn: () => void, ms: number): number => { const id = window.setTimeout(fn, ms); timers.push(id); return id; };
+  let rotation = 0, spinning = false, shown: WheelFace = "free";
 
+  const look = (p: Prize): [string, string] => {
+    if (p.kind === "coins") return ["coins", num(p.amount)];
+    if (p.kind === "diamonds") return ["diamonds", num(p.amount)];
+    if (p.kind === "respin") return ["respin", t("spinAgain")];
+    if (p.kind === "clearAll") return ["broom", t("cleanAll")];
+    return "hours" in p && p.hours === 1 ? ["hourglass", t("clean1h")] : ["broom", t("clean24h")];
+  };
+  const prizeName = (p: Prize): string =>
+    p.kind === "coins" ? `${num(p.amount)} ${t("shopCoins")}` : p.kind === "diamonds" ? `${num(p.amount)} ${t("diamonds")}` : look(p)[1];
+
+  const disc = el("div", { class: "w8-disc", style: at(DISC) });
+  let items: HTMLElement[] = [];
+  const turn = (ms: number): void => {
+    const tr = ms ? `transform ${ms}ms cubic-bezier(.12,.78,.16,1)` : "none";
+    disc.style.transition = tr; disc.style.transform = `rotate(${rotation}deg)`;
+    // icons and numbers stay upright, as on the art
+    for (const i of items) { i.style.transition = tr; i.style.transform = `translate(-50%,-50%) rotate(${-rotation}deg)`; }
+  };
+  const draw = (face: WheelFace): void => {
+    shown = face;
+    items = order[face].map((p, k) => {
+      const [name, label] = look(p), a = (k * SEGMENT_DEG * Math.PI) / 180;
+      return el("div", { class: "w8-item", dir, "data-prize": p.id, style: `left:${50 + 34 * Math.sin(a)}%;top:${50 - 34 * Math.cos(a)}%` }, icon(name), el("span", {}, label));
+    });
+    disc.replaceChildren(...items); turn(0);
+  };
+
+  const toast = el("div", { class: "toast shop-toast", role: "status", "aria-live": "polite" });
+  let toastTimer = 0;
   const say = (key: string): void => {
     toast.textContent = t(key); toast.classList.add("show");
-    window.clearTimeout(timer); timer = window.setTimeout(() => toast.classList.remove("show"), 2600);
+    window.clearTimeout(toastTimer); toastTimer = later(() => toast.classList.remove("show"), 2600);
   };
-  const refresh = async (): Promise<void> => {
-    counter.textContent = `${o.service.freeLeft()} / ${o.freeSpinsPerDay}`; // Latin digits, as on the art
-    spinBtn.disabled = spinning || !modal.classList.contains("hidden");
-    spinBtn.classList.toggle("off", o.service.freeLeft() === 0 && !o.service.state().pending);
-  };
+  const modal = el("div", { class: "overlay wl-modal hidden", dir });
+  const open = (...content: HTMLElement[]): void => { modal.replaceChildren(el("div", { class: "mpanel pop" }, ...content)); modal.classList.remove("hidden"); };
+  const close = (): void => { modal.classList.add("hidden"); modal.replaceChildren(); };
+  const btn = (key: string, onclick: () => void, cls = "gbtn"): HTMLElement => el("button", { class: cls, onclick }, t(key));
 
-  const prizeView = (p: Prize): HTMLElement => el("div", { class: "wl-prize wl-pop" }, artCrop(ICONS[p.kind], "wl-icon", artUrl("wheel", "en")),
-    el("strong", {}, `${num(p.amount, o.lang)} ${t(p.kind === "coins" ? "coins" : "diamonds")}`));
+  const status = el("div", { class: "pl w8-status", dir, style: at(W_STATUS), "aria-live": "polite" });
+  const buttons = W_BUTTONS.map(([method, box, , count]) => ({
+    method,
+    button: el("button", { class: "hot w8-btn", "data-method": method, style: at(box), "aria-label": t(method === "free" ? "freeSpin" : method === "ad" ? "watchAd" : "paidSpin"), onclick: () => press(method) }) as HTMLButtonElement,
+    count: el("div", { class: "pl w8-count", dir: "ltr", style: at(count) }),
+  }));
+
+  const refresh = (): void => {
+    const next = o.service.next(), idle = !spinning && modal.classList.contains("hidden");
+    for (const b of buttons) {
+      const left = o.service.left(b.method);
+      b.count.textContent = `${left} / ${b.method === "free" ? 2 : 1}`;
+      b.button.disabled = !idle || next !== b.method;
+      b.button.classList.toggle("off", left === 0);
+      b.button.classList.toggle("wait", left > 0 && next !== b.method);
+    }
+    const until = o.words.pausedUntil(), lines: string[] = [];
+    if (next === null) lines.push(t("noSpins"));
+    if (o.service.state().credit) lines.push(t("hasCredit"));
+    if (until) lines.push(`${t("pausedUntil")} ${new Date(until).toLocaleString(o.lang === "fa" ? "fa-IR" : "en-US", { weekday: "short", hour: "2-digit", minute: "2-digit" })}`);
+    status.textContent = lines.join(" • ");
+    status.classList.toggle("hidden", lines.length === 0);
+  };
 
   const showPrize = (s: PendingSpin): void => {
-    const collect = el("button", { class: "gbtn", disabled: s.fromChest }, t("collect")) as HTMLButtonElement;
-    collect.addEventListener("click", async () => {
-      if (collect.disabled) return;
-      collect.disabled = true; // one click = one claim; the service also refuses a second claim
-      await o.service.claim(s.id);
-      modal.classList.add("hidden"); modal.replaceChildren();
-      await refresh();
-    });
-    const body = el("div", { class: "wl-body" });
-    const panel = el("div", { class: "mpanel pop wl-panel" }, el("h2", {}, t(s.fromChest ? "chestWon" : "youWon")), body, el("div", { class: "row" }, collect));
-    if (s.fromChest) {
-      const chest = artCrop(ICONS.chest, "wl-icon wl-chest", artUrl("wheel", "en"));
-      body.append(chest, el("p", { class: "muted" }, t("chestOpening")));
-      window.setTimeout(() => { chest.classList.add("open"); }, 300);
-      window.setTimeout(() => { body.replaceChildren(el("div", { class: "wl-burst" }), prizeView(s.prize)); collect.disabled = false; }, 1700);
-    } else body.append(prizeView(s.prize));
-    modal.replaceChildren(panel); modal.classList.remove("hidden");
-    void refresh();
+    const [name] = look(s.prize);
+    const finish = (deleteWords: boolean): void => {
+      close();
+      void o.service.claim(s.id, deleteWords).then(() => {
+        const next = o.service.next();
+        const face: WheelFace = next === "paid" ? "paid" : "free";
+        if (face !== shown) { rotation = 0; draw(face); }
+        refresh();
+      });
+    };
+    const head = [el("h2", {}, t("youWon")), el("div", { class: "w8-prize" }, icon(name), el("strong", {}, prizeName(s.prize)))];
+    if (s.prize.kind === "clearAll") {
+      open(...head, el("p", {}, t("confirmClean")), el("div", { class: "row" }, btn("yesDelete", () => finish(true)), btn("noKeep", () => finish(false), "gbtn alt")));
+    } else open(...head, el("div", { class: "row" }, btn("collect", () => finish(false))));
+    refresh();
   };
 
-  const land = (s: PendingSpin): void => {
-    if (!spinning) return;
-    spinning = false; window.clearTimeout(fallback);
-    showPrize(s);
+  const start = (method: SpinMethod, cleared: boolean): void => {
+    const res = o.service.spin(method, cleared);
+    if (!res.ok) { say(res.reason === "needs_payment" ? "paySoon" : "noSpins"); refresh(); return; }
+    const spin = res.spin;
+    if (spin.face !== shown) { rotation = 0; draw(spin.face); }
+    spinning = true;
+    rotation = targetRotation(rotation, order[spin.face].findIndex((p) => p.id === spin.prize.id), 5, (Math.random() - 0.5) * 30);
+    void disc.offsetWidth; // start the transition from the current angle
+    turn(SPIN_MS);
+    later(() => { spinning = false; showPrize(spin); }, SPIN_MS + 100);
+    refresh();
   };
 
-  spinBtn.addEventListener("click", () => {
-    if (spinning || !modal.classList.contains("hidden")) return;
-    const res = o.service.spin(); // the prize is decided and saved here, before any animation
-    if (!res.ok) { say("noSpins"); return; }
-    spinning = true; spinBtn.disabled = true;
-    rotation = targetRotation(rotation, res.spin.segment, 4 + Math.floor(Math.random() * 3), (Math.random() - 0.5) * 36);
-    disc.style.transition = `transform ${SPIN_MS}ms cubic-bezier(.12,.78,.16,1)`;
-    disc.style.transform = `rotate(${rotation}deg)`;
-    disc.addEventListener("transitionend", () => land(res.spin), { once: true });
-    fallback = window.setTimeout(() => land(res.spin), SPIN_MS + 400);
-    void refresh();
-  });
+  /** No ad network yet: a clearly labelled test ad stands in for it. */
+  const testAd = (): void => {
+    let left = 5;
+    const text = el("p", {});
+    let tick = 0;
+    const step = (): void => {
+      text.textContent = `${t("testAd")} ${num(left)}`;
+      if (left-- === 0) { close(); start("ad", true); return; }
+      tick = later(step, 1000);
+    };
+    open(el("h2", {}, t("watchAd")), text, el("div", { class: "row" }, btn("cancel", () => { window.clearTimeout(tick); close(); refresh(); }, "gbtn alt")));
+    step(); refresh();
+  };
 
-  const stage = el("div", { class: "stage wl-stage", role: "region", "aria-label": t("wheelTitle") },
-    el("h1", { class: "sr-only" }, t("wheelTitle")), disc, ...artText(o.lang, "wheel"),
-    ...counters.nodes, counter, spinBtn,
-    el("button", { class: "hot wl-back", style: at(W_BACK), "aria-label": t("stBack"), title: t("stBack"), onclick: o.onBack }),
+  function press(method: SpinMethod): void {
+    if (spinning || !modal.classList.contains("hidden") || o.service.next() !== method) return;
+    if (method === "ad" && !o.service.state().credit) testAd();
+    else start(method, false); // paid without payment or credit is refused by the rules
+  }
+
+  const stage = el("div", { class: "stage", role: "region", "aria-label": t("wheelTitle") },
+    el("h1", { class: "sr-only" }, t("wheelTitle")),
+    disc, el("img", { class: "w8-hub", src: "./assets/desktop/wheel/hub.webp", alt: "", style: at(HUB) }),
+    ...artText(o.lang, "wheel"),
+    el("div", { class: "pl shop-name", style: at(W_NAME) }, t("player")),
+    ...counters.nodes,
+    ...buttons.flatMap((b) => [b.button, b.count]),
+    status,
+    el("button", { class: "hot coin-back", style: at(W_BACK), "aria-label": t("stBack"), onclick: o.onBack }),
     modal, toast);
   const root = el("div", { class: "dk", style: `--bg:url(${artUrl("wheel", o.lang)})` }, stage);
 
-  // A spin decided before a refresh or a closed tab is shown again (same prize, no new draw, no extra spin used).
   const pending = o.service.state().pending;
-  if (pending) {
-    rotation = targetRotation(0, pending.segment, 0, 0);
-    disc.style.transform = `rotate(${rotation}deg)`;
-    showPrize(pending);
+  draw(pending?.face ?? (o.service.next() === "paid" ? "paid" : "free"));
+  if (pending) { // decided before a refresh: same prize, no new draw
+    rotation = targetRotation(0, order[pending.face].findIndex((p) => p.id === pending.prize.id), 0, 0);
+    turn(0); showPrize(pending);
   }
-  void refresh();
-  return { root, dispose: () => { window.clearTimeout(timer); window.clearTimeout(fallback); counters.dispose(); } };
+  refresh();
+  return { root, dispose: () => { timers.forEach((id) => window.clearTimeout(id)); counters.dispose(); } };
 }

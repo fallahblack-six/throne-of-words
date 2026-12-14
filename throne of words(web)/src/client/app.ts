@@ -2,7 +2,8 @@ import offlineJson from "../../data/config/offline.json";
 import walletJson from "../../data/config/wallet.json";
 import wheelJson from "../../data/config/wheel.json";
 import { parseWheelConfig, WheelService } from "../shared/wheel";
-import { localWheelStore, secureRandom } from "./app/wheel-store";
+import { WordLockService } from "../shared/words/lock";
+import { localWheelStore, localWordStore, secureRandom } from "./app/wheel-store";
 import { buildWheelScreen } from "./ui/wheel-screen";
 import { systemClock } from "../shared/engine/types";
 import { parseOfflineConfig } from "../shared/offline";
@@ -32,7 +33,8 @@ export function startApp(root: HTMLElement): void {
   const config = parseOfflineConfig(offlineJson);
   const economy = new LocalEconomyService(localStorage, (walletJson as { startingCoins: number }).startingCoins);
   const wheelConfig = parseWheelConfig(wheelJson);
-  const wheelService = new WheelService(wheelConfig, localWheelStore(localStorage), economy, HUMAN_ID, systemClock, secureRandom);
+  const wordLock = new WordLockService(localWordStore(localStorage), () => systemClock.now());
+  const wheelService = new WheelService(wheelConfig, localWheelStore(localStorage), economy, wordLock, HUMAN_ID, systemClock, secureRandom);
   let lang = readLang();
   let settings = loadSettings(localStorage);
   const audio = new GameAudio();
@@ -66,7 +68,7 @@ export function startApp(root: HTMLElement): void {
   /** Wheel of Fortune: rewards go into the same wallet the Battle screen reads. */
   const wheel = (): void => {
     applyLang();
-    const w = buildWheelScreen({ lang, service: wheelService, freeSpinsPerDay: wheelConfig.freeSpinsPerDay, wallet: economy, onBack: menu });
+    const w = buildWheelScreen({ lang, service: wheelService, config: wheelConfig, words: wordLock, wallet: economy, onBack: menu });
     show(w.root);
     dispose = w.dispose;
   };

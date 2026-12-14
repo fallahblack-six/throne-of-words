@@ -38,12 +38,3 @@ export function artText(lang: LanguageCode, screen: ArtScreen): HTMLElement[] {
   return ART_TEXT[screen].text.map((l) => label(lang, l, css(rectOf(l.rect))));
 }
 
-/** Labels of the wheel segments, placed inside the rotating disc (disc box: left, top, size in art px). */
-export function discText(lang: LanguageCode, disc: Rect): HTMLElement[] {
-  if (lang !== "fa") return [];
-  const d = disc.x1 - disc.x0, p = (v: number): string => `${(v / d) * 100}%`;
-  return (ART_TEXT.wheel.disc ?? []).map((l) => {
-    const r = rectOf(l.rect);
-    return label(lang, l, `left:${p(r.x0 - disc.x0)};top:${p(r.y0 - disc.y0)};width:${p(r.x1 - r.x0)};height:${p(r.y1 - r.y0)}`);
-  });
-}

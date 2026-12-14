@@ -221,14 +221,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .wl-bal { font-size: 1.55cqw; background: linear-gradient(#4a1878, #2c0a4c); border-radius: 1cqw; }
 .wl-name { font-size: 1.5cqw; background: linear-gradient(#5a1d90, #34105a); border-radius: 2cqw; }
 .wl-count { font: 800 3.4cqw/1 Georgia, serif; color: #ffd35a; text-shadow: 0 .15cqw .3cqw #000; }
-.wl-disc { position: absolute; border-radius: 50%; transform-origin: 50% 50%; will-change: transform; }
-.wl-seg { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font: 800 1.2cqw/1.1 Tahoma, sans-serif; color: #fff;
-  background: radial-gradient(#5d1a9a 60%, rgba(93, 26, 154, .85)); border-radius: .8cqw; text-shadow: 0 .1cqw .2cqw #000; }
-.wl-seg.gold { background: radial-gradient(#e7a43c 60%, rgba(231, 164, 60, .85)); color: #3a1600; text-shadow: none; }
-.wl-spin { border-radius: 5cqw; }
-.wl-spin:disabled { cursor: default; background: rgba(20, 6, 40, .35); box-shadow: none; }
-.wl-spin.off { background: rgba(20, 6, 40, .45); }
-.wl-back { font-size: 1.15cqw; }
 .wl-modal { border-radius: 0; z-index: 5; }
 .wl-panel h2 { margin: 4px 0 10px; color: #ffd45a; font-size: 2rem; text-shadow: 0 2px 4px #000; }
 .wl-body { position: relative; display: grid; place-items: center; min-height: 190px; }
@@ -285,3 +277,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .coin-amount { font-size: 1.9cqw; font-weight: 800; white-space: nowrap; pointer-events: none; font-family: "Vazirmatn", "Palatino Linotype", Georgia, Tahoma, serif; }
 .coin-price { font-size: 2.1cqw; font-weight: 900; pointer-events: none; font-family: Georgia, "Times New Roman", serif; text-shadow: 0 .12cqw 0 #5a2600, 0 0 .3cqw #5a2600; }
 .coin-back { border-radius: 999px; }
+
+/* Wheel of Fortune: 8 segments, purple and gold as on the approved art */
+.w8-disc { position: absolute; border-radius: 50%; will-change: transform; container-type: inline-size;
+  background: repeating-conic-gradient(from -23deg, #ffe08a 0 1deg, transparent 1deg 45deg), radial-gradient(rgba(255,255,255,.28), transparent 70%),
+    repeating-conic-gradient(from -22.5deg, #5a0f9c 0 45deg, #eda21f 45deg 90deg); }
+.w8-item { position: absolute; width: 28%; display: grid; justify-items: center; font: 800 6.2cqw/1.15 "Vazirmatn", Georgia, Tahoma, serif; color: #fff; text-align: center; text-shadow: 0 0 .5cqw #2a0848, 0 .4cqw .8cqw #2a0848; }
+.w8-item img { height: 11cqw; max-width: 100%; object-fit: contain; }
+.w8-hub { position: absolute; pointer-events: none; }
+.w8-btn { border-radius: 2.6cqw; }
+.w8-btn.off { backdrop-filter: grayscale(1) brightness(.75); }
+.w8-btn.wait { backdrop-filter: brightness(.65); }
+.w8-btn:disabled { cursor: default; }
+.w8-count { font: 800 1.5cqw Georgia, serif; pointer-events: none; }
+.w8-status { font-size: 1.15cqw; font-weight: 800; background: rgba(30,6,60,.9); border-radius: 1cqw; }
+.w8-status.hidden { display: none; }
+.w8-prize { display: grid; place-items: center; gap: 8px; min-height: 130px; }
+.w8-prize img { height: 90px; }
+.w8-prize strong { font-size: 1.8rem; color: #ffe58a; }
