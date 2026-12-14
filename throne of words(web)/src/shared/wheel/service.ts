@@ -7,8 +7,8 @@ export type SpinMethod = "free" | "ad" | "paid";
 /** Spins of one day, in order. The length of this list is the daily limit. */
 export const DAY_PLAN: readonly SpinMethod[] = ["free", "free", "ad", "paid"];
 
-export interface PendingSpin { readonly id: string; readonly face: WheelFace; readonly prize: Prize; readonly method: SpinMethod }
-export interface WheelState { day: string; used: number; bonus: SpinMethod | null; seq: number; pending: PendingSpin | null }
+export interface PendingSpin { readonly id: string; readonly face: WheelFace; readonly prize: Prize }
+export interface WheelState { day: string; used: number; credit: boolean; seq: number; pending: PendingSpin | null }
 export interface WheelStore { load(): WheelState | null; save(s: WheelState): void }
 export type SpinResult = { ok: true; spin: PendingSpin } | { ok: false; reason: "limit" | "order" | "needs_ad" | "needs_payment" };
 
@@ -28,30 +28,27 @@ export class WheelService {
     const s = this.store.load();
     // only a LATER day resets: turning the device clock back gives nothing
     if (s && today <= s.day) return s;
-    const fresh: WheelState = { day: today, used: 0, bonus: s?.bonus ?? null, seq: s?.seq ?? 0, pending: s?.pending ?? null };
+    const fresh: WheelState = { day: today, used: 0, credit: false, seq: s?.seq ?? 0, pending: s?.pending ?? null };
     this.store.save(fresh);
     return fresh;
   }
 
-  /** A Spin Again bonus comes first, then the day's plan. */
-  next(): SpinMethod | null { const s = this.state(); return s.bonus ?? DAY_PLAN[s.used] ?? null; }
-  left(m: SpinMethod): number { const s = this.state(); return DAY_PLAN.slice(s.used).filter((x) => x === m).length + (s.bonus === m ? 1 : 0); }
+  next(): SpinMethod | null { return DAY_PLAN[this.state().used] ?? null; }
+  left(m: SpinMethod): number { return DAY_PLAN.slice(this.state().used).filter((x) => x === m).length; }
 
-  /** `cleared`: the ad was watched, or the payment was confirmed. A bonus spin needs neither. */
+  /** `cleared`: the ad was watched, or the payment was confirmed. A respin credit waives both. */
   spin(method: SpinMethod, cleared = false): SpinResult {
     const s = this.state();
     if (s.pending) return { ok: true, spin: s.pending };
-    const bonus = s.bonus !== null;
-    const expected = s.bonus ?? DAY_PLAN[s.used];
-    if (!expected) return { ok: false, reason: "limit" };
-    if (method !== expected) return { ok: false, reason: "order" };
-    if (method !== "free" && !bonus && !cleared) return { ok: false, reason: method === "ad" ? "needs_ad" : "needs_payment" };
+    if (s.used >= DAY_PLAN.length) return { ok: false, reason: "limit" };
+    if (DAY_PLAN[s.used] !== method) return { ok: false, reason: "order" };
+    if (method !== "free" && !s.credit && !cleared) return { ok: false, reason: method === "ad" ? "needs_ad" : "needs_payment" };
     const face: WheelFace = method === "paid" ? "paid" : "free";
     const list = this.cfg[face];
     const prize = list[Math.min(list.length - 1, Math.floor(this.random() * list.length))]!;
-    const spin: PendingSpin = { id: `${s.day}#${s.seq + 1}@${this.clock.now()}`, face, prize, method };
-    // a bonus spin is extra: it does not use one of the day's spins
-    this.store.save({ day: s.day, used: s.used + (bonus ? 0 : 1), bonus: null, seq: s.seq + 1, pending: spin });
+    const spin: PendingSpin = { id: `${s.day}#${s.seq + 1}@${this.clock.now()}`, face, prize };
+    // the credit is used up by the next spin and never adds a spin to the day
+    this.store.save({ day: s.day, used: s.used + 1, credit: false, seq: s.seq + 1, pending: spin });
     return { ok: true, spin };
   }
 
@@ -68,7 +65,7 @@ export class WheelService {
         if (!paid.ok && paid.reason !== "duplicate") return false;
       } else if (p.kind === "pause") this.words.pause(p.hours);
       else if (p.kind === "clearAll" && deleteWords) this.words.clearAll();
-      this.store.save({ ...this.state(), pending: null, ...(p.kind === "respin" ? { bonus: s.pending.method ?? "free" } : {}) });
+      this.store.save({ ...this.state(), pending: null, ...(p.kind === "respin" ? { credit: true } : {}) });
       return true;
     } finally { this.busy = false; }
   }
