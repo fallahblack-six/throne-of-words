@@ -27,6 +27,21 @@
     "champion": null,
     "scholar": null,
     "sage": null,
-    "whip": null
+    "whip": null,
+    "prince": {
+      "currency": "free"
+    },
+    "emerald": {
+      "currency": "free"
+    },
+    "warlord": {
+      "currency": "free"
+    },
+    "adventurer": {
+      "currency": "free"
+    },
+    "scout": {
+      "currency": "free"
+    }
   }
 }
