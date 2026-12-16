@@ -52,7 +52,7 @@ export function buildAvatarScreen(o: AvatarScreenOptions): { root: HTMLElement; 
       const p = o.prices[id];
       const tag = cards[i]!.lastElementChild!;
       tag.textContent = !p ? s.unpriced : p.currency === "free" ? `${ICON.free} ${s.free}`
-        : owned(id) ? s.owned : `${ICON[p.currency]} ${s[p.currency]} ${p.price}`;
+        : owned(id) ? s.owned : `${ICON[p.currency]} ${s[p.currency]} ${p.price.toLocaleString("en-US")}`;
       cards[i]!.classList.toggle("on", id === shown);
       cards[i]!.setAttribute("aria-pressed", String(id === shown));
     });

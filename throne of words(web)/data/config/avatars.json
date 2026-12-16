@@ -1,33 +1,105 @@
 {
-  "_note": "Owner sets prices: {\"currency\":\"coins\"|\"diamonds\",\"price\":N} or {\"currency\":\"free\"}. null = not priced yet, cannot be bought.",
+  "_note": "Final prices set by the owner. {\"currency\":\"free\"} or {\"currency\":\"coins\"|\"diamonds\",\"price\":N}.",
   "avatars": {
     "king": {
       "currency": "free"
     },
-    "sorceress": null,
-    "archer": null,
-    "knight": null,
-    "queen": null,
-    "alchemist": null,
-    "chef": null,
-    "pirate": null,
-    "hunter": null,
-    "wizard": null,
-    "warrior": null,
-    "spearman": null,
-    "assassin": null,
-    "fencer": null,
-    "bunny": null,
-    "lumberjack": null,
-    "witch": null,
-    "claws": null,
-    "dancer": null,
-    "hammer": null,
-    "boy": null,
-    "champion": null,
-    "scholar": null,
-    "sage": null,
-    "whip": null,
+    "sorceress": {
+      "currency": "diamonds",
+      "price": 10
+    },
+    "archer": {
+      "currency": "coins",
+      "price": 2000
+    },
+    "knight": {
+      "currency": "coins",
+      "price": 12000
+    },
+    "queen": {
+      "currency": "diamonds",
+      "price": 40
+    },
+    "alchemist": {
+      "currency": "diamonds",
+      "price": 12
+    },
+    "chef": {
+      "currency": "coins",
+      "price": 2500
+    },
+    "pirate": {
+      "currency": "coins",
+      "price": 7000
+    },
+    "hunter": {
+      "currency": "coins",
+      "price": 4000
+    },
+    "wizard": {
+      "currency": "diamonds",
+      "price": 35
+    },
+    "warrior": {
+      "currency": "coins",
+      "price": 8000
+    },
+    "spearman": {
+      "currency": "coins",
+      "price": 5000
+    },
+    "assassin": {
+      "currency": "diamonds",
+      "price": 30
+    },
+    "fencer": {
+      "currency": "coins",
+      "price": 6000
+    },
+    "bunny": {
+      "currency": "diamonds",
+      "price": 22
+    },
+    "lumberjack": {
+      "currency": "coins",
+      "price": 4500
+    },
+    "witch": {
+      "currency": "diamonds",
+      "price": 20
+    },
+    "claws": {
+      "currency": "diamonds",
+      "price": 25
+    },
+    "dancer": {
+      "currency": "diamonds",
+      "price": 18
+    },
+    "hammer": {
+      "currency": "diamonds",
+      "price": 50
+    },
+    "boy": {
+      "currency": "coins",
+      "price": 3000
+    },
+    "champion": {
+      "currency": "coins",
+      "price": 10000
+    },
+    "scholar": {
+      "currency": "coins",
+      "price": 3500
+    },
+    "sage": {
+      "currency": "diamonds",
+      "price": 15
+    },
+    "whip": {
+      "currency": "diamonds",
+      "price": 28
+    },
     "prince": {
       "currency": "free"
     },

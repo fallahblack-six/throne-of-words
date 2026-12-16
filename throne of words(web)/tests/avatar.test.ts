@@ -18,6 +18,15 @@ describe("avatars", () => {
       expect(id in config.avatars).toBe(true);
     }
   });
+  it("final price list is in the config", () => {
+    const a = config.avatars as Record<string, { currency: string; price?: number }>;
+    expect(Object.values(a).filter((x) => x.currency === "free")).toHaveLength(6);
+    expect(a.knight).toEqual({ currency: "coins", price: 12000 });
+    expect(a.archer).toEqual({ currency: "coins", price: 2000 });
+    expect(a.hammer).toEqual({ currency: "diamonds", price: 50 });
+    expect(a.sorceress).toEqual({ currency: "diamonds", price: 10 });
+    for (const x of Object.values(a)) if (x.currency !== "free") expect(Number.isInteger(x.price)).toBe(true);
+  });
   it("buys with coins and diamonds, only once", async () => {
     const e = bank();
     expect(await buyAvatar(e, "p", "queen", prices, 1)).toBe("ok");
