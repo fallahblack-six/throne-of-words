@@ -10,6 +10,7 @@ export const FACE = {
   play: { x0: 151, y0: 19, x1: 291, y1: 159 },
   wheel: { x0: 32, y0: 20, x1: 112, y1: 100 },
   shop: { x0: 48, y0: 21, x1: 152, y1: 125 },
+  menu: { x0: 39, y0: 25, x1: 137, y1: 123 },
   vs: { x0: 262, y0: 150, x1: 522, y1: 410 },
 } as const satisfies Record<string, Rect>;
 

@@ -53,6 +53,7 @@ export function startApp(root: HTMLElement): void {
   const menu = (): void => {
     applyLang();
     const m = buildMenu({
+      avatar: loadAvatar(localStorage),
       lang, onOffline: vs, onWheel: wheel, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
