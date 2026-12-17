@@ -1,3 +1,5 @@
+import type { AvatarId } from "../../shared/player/avatar";
+import { FACE, profileFace } from "./avatar-art";
 import type { LanguageCode } from "../../shared/vocabulary";
 import { artText, artUrl } from "./art-text";
 import { buildCounters, type WalletView } from "./counters";
@@ -8,6 +10,7 @@ import { makeT } from "./strings";
 
 export interface ShopOptions {
   readonly lang: LanguageCode;
+  readonly avatar: AvatarId;
   /** Read-only view of the central wallet: the Shop only displays it. */
   readonly wallet: WalletView;
   readonly onBack: () => void;
@@ -31,6 +34,7 @@ export function buildShopScreen(o: ShopOptions): { root: HTMLElement; dispose: (
     timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
   };
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("shopTitle") },
+    profileFace(o.avatar, FACE.shop),
     el("h1", { class: "sr-only" }, t("shopTitle")),
     ...artText(o.lang, "shop"),
     el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),

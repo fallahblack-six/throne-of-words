@@ -1,5 +1,5 @@
 import type { AvatarId } from "../../shared/player/avatar";
-import { avatarUrl } from "./avatar-art";
+import { FACE, profileFace } from "./avatar-art";
 import { el } from "./dom";
 import { artText, artUrl } from "./art-text";
 import { pos, type Rect } from "./layout";
@@ -32,8 +32,7 @@ export function buildVsScreen(a: VsActions): HTMLElement {
   const stage = el("div", { class: "stage vs-stage", role: "region", "aria-label": t("vsScreen") },
     el("h1", { class: "sr-only" }, `${t("vsScreen")}: ${t("you")} / ${t("bot")}`),
     ...artText(a.lang, "vs"),
-    // the default king is already painted into the art
-    ...(a.avatar === "king" ? [] : [el("img", { class: "pf-face", src: avatarUrl(a.avatar, true), alt: "", style: at({ x0: 262, y0: 150, x1: 522, y1: 410 }) })]),
+    profileFace(a.avatar, FACE.vs),
     btn("hot-back", VS_BACK, "vsBack", a.onBack),
     btn("hot-home", VS_HOME, "vsHome", a.onHome),
     btn("hot-start", VS_START, "vsStart", a.onStart));

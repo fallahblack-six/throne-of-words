@@ -21,7 +21,7 @@ describe("Diamond packs page", () => {
   });
   it("opens from the Shop and goes back to it", () => {
     expect(read("src/client/ui/shop-screen.ts")).toContain('id === "diamonds" ? o.onDiamonds');
-    expect(read("src/client/app.ts")).toContain("buildDiamondsScreen({ lang, wallet: economy, onBack: shop })");
+    expect(read("src/client/app.ts")).toContain("buildDiamondsScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: shop })");
   });
   it("has its art for both languages", () => {
     for (const l of ["en", "fa"]) expect(existsSync(path(`public/assets/desktop/diamonds-bg-${l}.webp`))).toBe(true);

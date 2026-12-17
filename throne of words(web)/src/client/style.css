@@ -315,3 +315,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .av-dialog.show { display: block; }
 .av-dialog button { margin: .4cqw; }
 .pf-face { position: absolute; border-radius: 50%; object-fit: cover; border: .3cqw solid #f0c24a; background: #4a1e8c; pointer-events: none; }
+.pf-body { position: absolute; object-fit: contain; object-position: center bottom; pointer-events: none; }

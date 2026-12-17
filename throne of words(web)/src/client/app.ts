@@ -72,7 +72,7 @@ export function startApp(root: HTMLElement): void {
   /** Wheel of Fortune: rewards go into the same wallet the Battle screen reads. */
   const wheel = (): void => {
     applyLang();
-    const w = buildWheelScreen({ lang, service: wheelService, config: wheelConfig, words: wordLock, wallet: economy, onBack: menu });
+    const w = buildWheelScreen({ lang, avatar: loadAvatar(localStorage), service: wheelService, config: wheelConfig, words: wordLock, wallet: economy, onBack: menu });
     show(w.root);
     dispose = w.dispose;
   };
@@ -80,7 +80,7 @@ export function startApp(root: HTMLElement): void {
   /** Shop main page: display only, nothing can be bought yet. */
   const shop = (): void => {
     applyLang();
-    const s = buildShopScreen({ lang, wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds, onAvatars: avatars });
+    const s = buildShopScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds, onAvatars: avatars });
     show(s.root);
     dispose = s.dispose;
   };
@@ -96,14 +96,14 @@ export function startApp(root: HTMLElement): void {
   /** Coin packs: display only until payments are connected. */
   const coins = (): void => {
     applyLang();
-    const c = buildCoinsScreen({ lang, wallet: economy, onBack: shop });
+    const c = buildCoinsScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: shop });
     show(c.root);
     dispose = c.dispose;
   };
 
   const diamonds = (): void => {
     applyLang();
-    const d = buildDiamondsScreen({ lang, wallet: economy, onBack: shop });
+    const d = buildDiamondsScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: shop });
     show(d.root);
     dispose = d.dispose;
   };

@@ -1,3 +1,5 @@
+import type { AvatarId } from "../../shared/player/avatar";
+import { FACE, profileFace } from "./avatar-art";
 import coinPacks from "../../../data/config/coin-packs.json";
 import diamondPacks from "../../../data/config/diamond-packs.json";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -11,6 +13,7 @@ import { makeT } from "./strings";
 
 export interface CoinsOptions {
   readonly lang: LanguageCode;
+  readonly avatar: AvatarId;
   /** Read-only view of the central wallet: this page only displays it. */
   readonly wallet: WalletView;
   readonly onBack: () => void;
@@ -54,6 +57,7 @@ function buildPackScreen(o: CoinsOptions, page: PackPage): { root: HTMLElement; 
     ];
   });
   const stage = el("div", { class: "stage", role: "region", "aria-label": t(page.title) },
+    profileFace(o.avatar, FACE.shop),
     el("h1", { class: "sr-only" }, t(page.title)),
     ...artText(o.lang, page.art),
     el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),

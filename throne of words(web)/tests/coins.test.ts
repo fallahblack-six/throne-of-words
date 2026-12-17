@@ -26,7 +26,7 @@ describe("Coin packs page", () => {
   });
   it("opens from the Shop and goes back to it", () => {
     expect(read("src/client/ui/shop-screen.ts")).toContain('id === "coins" ? o.onCoins');
-    expect(read("src/client/app.ts")).toContain("buildCoinsScreen({ lang, wallet: economy, onBack: shop })");
+    expect(read("src/client/app.ts")).toContain("buildCoinsScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: shop })");
   });
   it("has its art for both languages", () => {
     for (const l of ["en", "fa"]) expect(existsSync(path(`public/assets/desktop/coins-bg-${l}.webp`))).toBe(true);
