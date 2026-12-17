@@ -57,7 +57,7 @@ function buildPackScreen(o: CoinsOptions, page: PackPage): { root: HTMLElement; 
     ];
   });
   const stage = el("div", { class: "stage", role: "region", "aria-label": t(page.title) },
-    profileFace(o.avatar, FACE.shop),
+    profileFace(o.avatar, FACE.coins),
     el("h1", { class: "sr-only" }, t(page.title)),
     ...artText(o.lang, page.art),
     el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),
