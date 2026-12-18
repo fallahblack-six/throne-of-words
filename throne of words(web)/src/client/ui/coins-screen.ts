@@ -1,5 +1,5 @@
 import type { AvatarId } from "../../shared/player/avatar";
-import { BODY, FACE, fullBody, profileFace } from "./avatar-art";
+import { BACK_BUTTON, BODY, FACE, fullBody, profileFace } from "./avatar-art";
 import coinPacks from "../../../data/config/coin-packs.json";
 import diamondPacks from "../../../data/config/diamond-packs.json";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -57,7 +57,7 @@ function buildPackScreen(o: CoinsOptions, page: PackPage): { root: HTMLElement; 
     ];
   });
   const stage = el("div", { class: "stage", role: "region", "aria-label": t(page.title) },
-    fullBody(o.avatar, BODY.coins), profileFace(o.avatar, FACE.coins),
+    fullBody(o.avatar, BODY.coins, BACK_BUTTON), profileFace(o.avatar, FACE.coins),
     el("h1", { class: "sr-only" }, t(page.title)),
     ...artText(o.lang, page.art),
     el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),
