@@ -1,5 +1,5 @@
 import type { AvatarId } from "../../shared/player/avatar";
-import { BODY, FACE, fullBody, profileFace } from "./avatar-art";
+import { FACE, STAND, standIn, profileFace } from "./avatar-art";
 import type { LanguageCode } from "../../shared/vocabulary";
 import { artText, artUrl } from "./art-text";
 import { buildCounters, type WalletView } from "./counters";
@@ -34,7 +34,7 @@ export function buildShopScreen(o: ShopOptions): { root: HTMLElement; dispose: (
     timer = window.setTimeout(() => toast.classList.remove("show"), 2200);
   };
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("shopTitle") },
-    fullBody(o.avatar, BODY.shop), profileFace(o.avatar, FACE.shop),
+    profileFace(o.avatar, FACE.shop),
     el("h1", { class: "sr-only" }, t("shopTitle")),
     ...artText(o.lang, "shop"),
     el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),
@@ -44,6 +44,7 @@ export function buildShopScreen(o: ShopOptions): { root: HTMLElement; dispose: (
     el("button", { class: "gbtn alt shop-back", style: at(SHOP_BACK), onclick: o.onBack }, t("back")),
     toast,
   );
+  stage.prepend(...standIn(o.avatar, artUrl("shop", o.lang), STAND.shop, [[{ x0: 416, y0: 205, x1: 780, y1: 505 }, 44], [{ x0: 444, y0: 508, x1: 950, y1: 795 }, 44]]));
   const root = el("div", { class: "dk", style: `--bg:url(${artUrl("shop", o.lang)})` }, stage);
   return { root, dispose: () => { window.clearTimeout(timer); counters.dispose(); } };
 }

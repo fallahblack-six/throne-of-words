@@ -1,5 +1,5 @@
 import type { AvatarId } from "../../shared/player/avatar";
-import { BACK_BUTTON, BODY, FACE, fullBody, profileFace } from "./avatar-art";
+import { BACK_BUTTON, FACE, STAND, standIn, profileFace } from "./avatar-art";
 import coinPacks from "../../../data/config/coin-packs.json";
 import diamondPacks from "../../../data/config/diamond-packs.json";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -57,7 +57,7 @@ function buildPackScreen(o: CoinsOptions, page: PackPage): { root: HTMLElement; 
     ];
   });
   const stage = el("div", { class: "stage", role: "region", "aria-label": t(page.title) },
-    fullBody(o.avatar, BODY.coins, BACK_BUTTON), profileFace(o.avatar, FACE.coins),
+    profileFace(o.avatar, FACE.coins),
     el("h1", { class: "sr-only" }, t(page.title)),
     ...artText(o.lang, page.art),
     el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),
@@ -66,6 +66,7 @@ function buildPackScreen(o: CoinsOptions, page: PackPage): { root: HTMLElement; 
     el("button", { class: "hot coin-back", style: at(COIN_BACK), "aria-label": t("backToShop"), onclick: o.onBack }),
     toast,
   );
+  stage.prepend(...standIn(o.avatar, artUrl(page.art, o.lang), STAND.coins, [BACK_BUTTON, [{ x0: 424, y0: 232, x1: 720, y1: 494 }, 44], [{ x0: 424, y0: 512, x1: 720, y1: 800 }, 44]]));
   const root = el("div", { class: "dk", style: `--bg:url(${artUrl(page.art, o.lang)})` }, stage);
   return { root, dispose: () => { window.clearTimeout(timer); counters.dispose(); } };
 }

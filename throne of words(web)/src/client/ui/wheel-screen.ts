@@ -1,5 +1,5 @@
 import type { AvatarId } from "../../shared/player/avatar";
-import { BACK_BUTTON, BODY, FACE, fullBody, profileFace } from "./avatar-art";
+import { BACK_BUTTON, FACE, STAND, standIn, profileFace } from "./avatar-art";
 import type { LanguageCode } from "../../shared/vocabulary";
 import type { PendingSpin, Prize, SpinMethod, WheelConfig, WheelFace, WheelService } from "../../shared/wheel";
 import type { WordLockService } from "../../shared/words/lock";
@@ -152,7 +152,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
   }
 
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("wheelTitle") },
-    fullBody(o.avatar, BODY.wheel, BACK_BUTTON), profileFace(o.avatar, FACE.wheel),
+    profileFace(o.avatar, FACE.wheel),
     el("h1", { class: "sr-only" }, t("wheelTitle")),
     disc, el("img", { class: "w8-hub", src: "./assets/desktop/wheel/hub.webp", alt: "", style: at(HUB) }),
     ...artText(o.lang, "wheel"),
@@ -162,6 +162,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     status,
     el("button", { class: "hot coin-back", style: at(W_BACK), "aria-label": t("stBack"), onclick: o.onBack }),
     modal, toast);
+  stage.prepend(...standIn(o.avatar, artUrl("wheel", o.lang), STAND.wheel, [BACK_BUTTON, [{ x0: 488, y0: 130, x1: 1196, y1: 850 }, 360]]));
   const root = el("div", { class: "dk", style: `--bg:url(${artUrl("wheel", o.lang)})` }, stage);
 
   const pending = o.service.state().pending;

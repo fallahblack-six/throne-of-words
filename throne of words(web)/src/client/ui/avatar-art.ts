@@ -6,18 +6,6 @@ export const avatarUrl = (id: AvatarId, face = false): string =>
   new URL(`${import.meta.env.BASE_URL}assets/avatars/${id}${face ? "-face" : ""}.webp`, document.baseURI).href;
 
 /** Where each screen's art has its round profile picture (1672 x 941 grid). The same picture is drawn in every one. */
-/** Where the player's full-body avatar stands on each screen (the old painted characters were removed from the art). */
-export const BODY = {
-  menu: { x0: 110, y0: 95, x1: 480, y1: 880 },
-  wheel: { x0: 40, y0: 95, x1: 515, y1: 900 },
-  shop: { x0: 0, y0: 125, x1: 432, y1: 935 },
-  coins: { x0: 0, y0: 125, x1: 432, y1: 925 },
-} as const satisfies Record<string, Rect>;
-
-/** The painted Back button: the avatar stands behind it, so it is cut out of the avatar's picture. */
-export const BACK_BUTTON: Rect = { x0: 15, y0: 815, x1: 255, y1: 925 };
-
-
 export const FACE = {
   play: { x0: 151, y0: 19, x1: 291, y1: 159 },
   wheel: { x0: 33, y0: 25, x1: 131, y1: 123 },
@@ -33,11 +21,32 @@ const css = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${
 export const profileFace = (id: AvatarId, r: Rect): HTMLElement =>
   el("img", { class: "pf-face", "data-profile": "", src: avatarUrl(id, true), alt: "", style: css(r) });
 
-/** The player's chosen avatar, full body, standing in `r`. */
-export const fullBody = (id: AvatarId, r: Rect, cut?: Rect): HTMLElement => {
-  const w = r.x1 - r.x0, h = r.y1 - r.y0, f = (v: number): string => `${(v * 100).toFixed(2)}%`;
-  const clip = cut
-    ? `;clip-path:polygon(0 0,100% 0,100% 100%,${f((cut.x1 - r.x0) / w)} 100%,${f((cut.x1 - r.x0) / w)} ${f((cut.y0 - r.y0) / h)},0 ${f((cut.y0 - r.y0) / h)})`
-    : "";
-  return el("img", { class: "pf-body", "data-fullbody": "", src: avatarUrl(id), alt: "", style: css(r) + clip });
-};
+/** Where the avatar stands on a screen: horizontal centre, floor line and height, in the 1672 x 941 grid. Every avatar gets the same height. */
+export interface Stand { readonly cx: number; readonly bottom: number; readonly height: number }
+export const STAND = {
+  menu: { cx: 305, bottom: 870, height: 740 },
+  play: { cx: 235, bottom: 868, height: 700 },
+  wheel: { cx: 275, bottom: 885, height: 760 },
+  shop: { cx: 210, bottom: 935, height: 800 },
+  coins: { cx: 210, bottom: 925, height: 790 },
+} as const satisfies Record<string, Stand>;
+
+/** Painted buttons and panels the avatar stands behind: [rect, corner radius]. They are redrawn from the art on top of the avatar. */
+export type Cover = readonly [Rect, number];
+export const BACK_BUTTON: Cover = [{ x0: 15, y0: 818, x1: 257, y1: 927 }, 46];
+
+const REF_W = 1672, REF_H = 941;
+const pct = (v: number, of: number): string => `${(v / of) * 100}%`;
+
+/** The player's chosen avatar, full body, behind the painted buttons given in `covers`. Add these nodes first so live text stays on top. */
+export function standIn(id: AvatarId, art: string, s: Stand, covers: readonly Cover[] = []): HTMLElement[] {
+  const body = el("img", { class: "pf-body", "data-fullbody": "", src: avatarUrl(id), alt: "",
+    style: `left:${pct(s.cx, REF_W)};top:${pct(s.bottom - s.height, REF_H)};height:${pct(s.height, REF_H)}` });
+  const redraw = covers.map(([r, rad]) => {
+    const w = r.x1 - r.x0, h = r.y1 - r.y0;
+    return el("div", { class: "pf-cover", style: `${Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";")};background-image:url(${art});`
+      + `background-size:${(REF_W / w) * 100}% ${(REF_H / h) * 100}%;background-position:${(r.x0 / (REF_W - w)) * 100}% ${(r.y0 / (REF_H - h)) * 100}%;`
+      + `border-radius:${(rad / w) * 100}% / ${(rad / h) * 100}%` });
+  });
+  return [body, ...redraw];
+}

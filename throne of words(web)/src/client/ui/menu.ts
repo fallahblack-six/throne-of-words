@@ -1,5 +1,5 @@
 import type { AvatarId } from "../../shared/player/avatar";
-import { BODY, FACE, fullBody, profileFace } from "./avatar-art";
+import { FACE, STAND, standIn, profileFace, type Cover } from "./avatar-art";
 import { buildCounters, type WalletView } from "./counters";
 import { ROOM_CATALOG } from "../../shared/rooms/room-catalog";
 import { el } from "./dom";
@@ -45,7 +45,7 @@ export function buildMenu(a: MenuActions): { root: HTMLElement; dispose: () => v
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("mainMenu") },
     el("h1", { class: "sr-only" }, "Throne of Words"),
     ...artText(a.lang, "menu"),
-    fullBody(a.avatar, BODY.menu), profileFace(a.avatar, FACE.menu),
+    profileFace(a.avatar, FACE.menu),
     ...counters.nodes,
     el("nav", { "aria-label": "Menu" }, ...SIDE_BUTTONS.map(([id, r], i) =>
       el("button", { class: "hot hot-top", "data-id": id, style: at(r, i), "aria-label": t(id), onclick: action[id] ?? soon }))),
@@ -56,6 +56,9 @@ export function buildMenu(a: MenuActions): { root: HTMLElement; dispose: () => v
     }),
     toast,
   );
+  const left: Cover[] = [...SIDE_BUTTONS.slice(0, 4).map(([, r]) => [r, 52] as Cover),
+    ...ROOM_RECTS.filter((_, i) => i % 2 === 0).map((r) => [r, 40] as Cover), [{ x0: 10, y0: 748, x1: 192, y1: 932 }, 92]];
+  stage.prepend(...standIn(a.avatar, artUrl("menu", a.lang), STAND.menu, left));
   const root = el("div", { class: "dk", style: `--bg:url(${artUrl("menu", a.lang)})` }, stage);
   return { root, dispose: () => { window.clearTimeout(timer); counters.dispose(); } };
 }
