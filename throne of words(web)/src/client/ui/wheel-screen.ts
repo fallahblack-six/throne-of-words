@@ -1,5 +1,5 @@
 import type { AvatarId } from "../../shared/player/avatar";
-import { FACE, profileFace } from "./avatar-art";
+import { BODY, FACE, fullBody, profileFace } from "./avatar-art";
 import type { LanguageCode } from "../../shared/vocabulary";
 import type { PendingSpin, Prize, SpinMethod, WheelConfig, WheelFace, WheelService } from "../../shared/wheel";
 import type { WordLockService } from "../../shared/words/lock";
@@ -152,7 +152,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
   }
 
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("wheelTitle") },
-    profileFace(o.avatar, FACE.wheel),
+    fullBody(o.avatar, BODY.wheel), profileFace(o.avatar, FACE.wheel),
     el("h1", { class: "sr-only" }, t("wheelTitle")),
     disc, el("img", { class: "w8-hub", src: "./assets/desktop/wheel/hub.webp", alt: "", style: at(HUB) }),
     ...artText(o.lang, "wheel"),

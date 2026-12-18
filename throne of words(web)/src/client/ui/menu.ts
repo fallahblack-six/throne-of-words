@@ -1,5 +1,5 @@
 import type { AvatarId } from "../../shared/player/avatar";
-import { FACE, profileFace } from "./avatar-art";
+import { BODY, FACE, fullBody, profileFace } from "./avatar-art";
 import { buildCounters, type WalletView } from "./counters";
 import { ROOM_CATALOG } from "../../shared/rooms/room-catalog";
 import { el } from "./dom";
@@ -45,7 +45,7 @@ export function buildMenu(a: MenuActions): { root: HTMLElement; dispose: () => v
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("mainMenu") },
     el("h1", { class: "sr-only" }, "Throne of Words"),
     ...artText(a.lang, "menu"),
-    profileFace(a.avatar, FACE.menu),
+    fullBody(a.avatar, BODY.menu), profileFace(a.avatar, FACE.menu),
     ...counters.nodes,
     el("nav", { "aria-label": "Menu" }, ...SIDE_BUTTONS.map(([id, r], i) =>
       el("button", { class: "hot hot-top", "data-id": id, style: at(r, i), "aria-label": t(id), onclick: action[id] ?? soon }))),

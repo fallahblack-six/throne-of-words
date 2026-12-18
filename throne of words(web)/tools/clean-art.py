@@ -81,7 +81,10 @@ def build(art, rects, out_name):
         else: fill(img, r)
     img.save(f"{OUT}/{out_name}.webp", quality=90, method=6)
 
+import os
+ONLY=os.environ.get("ONLY")
 for screen, c in cfg.items():
+    if ONLY and screen not in ONLY.split(","): continue
     if screen.startswith("_"): continue
     live = c.get("live", [])
     text = list(c["text"]) + list(c.get("disc", []))
