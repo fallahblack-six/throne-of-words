@@ -4,6 +4,7 @@ import { SETTINGS_EN, SETTINGS_FA } from "./settings-strings";
 import { WHEEL_EN, WHEEL_FA } from "./wheel-strings";
 import { ART_EN, ART_FA } from "./art-strings";
 import { SHOP_EN, SHOP_FA } from "./shop-strings";
+import { FREE_EN, FREE_FA } from "./free-coins-strings";
 import { RESULT_EN, RESULT_FA } from "./result-strings";
 
 const enBase = {
@@ -27,7 +28,7 @@ const enBase = {
   vsScreen: "Offline match: you versus the Bot", vsStart: "Start Game", vsBack: "Back to main menu", vsHome: "Home", leave: "Leave",
 };
 
-const en = { ...enBase, ...SETTINGS_EN, ...LOADING_EN, ...WHEEL_EN, ...ART_EN, ...RESULT_EN, ...SHOP_EN };
+const en = { ...enBase, ...SETTINGS_EN, ...LOADING_EN, ...WHEEL_EN, ...ART_EN, ...RESULT_EN, ...SHOP_EN, ...FREE_EN };
 export type StringKey = keyof typeof en;
 
 const faBase: Record<keyof typeof enBase, string> = {
@@ -51,7 +52,7 @@ const faBase: Record<keyof typeof enBase, string> = {
   vsScreen: "مسابقه آفلاین: شما در برابر ربات", vsStart: "شروع بازی", vsBack: "بازگشت به منوی اصلی", vsHome: "خانه", leave: "ترک بازی",
 };
 
-const fa: Record<StringKey, string> = { ...faBase, ...SETTINGS_FA, ...LOADING_FA, ...WHEEL_FA, ...ART_FA, ...RESULT_FA, ...SHOP_FA };
+const fa: Record<StringKey, string> = { ...faBase, ...SETTINGS_FA, ...LOADING_FA, ...WHEEL_FA, ...ART_FA, ...RESULT_FA, ...SHOP_FA, ...FREE_FA };
 
 export const STRINGS: Record<"fa" | "en", Record<StringKey, string>> = { fa, en };
 

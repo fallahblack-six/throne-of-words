@@ -11,6 +11,7 @@ export const FACE = {
   wheel: { x0: 33, y0: 25, x1: 131, y1: 123 },
   shop: { x0: 40, y0: 28, x1: 148, y1: 136 },
   coins: { x0: 46, y0: 30, x1: 154, y1: 138 },
+  freeCoins: { x0: 30, y0: 22, x1: 136, y1: 128 },
   menu: { x0: 39, y0: 25, x1: 137, y1: 123 },
   vs: { x0: 262, y0: 150, x1: 522, y1: 410 },
 } as const satisfies Record<string, Rect>;
@@ -30,6 +31,7 @@ export const STAND = {
   wheel: { cx: 275, bottom: 885, height: 760 },
   shop: { cx: 210, bottom: 935, height: 800 },
   coins: { cx: 210, bottom: 925, height: 790 },
+  freeCoins: { cx: 210, bottom: 925, height: 790 },
 } as const satisfies Record<string, Stand>;
 
 /** Painted buttons and panels the avatar stands behind: [rect, corner radius]. They are redrawn from the art on top of the avatar. */

@@ -3,6 +3,10 @@ import walletJson from "../../data/config/wallet.json";
 import wheelJson from "../../data/config/wheel.json";
 import { parseWheelConfig, WheelService } from "../shared/wheel";
 import { WordLockService } from "../shared/words/lock";
+import { parseFreeCoinsConfig, FreeCoinsService, NO_AD_PROVIDER } from "../shared/freecoins";
+import freeCoinsJson from "../../data/config/free-coins.json";
+import { localFreeCoinsStore } from "./app/freecoins-store";
+import { buildFreeCoinsScreen } from "./ui/free-coins-screen";
 import { localWheelStore, localWordStore, secureRandom } from "./app/wheel-store";
 import { buildWheelScreen } from "./ui/wheel-screen";
 import { systemClock } from "../shared/engine/types";
@@ -38,6 +42,8 @@ export function startApp(root: HTMLElement): void {
   const wheelConfig = parseWheelConfig(wheelJson);
   const wordLock = new WordLockService(localWordStore(localStorage), () => systemClock.now());
   const wheelService = new WheelService(wheelConfig, localWheelStore(localStorage), economy, wordLock, HUMAN_ID, systemClock, secureRandom);
+  const freeCoinsConfig = parseFreeCoinsConfig(freeCoinsJson);
+  const freeCoinsService = new FreeCoinsService(freeCoinsConfig, localFreeCoinsStore(localStorage), economy, HUMAN_ID, systemClock);
   void wheelService.settle(); // a spin interrupted by a reload is paid now
   let lang = readLang();
   let settings = loadSettings(localStorage);
@@ -54,7 +60,7 @@ export function startApp(root: HTMLElement): void {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onWheel: wheel, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
@@ -76,6 +82,14 @@ export function startApp(root: HTMLElement): void {
     const w = buildWheelScreen({ lang, avatar: loadAvatar(localStorage), service: wheelService, config: wheelConfig, words: wordLock, wallet: economy, onBack: menu });
     show(w.root);
     dispose = w.dispose;
+  };
+
+  /** Free Coins: free claim every cooldown + ads; coins go through the central wallet. No real ad system is connected yet. */
+  const freeCoins = (): void => {
+    applyLang();
+    const f = buildFreeCoinsScreen({ lang, avatar: loadAvatar(localStorage), service: freeCoinsService, config: freeCoinsConfig, ads: NO_AD_PROVIDER, wallet: economy, onBack: menu });
+    show(f.root);
+    dispose = f.dispose;
   };
 
   /** Shop main page: display only, nothing can be bought yet. */

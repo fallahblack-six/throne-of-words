@@ -318,3 +318,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pf-body { position: absolute; pointer-events: none; }
 .pf-body { transform: translateX(-50%); width: auto; max-width: none; }
 .pf-cover { position: absolute; pointer-events: none; background-repeat: no-repeat; }
+
+/* Free Coins: live text on the approved art, and the painted buttons' disabled look */
+.fc-head { gap: .1cqw; font-family: Georgia, "Times New Roman", "Vazirmatn", serif; font-weight: 900; line-height: 1.18; text-wrap: nowrap; }
+.fc-head .fc-hl { color: #ffd93a; }
+.fc-timer { font-family: Georgia, "Times New Roman", "Vazirmatn", serif; font-variant-numeric: tabular-nums; letter-spacing: .08cqw; }
+.fc-ads { font-weight: 900; line-height: 1.25; }
+.fc-ads small { font-size: .82em; font-weight: 800; color: #ffe9a8; }
+.fc-btn { border-radius: 999px; }
+.fc-btn:disabled { cursor: default; background: rgba(18, 4, 44, .55); box-shadow: none; }
+.fc-btn:disabled:hover { background: rgba(18, 4, 44, .55); box-shadow: none; }
