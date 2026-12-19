@@ -23,8 +23,9 @@ function setup(over: Record<string, unknown> = {}) {
 }
 
 describe("Free Coins rules", () => {
-  it("config: 30 minutes, 2 ads, amounts editable and ad amount NOT set", () => {
+  it("config: 30 minutes, 2 ads, 50 free coins, ad amount NOT set", () => {
     const c = parseFreeCoinsConfig(cfgJson);
+    expect(c.claimCoins).toBe(50);
     expect(c.cooldownMs).toBe(30 * MIN);
     expect(c.maxAds).toBe(2);
     expect(c.adCoins).toBeNull();
@@ -35,7 +36,7 @@ describe("Free Coins rules", () => {
     expect(service.status().canClaim).toBe(true);
     const before = (await economy.getBalance("p1")).coins;
     expect((await service.claim()).ok).toBe(true);
-    expect((await economy.getBalance("p1")).coins).toBe(before + 1);
+    expect((await economy.getBalance("p1")).coins).toBe(before + 50);
     expect(service.status().remainingMs).toBe(30 * MIN);
     expect(await service.claim()).toEqual({ ok: false, reason: "not_ready" });
     clock.t += 30 * MIN - 1; expect(service.status().canClaim).toBe(false);
@@ -68,7 +69,7 @@ describe("Free Coins rules", () => {
     await service.claim();
     expect(await service.rewardAd()).toEqual({ ok: false, reason: "not_configured" });
     expect(service.status().adsLeft).toBe(2);
-    expect((await economy.getBalance("p1")).coins).toBe(1);
+    expect((await economy.getBalance("p1")).coins).toBe(50);
   });
   it("survives a reload: a new service on the same storage keeps time and ads", async () => {
     const { make, service, clock } = setup();
@@ -83,7 +84,7 @@ describe("Free Coins rules", () => {
     store.save({ lastClaimAt: null, adsUsed: 0 }); // the save was lost, the wallet kept the coin
     const res = await make().claim();
     expect(res.ok).toBe(true);
-    expect((await economy.getBalance("p1")).coins).toBe(1);
+    expect((await economy.getBalance("p1")).coins).toBe(50);
   });
   it("a clock set backwards cannot lengthen the wait", async () => {
     const { service, clock } = setup();

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "status": "PROVISIONAL - editable here only",
-    "claimCoins": "Coins per free claim. 1 is only the number printed on the approved reference image; the owner must confirm or change it. Set null to disable claiming.",
+    "status": "editable here only",
+    "claimCoins": "Coins per free claim: 50, confirmed by the owner. Set null to disable claiming.",
     "adCoins": "Coins per watched ad. NOT SET: no number was agreed. Ads pay nothing until the owner sets it AND a real ad provider is connected."
   },
   "cooldownMinutes": 30,
   "maxAdsPerCycle": 2,
-  "claimCoins": 1,
+  "claimCoins": 50,
   "adCoins": null
 }
