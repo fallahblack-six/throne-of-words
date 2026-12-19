@@ -7,6 +7,10 @@ import { parseFreeCoinsConfig, FreeCoinsService, NO_AD_PROVIDER } from "../share
 import freeCoinsJson from "../../data/config/free-coins.json";
 import { localFreeCoinsStore } from "./app/freecoins-store";
 import { buildFreeCoinsScreen } from "./ui/free-coins-screen";
+import { parseDailyRewardsConfig, DailyRewardsService } from "../shared/dailyrewards";
+import dailyRewardsJson from "../../data/config/daily-rewards.json";
+import { localDailyRewardsStore } from "./app/dailyrewards-store";
+import { buildDailyRewardsScreen } from "./ui/daily-rewards-screen";
 import { localWheelStore, localWordStore, secureRandom } from "./app/wheel-store";
 import { buildWheelScreen } from "./ui/wheel-screen";
 import { systemClock } from "../shared/engine/types";
@@ -44,6 +48,8 @@ export function startApp(root: HTMLElement): void {
   const wheelService = new WheelService(wheelConfig, localWheelStore(localStorage), economy, wordLock, HUMAN_ID, systemClock, secureRandom);
   const freeCoinsConfig = parseFreeCoinsConfig(freeCoinsJson);
   const freeCoinsService = new FreeCoinsService(freeCoinsConfig, localFreeCoinsStore(localStorage), economy, HUMAN_ID, systemClock);
+  const dailyRewardsConfig = parseDailyRewardsConfig(dailyRewardsJson);
+  const dailyRewardsService = new DailyRewardsService(dailyRewardsConfig, localDailyRewardsStore(localStorage), economy, HUMAN_ID, systemClock);
   void wheelService.settle(); // a spin interrupted by a reload is paid now
   let lang = readLang();
   let settings = loadSettings(localStorage);
@@ -60,7 +66,7 @@ export function startApp(root: HTMLElement): void {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
@@ -90,6 +96,14 @@ export function startApp(root: HTMLElement): void {
     const f = buildFreeCoinsScreen({ lang, avatar: loadAvatar(localStorage), service: freeCoinsService, config: freeCoinsConfig, ads: NO_AD_PROVIDER, wallet: economy, onBack: menu });
     show(f.root);
     dispose = f.dispose;
+  };
+
+  /** Daily Rewards: Day 1 to Day 7, one claim per calendar day; coins and diamonds go through the central wallet. */
+  const dailyRewards = (): void => {
+    applyLang();
+    const d = buildDailyRewardsScreen({ lang, avatar: loadAvatar(localStorage), service: dailyRewardsService, config: dailyRewardsConfig, wallet: economy, onBack: menu });
+    show(d.root);
+    dispose = d.dispose;
   };
 
   /** Shop main page: display only, nothing can be bought yet. */

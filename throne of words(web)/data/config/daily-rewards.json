@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "status": "editable here only",
+    "note": "Final owner-approved table (Dec 2026). Seven days, one reward per day; day 7 pays coins AND diamonds. Do not change without the owner."
+  },
+  "days": [
+    { "coins": 50, "diamonds": 0 },
+    { "coins": 0, "diamonds": 1 },
+    { "coins": 75, "diamonds": 0 },
+    { "coins": 0, "diamonds": 1 },
+    { "coins": 100, "diamonds": 0 },
+    { "coins": 0, "diamonds": 2 },
+    { "coins": 150, "diamonds": 3 }
+  ]
+}

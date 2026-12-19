@@ -328,3 +328,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fc-btn { border-radius: 999px; }
 .fc-btn:disabled { cursor: default; background: rgba(18, 4, 44, .55); box-shadow: none; }
 .fc-btn:disabled:hover { background: rgba(18, 4, 44, .55); box-shadow: none; }
+
+/* Daily Rewards: seven live cards on the approved art */
+.dr-card { position: absolute; display: block; border-radius: 1.5cqw; color: #fff; }
+.dr-card.today { background: linear-gradient(rgba(255, 150, 40, .12), rgba(255, 120, 20, .34)); box-shadow: 0 0 1.5cqw .25cqw rgba(255, 176, 48, .95), inset 0 0 1.2cqw rgba(255, 190, 70, .75); outline: .16cqw solid #ffd24a; outline-offset: -.1cqw; }
+.dr-card.claimed::before { content: ""; position: absolute; left: 4%; right: 4%; bottom: 2%; height: 34%; border-radius: 0 0 1.3cqw 1.3cqw; background: radial-gradient(ellipse at 50% 85%, rgba(48, 214, 64, .6), rgba(48, 214, 64, 0) 70%); pointer-events: none; }
+.dr-card > * { position: absolute; left: 0; right: 0; }
+.dr-day { top: 2.6%; height: 10.5%; display: grid; place-items: center; font-family: Georgia, "Times New Roman", "Vazirmatn", serif; font-weight: 900; font-size: 2.05cqw; }
+.dr-prize { top: 19%; height: 42%; display: flex; align-items: flex-start; justify-content: center; gap: 2%; padding: 0 3%; }
+.dr-item { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.dr-pic { width: 100%; aspect-ratio: 1.25 / 1; display: grid; place-items: center; }
+.dr-pic img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; user-select: none; }
+.dr-prize.n2 .dr-item { flex-basis: 50%; }
+.dr-amount { margin-top: .5cqw; font-family: Georgia, "Times New Roman", "Vazirmatn", serif; font-weight: 900; font-size: 2.9cqw; line-height: 1; color: #fff; text-shadow: 0 .12cqw .3cqw #000, 0 0 .5cqw rgba(0, 0, 0, .8); font-variant-numeric: tabular-nums; }
+.dr-prize.n2 .dr-amount { font-size: 2.2cqw; }
+.dr-status { bottom: 4%; height: 25%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .4cqw; }
+.dr-status img { height: 46%; width: auto; max-width: 52%; object-fit: contain; pointer-events: none; }
+.dr-status span { font-family: Georgia, "Times New Roman", "Vazirmatn", serif; font-weight: 900; font-size: 1.9cqw; line-height: 1.1; text-shadow: 0 .12cqw .3cqw #000; }
+.dr-claim { left: 5%; right: 5%; bottom: 4%; height: 15%; border: .18cqw solid #ffe27a; border-radius: 1.1cqw; cursor: pointer; font-family: Georgia, "Times New Roman", "Vazirmatn", serif; font-weight: 900; font-size: 2.3cqw; color: #fff; text-shadow: 0 .12cqw .3cqw #0b3a0b; background: linear-gradient(#5fe03a, #1fa31c 70%, #168a16); box-shadow: 0 0 1.2cqw rgba(255, 214, 90, .9), inset 0 .15cqw .2cqw rgba(255, 255, 255, .55); }
+.dr-claim:hover:not(:disabled) { filter: brightness(1.1); }
+.dr-claim:disabled { cursor: default; filter: grayscale(.4) brightness(.8); }
+.dr-claim:focus-visible { outline: .2cqw solid #fff; outline-offset: .2cqw; }
+.dr-note { font-weight: 800; text-wrap: nowrap; }
