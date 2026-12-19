@@ -1,4 +1,4 @@
-import { avatarUrl, profileFace } from "./avatar-art";
+import { profileFace, standIn, type Cover } from "./avatar-art";
 import type { AvatarId } from "../../shared/player/avatar";
 import type { OfflineMatchState } from "../../shared/offline";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -28,15 +28,23 @@ const box = (x0: number, y0: number, x1: number, y1: number): string =>
   `left:${(x0 / RES_W) * 100}%;top:${(y0 / RES_H) * 100}%;width:${((x1 - x0) / RES_W) * 100}%;height:${((y1 - y0) / RES_H) * 100}%`;
 
 /**
- * Layers, back to front: background, approved game robot, the player's avatar pose, the frame art, portraits, live text.
- * A draw has no art of its own yet: it uses the text-free purple frame and the winning pose.
+ * One piece of art per outcome and language: scene, robot and result frame together. English keeps the words that are painted in
+ * (title, names, labels); Persian and draws get the text-free version and the words are written here. Scores are always live.
+ * A draw has no art of its own yet: it uses the text-free winning frame.
  */
-export function resultLayers(outcome: Outcome, avatar: AvatarId, lang: LanguageCode): string[] {
-  const pose = outcome === "lose" ? "lose" : "win";
-  const frame = outcome === "draw" ? "ui-win-fa" : `ui-${outcome}-${lang === "fa" ? "fa" : "en"}`;
-  // the player is drawn from the chosen avatar's own pictures (the avatar argument is kept for the callers)
-  return ["bg", "bot", frame];
+export function resultLayers(outcome: Outcome, _avatar: AvatarId, lang: LanguageCode): string[] {
+  const kind = outcome === "lose" ? "lose" : "win";
+  return [`scene-${kind}-${lang === "fa" || outcome === "draw" ? "fa" : "en"}`];
 }
+
+/** Where the avatar stands in the result art (835 x 941): behind the title banner and the score board. */
+const RES_STAND = { cx: 268, bottom: 870, height: 835 } as const;
+const RES_COVERS: readonly Cover[] = [
+  [{ x0: 312, y0: 336, x1: 536, y1: 470 }, 26], // crown
+  [{ x0: 170, y0: 446, x1: 720, y1: 620 }, 34], // title banner
+  [{ x0: 56, y0: 462, x1: 190, y1: 620 }, 40], [{ x0: 700, y0: 462, x1: 806, y1: 620 }, 40], // banner wings
+  [{ x0: 46, y0: 576, x1: 806, y1: 941 }, 40], // score board and buttons
+];
 
 export function buildResultScreen(o: ResultScreenOptions): HTMLElement {
   const t = makeT(o.lang);
@@ -51,30 +59,29 @@ export function buildResultScreen(o: ResultScreenOptions): HTMLElement {
   const score = (id: string): string => String(o.state.scores[id] ?? 0);
   const title = t(outcome === "win" ? "youWin" : outcome === "lose" ? "youLost" : "drawTitle");
 
+  const scene = resultLayers(outcome, o.avatar, o.lang)[0]!;
   const card = el("div", { class: "rs-card", role: "dialog", "aria-label": title, "data-outcome": outcome },
-    ...resultLayers(outcome, o.avatar, o.lang).flatMap((n, i) => (i === 1
-      ? [img(n), el("img", { class: "rs-img", "data-fullbody": "", src: avatarUrl(o.avatar), alt: "", style: `${box(66, 53, 483, 600)};object-fit:contain;object-position:center top` })]
-      : [img(n)])),
-    profileFace(o.avatar, { x0: 90, y0: 649, x1: 202, y1: 761 }),
-    img("portrait-bot", box(630, 649, 742, 761)),
+    img(scene),
+    ...standIn(o.avatar, url(scene), RES_STAND, RES_COVERS, { w: RES_W, h: RES_H }),
+    profileFace(o.avatar, { x0: 86, y0: 598, x1: 222, y1: 734 }, { w: RES_W, h: RES_H }),
     el("h2", { class: "sr-only" }, title),
-    text("rs-score rs-you", box(245, 692, 405, 754), score(o.state.humanId)),
-    text("rs-score rs-bot", box(445, 692, 605, 754), score(o.state.botId)),
+    text("rs-score rs-you", box(249, 650, 409, 712), score(o.state.humanId)),
+    text("rs-score rs-bot", box(449, 650, 609, 712), score(o.state.botId)),
     ...(written ? [
-      text(`rs-title ${outcome === "lose" ? "lost" : "won"}`, box(205, 505, 630, 595), title),
-      text("rs-name", box(245, 646, 405, 692), t("you")),
-      text("rs-name", box(445, 646, 605, 692), t("bot")),
-      ...(outcome === "lose" ? [text("rs-luck", box(230, 772, 606, 810), t("betterLuck"))] : []),
-      text("rs-label", box(175, 838, 385, 900), t("playAgain")),
-      text("rs-label", box(535, 838, 750, 900), t("mainMenu")),
+      text(`rs-title ${outcome === "lose" ? "lost" : "won"}`, box(209, 463, 634, 553), title),
+      text("rs-name", box(249, 604, 409, 650), t("you")),
+      text("rs-name", box(449, 604, 609, 650), t("bot")),
+      ...(outcome === "lose" ? [text("rs-luck", box(234, 730, 610, 768), t("betterLuck"))] : []),
+      text("rs-label", box(179, 796, 389, 858), t("playAgain")),
+      text("rs-label", box(539, 796, 754, 858), t("mainMenu")),
     ] : []),
-    el("button", { class: "hot", "data-action": "again", style: box(60, 820, 410, 916), "aria-label": `${t("playAgain")} (${t("entryFee")}: ${o.entryFee})`, title: `${t("entryFee")}: ${o.entryFee}`, onclick: o.onAgain }),
-    el("button", { class: "hot", "data-action": "menu", style: box(434, 820, 786, 916), "aria-label": t("mainMenu"), onclick: o.onMenu }));
+    el("button", { class: "hot", "data-action": "again", style: box(65, 776, 415, 872), "aria-label": `${t("playAgain")} (${t("entryFee")}: ${o.entryFee})`, title: `${t("entryFee")}: ${o.entryFee}`, onclick: o.onAgain }),
+    el("button", { class: "hot", "data-action": "menu", style: box(442, 776, 794, 872), "aria-label": t("mainMenu"), onclick: o.onMenu }));
   return el("div", { class: "rs" }, card);
 }
 
 /** Fetches the art while the match runs, so the result appears at once. */
 export function preloadResultArt(avatar: AvatarId, lang: LanguageCode): void {
   for (const outcome of ["win", "lose"] as const)
-    for (const n of [...resultLayers(outcome, avatar, lang), "portrait-bot"]) new Image().src = url(n);
+    for (const n of resultLayers(outcome, avatar, lang)) new Image().src = url(n);
 }

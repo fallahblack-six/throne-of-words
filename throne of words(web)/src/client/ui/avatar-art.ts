@@ -18,8 +18,9 @@ export const FACE = {
 const css = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
 
 /** The player's chosen avatar as the round profile picture. */
-export const profileFace = (id: AvatarId, r: Rect): HTMLElement =>
-  el("img", { class: "pf-face", "data-profile": "", src: avatarUrl(id, true), alt: "", style: css(r) });
+export const profileFace = (id: AvatarId, r: Rect, grid?: { readonly w: number; readonly h: number }): HTMLElement =>
+  el("img", { class: "pf-face", "data-profile": "", src: avatarUrl(id, true), alt: "",
+    style: grid ? `left:${(r.x0 / grid.w) * 100}%;top:${(r.y0 / grid.h) * 100}%;width:${((r.x1 - r.x0) / grid.w) * 100}%;height:${((r.y1 - r.y0) / grid.h) * 100}%` : css(r) });
 
 /** Where the avatar stands on a screen: horizontal centre, floor line and height, in the 1672 x 941 grid. Every avatar gets the same height. */
 export interface Stand { readonly cx: number; readonly bottom: number; readonly height: number }
@@ -39,7 +40,9 @@ const REF_W = 1672, REF_H = 941;
 const pct = (v: number, of: number): string => `${(v / of) * 100}%`;
 
 /** The player's chosen avatar, full body, behind the painted buttons given in `covers`. Add these nodes first so live text stays on top. */
-export function standIn(id: AvatarId, art: string, s: Stand, covers: readonly Cover[] = []): HTMLElement[] {
+export function standIn(id: AvatarId, art: string, s: Stand, covers: readonly Cover[] = [], grid: { readonly w: number; readonly h: number } = { w: REF_W, h: REF_H }): HTMLElement[] {
+  const REF_W = grid.w, REF_H = grid.h; // eslint-disable-line @typescript-eslint/no-shadow
+  const pos = (r: Rect): Record<string, string> => ({ left: pct(r.x0, REF_W), top: pct(r.y0, REF_H), width: pct(r.x1 - r.x0, REF_W), height: pct(r.y1 - r.y0, REF_H) });
   const body = el("img", { class: "pf-body", "data-fullbody": "", src: avatarUrl(id), alt: "",
     style: `left:${pct(s.cx, REF_W)};top:${pct(s.bottom - s.height, REF_H)};height:${pct(s.height, REF_H)}` });
   const redraw = covers.map(([r, rad]) => {

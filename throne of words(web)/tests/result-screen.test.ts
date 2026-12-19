@@ -26,10 +26,7 @@ describe("Offline result screen", () => {
     expect(toAvatarId(null)).toBe("king");
   });
   it("every avatar, outcome and language has its art", () => {
-    for (const a of ["king"] as const) for (const o of ["win", "lose", "draw"] as const) for (const l of ["fa", "en"] as const) {
-      for (const n of resultLayers(o, a, l)) expect(asset(n), n).toBe(true);
-      expect(asset(`portrait-${a}-${o === "lose" ? "lose" : "win"}`)).toBe(true);
-    }
-    expect(asset("portrait-bot")).toBe(true);
+    for (const o of ["win", "lose", "draw"] as const) for (const l of ["fa", "en"] as const)
+      for (const n of resultLayers(o, "king", l)) expect(asset(n), n).toBe(true);
   });
 });
