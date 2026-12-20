@@ -27,14 +27,12 @@ export const PLAY_LETTER_EMBLEM_FA: Rect = { x0: 827, y0: 295, x1: 1167, y1: 662
 export const PLAY_INFO: Rect = { x0: 440, y0: 656, x1: 1320, y1: 712 };
 export const PLAY_REVEAL: Rect = { x0: 456, y0: 270, x1: 1216, y1: 580 };
 /** How long the bot's word stays up (including the fade) before the next card appears. */
-/** Coins and diamonds from the ONE wallet, under the player's plaque. */
-export const PLAY_WALLET: Rect = { x0: 150, y0: 138, x1: 470, y1: 176 };
 export const BOT_REVEAL_MS = 3500;
 export const BOT_FADE_MS = 500;
 export const PLAY_INPUT: Rect = { x0: 530, y0: 722, x1: 1008, y1: 790 };
 export const PLAY_SUBMIT: Rect = { x0: 1040, y0: 712, x1: 1292, y1: 802 };
-export const PLAY_SETTINGS: Rect = { x0: 640, y0: 842, x1: 826, y1: 884 };
-export const PLAY_LEAVE: Rect = { x0: 846, y0: 842, x1: 1032, y1: 884 };
+/** The only button under the word bar, centred. */
+export const PLAY_LEAVE: Rect = { x0: 743, y0: 842, x1: 929, y1: 884 };
 
 const at = (r: Rect): string => Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";");
 /** Emblem: no box, the image sits on the background. No emblem (e.g. Persian letters): the old plaque + text. */
@@ -72,8 +70,6 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
   const humanId = session.state.humanId;
   const botId = session.state.botId;
 
-  const wallet = el("div", { class: "pl-wallet", style: at(PLAY_WALLET), dir: rtl ? "rtl" : "ltr" });
-  const unsubscribe = o.wallet.subscribe((b) => wallet.textContent = `🪙 ${b.coins}  💎 ${b.diamonds}`);
   const timer = el("div", { class: "pl pl-timer", style: at(PLAY_TIMER), "aria-live": "off" });
   const round = el("div", { class: "pl pl-round", style: at(PLAY_ROUND), dir: rtl ? "rtl" : "ltr" });
   const scoreMe = el("div", { class: "pl pl-score", style: at(PLAY_SCORE_ME) });
@@ -109,9 +105,8 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
     el("button", { class: cls, style: at(r), "aria-label": label, title: label, onclick }, cls.includes("pill") ? label : "");
 
   const stage = el("div", { class: "stage play-stage", role: "region", "aria-label": t("vsScreen"), dir: "ltr" },
-    wallet, timer, round, scoreMe, scoreBot, ...artText(o.lang, "play"), category, letter, reveal, info, input,
+    timer, round, scoreMe, scoreBot, ...artText(o.lang, "play"), category, letter, reveal, info, input,
     btn("hot hot-submit", PLAY_SUBMIT, t("submit"), submit),
-    btn("pill-how pl-pill", PLAY_SETTINGS, t("settings"), o.onSettings),
     btn("pill-how pl-pill", PLAY_LEAVE, t("leave"), () => confirm.classList.remove("hidden")),
     confirm);
   stage.prepend(...standIn(o.avatar, artUrl("play", o.lang), STAND.play, [[{ x0: 392, y0: 684, x1: 1170, y1: 838 }, 50]]), profileFace(o.avatar, FACE.play));
@@ -184,5 +179,5 @@ export function buildMatchScreen(o: MatchScreenOptions): { root: HTMLElement; di
   const tick = window.setInterval(render, 100);
   render();
   queueMicrotask(() => input.focus());
-  return { root, askLeave: () => confirm.classList.remove("hidden"), dispose: () => { window.clearInterval(tick); unsubscribe(); } };
+  return { root, askLeave: () => confirm.classList.remove("hidden"), dispose: () => { window.clearInterval(tick); } };
 }

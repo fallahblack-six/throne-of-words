@@ -42,7 +42,7 @@ star = np.zeros((H, W), np.uint8)
 for x0, y0, x1, y1 in ((326, 143, 490, 192), (1196, 143, 1360, 192)):
     sub = img[y0:y1, x0:x1].astype(int); b, g, r = sub[..., 0], sub[..., 1], sub[..., 2]
     goldstar = (r > 170) & (g > 100) & (b < 130) & (r > b * 1.7)
-    darkstar = (r + g + b) < 330
+    darkstar = ((r + g + b) < 330) & ~((b > r + 50) & (b > 100))
     m = (goldstar | darkstar).astype(np.uint8)
     m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     star[y0:y1, x0:x1] = m * 255
@@ -51,22 +51,26 @@ star = cv2.dilate(star, np.ones((11, 11), np.uint8))
 mirror = img.copy()
 for x0, y0, x1, y1 in ((326, 143, 490, 192), (1196, 143, 1360, 192)):
     h = y1 - y0
-    mirror[y0:y1, x0:x1] = cv2.GaussianBlur(img[y1:y1 + h, x0:x1][::-1], (0, 0), 9)
+    row = img[y1 + 2:y1 + 8, x0 - 20:x1 + 20].astype(np.float32).mean(0, keepdims=True)   # the sky right below, smoothed sideways
+    row = cv2.GaussianBlur(row, (0, 0), sigmaX=10, sigmaY=0.1)[:, 20:-20]
+    mirror[y0:y1, x0:x1] = np.repeat(row, h, axis=0).astype(np.uint8)
 img = apply(img, star, mirror, 1.5, 0)
 
-# 2) lion, "A" and both pedestals
+# 2) lion, "A" and both pedestals: the wall, stairs and terrace behind them come from the clean castle picture
+#    (assets/reference/castle-background.png), placed so its great door and stairs sit where the hall's door is.
 c = np.zeros((H, W), np.uint8)
 ell = lambda ct, a: cv2.ellipse(c, ct, a, 0, 0, 360, 255, -1)
-ell((690, 460), (172, 182)); ell((692, 598), (172, 52)); ell((996, 598), (156, 52))
+ell((690, 460), (172, 182)); ell((692, 598), (172, 52)); ell((996, 598), (156, 52)); ell((1000, 470), (170, 190))
 cv2.fillPoly(c, [np.array([(872, 562), (1000, 332), (1124, 562)])], 255)
 c = cv2.dilate(c, np.ones((19, 19), np.uint8))
-filled = wash(img, c, 10).astype(np.float32)
-yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-glow = np.zeros((H, W), np.float32)
-for cx, cy, rx, ry, k in ((692, 500, 230, 230, .30), (996, 500, 210, 230, .30)):
-    glow += k * np.clip(1 - np.sqrt(((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2), 0, 1) ** 1.6
-filled += (255 - filled) * glow[..., None] * (np.array([235, 215, 255], np.float32) / 255) * 0.6
-img = apply(img, c, filled)
+bg = cv2.cvtColor(np.array(Image.open("assets/reference/castle-background.png").convert("RGB").resize((W, H), Image.LANCZOS)), cv2.COLOR_RGB2BGR)
+sc = 0.84
+M = np.float32([[sc, 0, 836 - sc * 836], [0, sc, 335 - sc * 425]])
+warp = cv2.warpAffine(bg, M, (W, H), flags=cv2.INTER_AREA)
+ring = (cv2.dilate(c, np.ones((41, 41), np.uint8)) - c) > 0
+gain = (img[ring].reshape(-1, 3).mean(0) + 1) / (warp[ring].reshape(-1, 3).mean(0) + 1)
+filled = np.clip(warp.astype(np.float32) * gain, 0, 255)
+img = apply(img, c, filled, 7, 0)
 
 # 3) the baked king: his silhouette only (banner, pillar and the gold disc under him stay)
 king = np.zeros((H, W), np.uint8)
