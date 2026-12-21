@@ -46,7 +46,7 @@
     "color": "white"
    },
    {
-    "key": "achievements",
+    "key": "leaderboard",
     "rect": [
      16,
      520,
@@ -101,7 +101,7 @@
     "color": "white"
    },
    {
-    "key": "dailyChallenge",
+    "key": "achievements",
     "rect": [
      1528,
      590,
