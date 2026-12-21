@@ -18,6 +18,7 @@ const clean = (b: WalletBalance): WalletBalance =>
  */
 export class LocalEconomyService implements EconomyService {
   private readonly listeners = new Set<(b: WalletBalance) => void>();
+  private readonly appliedListeners = new Set<(tx: Transaction) => void>();
   private memory: Saved | null = null; // used only when storage refuses to save
 
   constructor(private readonly storage: Store, private readonly startingCoins: Coins) {}
@@ -52,7 +53,14 @@ export class LocalEconomyService implements EconomyService {
     const next: Saved = { balance: res.balance, ids: [...s.ids, tx.id], history: [...s.history, tx].slice(-HISTORY) };
     try { this.storage.setItem(WALLET_KEY, JSON.stringify(next)); } catch { this.memory = next; }
     this.refresh();
+    for (const l of this.appliedListeners) { try { l(tx); } catch { /* a listener must never break the wallet */ } }
     return res;
+  }
+
+  /** Calls `listener` for every transaction that was really applied (never for duplicates or refused ones). */
+  onApplied(listener: (tx: Transaction) => void): () => void {
+    this.appliedListeners.add(listener);
+    return () => void this.appliedListeners.delete(listener);
   }
 
   /** Calls `listener` now and after every change; returns the unsubscribe function. */

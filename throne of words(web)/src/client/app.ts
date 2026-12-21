@@ -11,6 +11,8 @@ import { parseDailyRewardsConfig, DailyRewardsService } from "../shared/dailyrew
 import dailyRewardsJson from "../../data/config/daily-rewards.json";
 import { localDailyRewardsStore } from "./app/dailyrewards-store";
 import { buildDailyRewardsScreen } from "./ui/daily-rewards-screen";
+import { createAchievements } from "./app/achievements-setup";
+import { buildAchievementsScreen } from "./ui/achievements-screen";
 import { localWheelStore, localWordStore, secureRandom } from "./app/wheel-store";
 import { buildWheelScreen } from "./ui/wheel-screen";
 import { systemClock } from "../shared/engine/types";
@@ -50,6 +52,7 @@ export function startApp(root: HTMLElement): void {
   const freeCoinsService = new FreeCoinsService(freeCoinsConfig, localFreeCoinsStore(localStorage), economy, HUMAN_ID, systemClock);
   const dailyRewardsConfig = parseDailyRewardsConfig(dailyRewardsJson);
   const dailyRewardsService = new DailyRewardsService(dailyRewardsConfig, localDailyRewardsStore(localStorage), economy, HUMAN_ID, systemClock);
+  const achievementsService = createAchievements(economy, HUMAN_ID, systemClock);
   void wheelService.settle(); // a spin interrupted by a reload is paid now
   let lang = readLang();
   let settings = loadSettings(localStorage);
@@ -66,7 +69,7 @@ export function startApp(root: HTMLElement): void {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
@@ -104,6 +107,14 @@ export function startApp(root: HTMLElement): void {
     const d = buildDailyRewardsScreen({ lang, avatar: loadAvatar(localStorage), service: dailyRewardsService, config: dailyRewardsConfig, wallet: economy, onBack: menu });
     show(d.root);
     dispose = d.dispose;
+  };
+
+  /** Achievements: progress follows real game events; each reward is received by the player through the central wallet. */
+  const achievements = (): void => {
+    applyLang();
+    const v = buildAchievementsScreen({ lang, service: achievementsService, wallet: economy, onBack: menu });
+    show(v.root);
+    dispose = v.dispose;
   };
 
   /** Shop main page: display only, nothing can be bought yet. */
@@ -164,6 +175,7 @@ export function startApp(root: HTMLElement): void {
         el("button", { class: "gbtn", onclick: menu }, t("back")))));
       return;
     }
+    res.session.observe((before, after) => achievementsService.onMatchStep(before, after)); // words, matches and wins are counted as they happen
     const screen = buildMatchScreen({ session: res.session, vocabulary: res.vocabulary, config, lang, avatar: loadAvatar(localStorage), wallet: economy, now: () => systemClock.now(), onAgain: () => void play(), onMenu: menu,
       onSettings: () => {
         const node: HTMLElement = buildSettingsScreen(settingsOptions(undefined, true, () => node.remove(), () => { node.remove(); screen.askLeave(); }));

@@ -24,6 +24,11 @@ export class OfflineMatchSession {
     this.replan();
   }
 
+  private readonly observers: Array<(before: OfflineMatchState, after: OfflineMatchState) => void> = [];
+
+  /** Calls `listener` after every action that was accepted (human, bot or time-out), with the state before and after. */
+  observe(listener: (before: OfflineMatchState, after: OfflineMatchState) => void): void { this.observers.push(listener); }
+
   /** Pause after a bot answer before the next card starts, so the host can show the word. Card time is unaffected. */
   botRevealMs = 0;
 
@@ -60,6 +65,7 @@ export class OfflineMatchSession {
 
   private apply(playerId: string, action: OfflineAction, atMs: number): ActionResult<OfflineMatchState> {
     const before = this.current.round;
+    const prev = this.current;
     const result = this.engine.applyAction(this.current, playerId, action, at(atMs));
     if (result.ok) {
       this.current = result.state;
@@ -70,6 +76,7 @@ export class OfflineMatchSession {
         }
         this.replan();
       }
+      for (const l of this.observers) { try { l(prev, this.current); } catch { /* a listener must never break the match */ } }
     }
     return result;
   }

@@ -1,0 +1,22 @@
+{
+  "meta": { "note": "Owner-approved achievements. Targets and rewards are editable here; metric names are fixed by src/shared/achievements/config.ts." },
+  "excludeReasonPrefixes": [],
+  "achievements": [
+    { "id": "wordWarrior", "metric": "wins", "tiers": [
+      { "target": 10, "coins": 500 }, { "target": 50, "coins": 1500 }, { "target": 100, "coins": 3000 }, { "target": 500, "coins": 10000 } ] },
+    { "id": "wordMaster", "metric": "validWords", "tiers": [
+      { "target": 100, "diamonds": 1 }, { "target": 500, "diamonds": 2 }, { "target": 1000, "diamonds": 5 }, { "target": 5000, "diamonds": 10 } ] },
+    { "id": "rich", "metric": "coinsEarned", "tiers": [
+      { "target": 1000, "coins": 500 }, { "target": 5000, "coins": 1500 }, { "target": 20000, "coins": 5000 }, { "target": 100000, "coins": 15000 } ] },
+    { "id": "loyalPlayer", "metric": "loginDays", "tiers": [
+      { "target": 3, "coins": 500 }, { "target": 7, "coins": 1500 }, { "target": 30, "coins": 3000 }, { "target": 100, "coins": 5000 } ] },
+    { "id": "tournamentChampion", "metric": "cupsEarned", "tiers": [
+      { "target": 5, "diamonds": 1 }, { "target": 20, "diamonds": 3 }, { "target": 50, "diamonds": 5 }, { "target": 100, "diamonds": 10 } ] },
+    { "id": "diamondHunter", "metric": "diamondsEarned", "tiers": [
+      { "target": 10, "coins": 500 }, { "target": 50, "coins": 1500 }, { "target": 100, "coins": 3000 }, { "target": 500, "coins": 10000 } ] },
+    { "id": "competitor", "metric": "matchesPlayed", "tiers": [
+      { "target": 10, "coins": 500 }, { "target": 50, "coins": 1500 }, { "target": 100, "coins": 3000 }, { "target": 500, "coins": 10000 } ] },
+    { "id": "categoryExpert", "metric": "categories", "tiers": [
+      { "target": 3, "diamonds": 1 }, { "target": 5, "diamonds": 2 }, { "target": 8, "diamonds": 5 }, { "target": 10, "diamonds": 10 } ] }
+  ]
+}
