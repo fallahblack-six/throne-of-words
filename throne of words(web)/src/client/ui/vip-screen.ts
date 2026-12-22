@@ -84,7 +84,7 @@ export function buildVipScreen(o: VipOptions): { root: HTMLElement; dispose: () 
     return { ...w, count, button, nodes: [text("vip-row", r(1286, w.y + 2, 1480, w.y + 32), t(w.key)), count, button] };
   });
 
-  const status = el("div", { class: "pl vip-status hidden", dir, style: at(r(1230, 90, 1630, 126)), "aria-live": "polite" });
+  const status = el("div", { class: "pl vip-status", dir, style: at(r(1130, 88, 1660, 130)), "aria-live": "polite" });
   const refresh = (): void => {
     for (const w of rows) {
       const n = o.words.stock(w.kind);
@@ -92,11 +92,12 @@ export function buildVipScreen(o: VipOptions): { root: HTMLElement; dispose: () 
       w.button.disabled = n === 0;
     }
     const until = o.words.pausedUntil();
-    status.classList.toggle("hidden", !until);
-    if (until) {
+    if (!until) status.textContent = t("vipInactive");
+    else {
       const s = Math.ceil((until - Date.now()) / 1000);
       const two = (n: number): string => n.toLocaleString(locale, { minimumIntegerDigits: 2, useGrouping: false });
-      status.textContent = `${t("vipActive")} ${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
+      const names = o.words.activeKinds().map((k) => t(ROWS.find((w) => w.kind === k)!.key)).join(" + ");
+      status.textContent = `${names || t("vipActiveShort")} | ${two(Math.floor(s / 3600))}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
     }
   };
 

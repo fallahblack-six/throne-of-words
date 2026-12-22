@@ -55,7 +55,7 @@ export function startApp(root: HTMLElement): void {
   const dailyRewardsConfig = parseDailyRewardsConfig(dailyRewardsJson);
   const dailyRewardsService = new DailyRewardsService(dailyRewardsConfig, localDailyRewardsStore(localStorage), economy, HUMAN_ID, systemClock);
   const achievementsService = createAchievements(economy, HUMAN_ID, systemClock);
-  void wheelService.settle(); // a spin interrupted by a reload is paid now
+  void wheelService.settle(); wordLock.list(); // a spin interrupted by a reload is paid now
   let lang = readLang();
   let settings = loadSettings(localStorage);
   const audio = new GameAudio();

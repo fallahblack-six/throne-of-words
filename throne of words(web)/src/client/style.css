@@ -388,4 +388,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .vip-note { font-size: .88cqw; padding: 0 .3cqw 0 1.6cqw; }
 .vip-select { font: 800 1.3cqw Vazirmatn, Tahoma, sans-serif; color: #2a1000; cursor: pointer; }
 .vip-select:disabled { cursor: default; color: #6b5a3a; filter: grayscale(1); background: rgba(40, 20, 60, .45); box-shadow: none; }
-.vip-status { font: 800 1.3cqw Vazirmatn, Tahoma, sans-serif; color: #ffe38a; background: #2b0a5e; border: .15cqw solid #d9992e; border-radius: 999px; }
+.vip-status { font: 800 1.05cqw Vazirmatn, Tahoma, sans-serif; color: #ffe38a; background: #2b0a5e; border: .15cqw solid #d9992e; border-radius: 999px; }

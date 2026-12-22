@@ -1,6 +1,8 @@
 import type { WheelState, WheelStore } from "../../shared/wheel";
 import type { WordLockState, WordLockStore } from "../../shared/words/lock";
 
+import { HUMAN_ID } from "./offline-game";
+
 export const WHEEL_KEY = "tow.wheel.v2";
 export const WORDS_KEY = "tow.words.v1";
 type Store = Pick<Storage, "getItem" | "setItem">;
@@ -13,7 +15,11 @@ const jsonStore = <T>(storage: Store, key: string): { load(): T | null; save(s: 
   };
 };
 export const localWheelStore = (storage: Store): WheelStore => jsonStore<WheelState>(storage, WHEEL_KEY);
-export const localWordStore = (storage: Store): WordLockStore => jsonStore<WordLockState>(storage, WORDS_KEY);
+/** One record per player id. The record saved before ids were added belongs to the local player. */
+export const localWordStore = (storage: Store, playerId: string = HUMAN_ID): WordLockStore => {
+  const own = jsonStore<WordLockState>(storage, `${WORDS_KEY}:${playerId}`), old = jsonStore<WordLockState>(storage, WORDS_KEY);
+  return { load: () => own.load() ?? (playerId === HUMAN_ID ? old.load() : null), save: own.save };
+};
 
 /** Cryptographic uniform number in [0, 1). */
 export const secureRandom = (): number => {
