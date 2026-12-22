@@ -99,9 +99,9 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
   const showPrize = (s: PendingSpin): void => {
     void o.service.settle(); // coins and diamonds reach the wallet as soon as the wheel stops
     const [name] = look(s.prize);
-    const finish = (deleteWords: boolean, again = false): void => {
+    const finish = (again = false): void => {
       close();
-      void o.service.claim(s.id, deleteWords).then(() => {
+      void o.service.claim(s.id).then(() => {
         const next = o.service.next();
         const face: WheelFace = next === "paid" ? "paid" : "free";
         if (face !== shown) { rotation = 0; draw(face); }
@@ -111,10 +111,11 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
       });
     };
     const head = [el("h2", {}, t("youWon")), el("div", { class: "w8-prize" }, icon(name), el("strong", {}, prizeName(s.prize)))];
-    if (s.prize.kind === "clearAll") {
-      open(...head, el("p", {}, t("confirmClean")), el("div", { class: "row" }, btn("yesDelete", () => finish(true)), btn("noKeep", () => finish(false), "gbtn alt")));
-    } else if (s.prize.kind === "respin") open(...head, el("div", { class: "row" }, btn("spinNow", () => finish(false, true))));
-    else open(...head, el("div", { class: "row" }, btn("collect", () => finish(false))));
+    if (s.prize.kind === "respin") open(...head, el("div", { class: "row" }, btn("spinNow", () => finish(true))));
+    else {
+      const note = s.prize.kind === "pause" || s.prize.kind === "clearAll" ? [el("p", {}, t("vipStored"))] : [];
+      open(...head, ...note, el("div", { class: "row" }, btn("collect", () => finish())));
+    }
     refresh();
   };
 

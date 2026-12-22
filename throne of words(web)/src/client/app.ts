@@ -28,6 +28,8 @@ import type { AvatarPrices } from "../shared/player/avatar-shop";
 import { buildAvatarScreen } from "./ui/avatar-screen";
 import { LocalEconomyService, WALLET_KEY } from "./app/local-economy";
 import { loadVocabulary } from "./app/vocabulary-loader";
+import { NO_PAYMENT_PROVIDER } from "../shared/vip";
+import { buildVipScreen } from "./ui/vip-screen";
 import { el } from "./ui/dom";
 import { buildLoadingScreen } from "./ui/loading-screen";
 import { buildMatchScreen } from "./ui/match-screen";
@@ -69,13 +71,12 @@ export function startApp(root: HTMLElement): void {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onShop: shop, wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onShop: shop, onVip: vip, wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
     dispose = m.dispose;
   };
-
   /** Settings, built once per use; `over` mounts it on top of a running match instead of replacing the screen. */
   const settingsOptions = (view: SettingsView | undefined, lockLanguage: boolean, onClose: () => void, onHome: () => void) => ({
     lang, settings, view, lockLanguage, onClose, onHome,
@@ -84,7 +85,6 @@ export function startApp(root: HTMLElement): void {
     onLanguage: saveLang,
   });
   const openSettings = (view?: SettingsView): void => { applyLang(); show(buildSettingsScreen(settingsOptions(view, false, menu, menu))); };
-
   /** Wheel of Fortune: rewards go into the same wallet the Battle screen reads. */
   const wheel = (): void => {
     applyLang();
@@ -92,7 +92,6 @@ export function startApp(root: HTMLElement): void {
     show(w.root);
     dispose = w.dispose;
   };
-
   /** Free Coins: free claim every cooldown + ads; coins go through the central wallet. No real ad system is connected yet. */
   const freeCoins = (): void => {
     applyLang();
@@ -100,7 +99,6 @@ export function startApp(root: HTMLElement): void {
     show(f.root);
     dispose = f.dispose;
   };
-
   /** Daily Rewards: Day 1 to Day 7, one claim per calendar day; coins and diamonds go through the central wallet. */
   const dailyRewards = (): void => {
     applyLang();
@@ -117,6 +115,8 @@ export function startApp(root: HTMLElement): void {
     dispose = v.dispose;
   };
 
+  /** VIP: stored rewards work; direct buying waits for a real gateway. */
+  const vip = (): void => { applyLang(); const v = buildVipScreen({ lang, words: wordLock, payments: NO_PAYMENT_PROVIDER, wallet: economy, onBack: menu }); show(v.root); dispose = v.dispose; };
   /** Shop main page: display only, nothing can be bought yet. */
   const shop = (): void => {
     applyLang();

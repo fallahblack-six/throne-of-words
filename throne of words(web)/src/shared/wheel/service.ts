@@ -55,14 +55,14 @@ export class WheelService {
     return { ok: true, spin };
   }
 
-  /** Pays a decided prize right away. Only the full clean-up waits, for the player's answer. */
+  /** Pays a decided prize right away. */
   async settle(): Promise<void> {
     const p = this.state().pending;
-    if (p && p.prize.kind !== "clearAll") await this.claim(p.id);
+    if (p) await this.claim(p.id);
   }
 
-  /** Applies the pending prize once. `deleteWords` is the player's answer for the full clean-up. */
-  async claim(id: string, deleteWords = false): Promise<boolean> {
+  /** Applies the pending prize once. Clean-up prizes are only stored; the player activates them in VIP. */
+  async claim(id: string): Promise<boolean> {
     const s = this.state();
     if (this.busy || s.pending?.id !== id) return false;
     this.busy = true;
@@ -72,8 +72,8 @@ export class WheelService {
         const paid = await this.economy.apply({ id: `wheel:${id}`, playerId: this.playerId, coinsDelta: p.kind === "coins" ? p.amount : 0,
           diamondsDelta: p.kind === "diamonds" ? p.amount : 0, cupsDelta: 0, reason: "wheel_prize", at: this.clock.now() });
         if (!paid.ok && paid.reason !== "duplicate") return false;
-      } else if (p.kind === "pause") this.words.pause(p.hours);
-      else if (p.kind === "clearAll" && deleteWords) this.words.clearAll();
+      } else if (p.kind === "pause") this.words.grant(p.hours === 1 ? "h1" : "h24", `wheel:${id}`);
+      else if (p.kind === "clearAll") this.words.grant("all", `wheel:${id}`);
       this.store.save({ ...this.state(), pending: null, ...(p.kind === "respin" ? { bonus: s.pending.method ?? "free" } : {}) });
       return true;
     } finally { this.busy = false; }

@@ -18,11 +18,11 @@ const make = () => {
   return { st, eco, words, t, build, svc: build() };
 };
 /** Spins with method `m` landing on prize `id`, then claims it. */
-const play = async (x: ReturnType<typeof make>, m: SpinMethod, id = "c100", yes = false) => {
+const play = async (x: ReturnType<typeof make>, m: SpinMethod, id = "c100") => {
   const list = m === "paid" ? cfg.paid : cfg.free;
   x.t.u = (Math.max(0, list.findIndex((p) => p.id === id)) + 0.5) / 8;
   const res = x.svc.spin(m, true);
-  if (res.ok) await x.svc.claim(res.spin.id, yes);
+  if (res.ok) await x.svc.claim(res.spin.id);
   return res;
 };
 
@@ -91,23 +91,15 @@ describe("Spin Again", () => {
 });
 
 describe("Word clean-ups", () => {
-  it("stops saving words for one hour", async () => {
+  it("are stored, not activated, when won", async () => {
     const x = make();
+    x.words.saveWord("apple", "en");
     await play(x, "free", "clean1h");
-    expect(x.words.saveWord("apple", "en")).toBe(false);
-    x.t.now += H + 1;
-    expect(x.words.saveWord("apple", "en")).toBe(true);
-  });
-  it("stops saving for 24 hours, and a full clear needs a yes", async () => {
-    for (const yes of [false, true]) {
-      const x = make();
-      x.words.saveWord("apple", "en");
-      await play(x, "free"); await play(x, "free"); await play(x, "ad");
-      await play(x, "paid", "cleanAll", yes);
-      expect(x.words.list().length).toBe(yes ? 0 : 1);
-    }
-    const x = make();
-    await play(x, "free"); await play(x, "free"); await play(x, "ad"); await play(x, "paid", "clean24h");
-    expect(x.words.pausedUntil()).toBe(DAY + 24 * H);
+    expect([x.words.stock("h1"), x.words.pausedUntil(), x.words.list().length]).toEqual([1, 0, 1]);
+    await play(x, "free"); await play(x, "ad"); await play(x, "paid", "cleanAll");
+    expect([x.words.stock("all"), x.words.list().length]).toEqual([1, 1]);
+    const y = make();
+    await play(y, "free"); await play(y, "free"); await play(y, "ad"); await play(y, "paid", "clean24h");
+    expect(y.words.stock("h24")).toBe(1);
   });
 });
