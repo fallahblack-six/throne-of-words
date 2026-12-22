@@ -389,3 +389,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .vip-select { font: 800 1.3cqw Vazirmatn, Tahoma, sans-serif; color: #2a1000; cursor: pointer; }
 .vip-select:disabled { cursor: default; color: #6b5a3a; filter: grayscale(1); background: rgba(40, 20, 60, .45); box-shadow: none; }
 .vip-status { font: 800 1.05cqw Vazirmatn, Tahoma, sans-serif; color: #ffe38a; background: #2b0a5e; border: .15cqw solid #d9992e; border-radius: 999px; }
+
+/* Top players: live texts, tabs and rows on the approved art */
+.lb-text { position: absolute; margin: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1.2; font-family: "Vazirmatn", "Trebuchet MS", Tahoma, sans-serif; font-weight: 800; color: #fff; pointer-events: none; text-shadow: 0 .2cqw .4cqw #2b0a4d; }
+.lb-title { font-size: 4.2cqw; color: #ffcf3a; font-weight: 900; }
+.lb-sub, .lb-head { font-size: 1.8cqw; color: #ffe27a; }
+.lb-hint { font-size: 1.6cqw; }
+.lb-back { font-size: 2.4cqw; }
+.lb-tab { position: absolute; padding: 0; border: .18cqw solid #f0c24a; border-radius: 1.4cqw; font: 800 1.9cqw/1 "Vazirmatn", Tahoma, sans-serif; color: #fff; background: linear-gradient(#4d1590, #2a0760); }
+.lb-tab[aria-pressed="true"] { color: #2b1300; background: linear-gradient(#ffe45c, #f4a400); }
+.lb-body { position: absolute; display: flex; flex-direction: column; gap: .4cqw; overflow-y: auto; touch-action: pan-y; }
+.lb-row { display: flex; flex: none; direction: ltr; align-items: center; height: 3.2cqw; border: .12cqw solid #c98a2e; border-radius: .9cqw; background: #2c0866; color: #fff; font: 800 1.8cqw/1 "Vazirmatn", Tahoma, sans-serif; }
+.lb-rank { width: 22%; text-align: center; } .lb-name { flex: 1; text-align: center; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } .lb-cups { width: 20%; text-align: center; }
+.lb-top1 { background: linear-gradient(#f4a916, #b86d00); } .lb-top2 { background: linear-gradient(#8e9bb3, #56617a); } .lb-top3 { background: linear-gradient(#b8713a, #7a421c); }
+.lb-top1 .lb-rank::before { content: "🥇 "; } .lb-top2 .lb-rank::before { content: "🥈 "; } .lb-top3 .lb-rank::before { content: "🥉 "; }
+.lb-me { position: absolute; border-color: #ffe45c; background: #4a1590; }
+.lb-note { margin: auto; padding: 0 3cqw; text-align: center; color: #ffe9a8; font: 800 2cqw/1.8 "Vazirmatn", Tahoma, sans-serif; }

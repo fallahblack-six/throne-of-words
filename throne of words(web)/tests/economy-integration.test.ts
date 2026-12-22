@@ -89,6 +89,6 @@ describe("one wallet", () => {
     expect(having(/economy\.apply\(/)).toEqual(["shared/achievements/service.ts", "shared/dailyrewards/service.ts", "shared/economy/offline-entry.ts", "shared/economy/purchase.ts", "shared/freecoins/service.ts", "shared/player/avatar-shop.ts", "shared/wheel/service.ts"]);
   });
   it("opens Daily Rewards and Free Coins; missions and the other buttons are not active", () => {
-    expect(readFileSync(`${root}/client/ui/menu.ts`, "utf8")).toContain("{ language: a.onToggleLanguage, settings: () => a.onSettings(), wheel: a.onWheel, freeCoins: a.onFreeCoins, dailyRewards: a.onDailyRewards, achievements: a.onAchievements, shop: a.onShop, vip: a.onVip }");
+    expect(readFileSync(`${root}/client/ui/menu.ts`, "utf8")).toContain("{ language: a.onToggleLanguage, settings: () => a.onSettings(), wheel: a.onWheel, freeCoins: a.onFreeCoins, dailyRewards: a.onDailyRewards, achievements: a.onAchievements, leaderboard: a.onLeaderboard, shop: a.onShop, vip: a.onVip }");
   });
 });

@@ -13,6 +13,7 @@ import { localDailyRewardsStore } from "./app/dailyrewards-store";
 import { buildDailyRewardsScreen } from "./ui/daily-rewards-screen";
 import { createAchievements } from "./app/achievements-setup";
 import { buildAchievementsScreen } from "./ui/achievements-screen";
+import { createLeaderboard } from "./app/leaderboard-setup";
 import { localWheelStore, localWordStore, secureRandom } from "./app/wheel-store";
 import { buildWheelScreen } from "./ui/wheel-screen";
 import { systemClock } from "../shared/engine/types";
@@ -55,6 +56,7 @@ export function startApp(root: HTMLElement): void {
   const dailyRewardsConfig = parseDailyRewardsConfig(dailyRewardsJson);
   const dailyRewardsService = new DailyRewardsService(dailyRewardsConfig, localDailyRewardsStore(localStorage), economy, HUMAN_ID, systemClock);
   const achievementsService = createAchievements(economy, HUMAN_ID, systemClock);
+  const openTop = createLeaderboard(economy, HUMAN_ID);
   void wheelService.settle(); wordLock.list(); // a spin interrupted by a reload is paid now
   let lang = readLang();
   let settings = loadSettings(localStorage);
@@ -71,7 +73,7 @@ export function startApp(root: HTMLElement): void {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onShop: shop, onVip: vip, wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onShop: shop, onVip: vip, wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
@@ -115,15 +117,12 @@ export function startApp(root: HTMLElement): void {
     dispose = v.dispose;
   };
 
+  const leaderboard = (): void => { applyLang(); const v = openTop(lang, menu); show(v.root); dispose = v.dispose; };
+
   /** VIP: stored rewards work; direct buying waits for a real gateway. */
   const vip = (): void => { applyLang(); const v = buildVipScreen({ lang, words: wordLock, payments: NO_PAYMENT_PROVIDER, wallet: economy, onBack: menu }); show(v.root); dispose = v.dispose; };
   /** Shop main page: display only, nothing can be bought yet. */
-  const shop = (): void => {
-    applyLang();
-    const s = buildShopScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds, onAvatars: avatars });
-    show(s.root);
-    dispose = s.dispose;
-  };
+  const shop = (): void => { applyLang(); const s = buildShopScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds, onAvatars: avatars }); show(s.root); dispose = s.dispose; };
 
   const avatars = (): void => {
     applyLang();
