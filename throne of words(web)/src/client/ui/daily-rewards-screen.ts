@@ -1,3 +1,4 @@
+import { displayName } from "../app/identity-store";
 import type { AvatarId } from "../../shared/player/avatar";
 import type { DailyRewardsConfig, DailyRewardsService } from "../../shared/dailyrewards";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -77,7 +78,7 @@ export function buildDailyRewardsScreen(o: DailyRewardsOptions): { root: HTMLEle
     profileFace(o.avatar, FACE.dailyRewards),
     el("h1", { class: "sr-only" }, t("dailyRewards")),
     ...artText(o.lang, "dailyRewards"),
-    el("div", { class: "pl shop-name", style: at(DR_NAME) }, t("player")),
+    el("div", { class: "pl shop-name", style: at(DR_NAME) }, displayName(t("player"))),
     ...counters.nodes,
     ...cardNodes, note,
     el("button", { class: "hot coin-back", style: at(DR_BACK), "aria-label": t("stBack"), onclick: o.onBack }),

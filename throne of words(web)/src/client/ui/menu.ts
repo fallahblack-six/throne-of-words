@@ -3,6 +3,7 @@ import { FACE, STAND, standIn, profileFace, type Cover } from "./avatar-art";
 import { buildCounters, type WalletView } from "./counters";
 import { ROOM_CATALOG } from "../../shared/rooms/room-catalog";
 import { el } from "./dom";
+import { PROFILE_TEXT } from "./profile-strings";
 import { MENU_BALANCES, pos, ROOM_RECTS, SIDE_BUTTONS, type Rect } from "./layout";
 import { makeT } from "./strings";
 import { artText, artUrl } from "./art-text";
@@ -16,6 +17,7 @@ export interface MenuActions {
   readonly onWheel: () => void;
   readonly onShop: () => void;
   readonly onVip: () => void;
+  readonly onProfile: () => void;
   readonly onFreeCoins: () => void;
   readonly onDailyRewards: () => void;
   readonly onAchievements: () => void;
@@ -52,6 +54,7 @@ export function buildMenu(a: MenuActions): { root: HTMLElement; dispose: () => v
     ...artText(a.lang, "menu"),
     profileFace(a.avatar, FACE.menu),
     ...counters.nodes,
+    el("button", { class: "hot", "data-id": "profile", style: at(FACE.menu), "aria-label": PROFILE_TEXT[a.lang === "en" ? "en" : "fa"].title, onclick: a.onProfile }),
     el("nav", { "aria-label": "Menu" }, ...SIDE_BUTTONS.map(([id, r], i) =>
       el("button", { class: "hot hot-top", "data-id": id, style: at(r, i), "aria-label": t(id), onclick: action[id] ?? soon }))),
     ...ROOM_CATALOG.map((room, i) => {

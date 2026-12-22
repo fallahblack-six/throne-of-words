@@ -7,6 +7,7 @@ import type { AchievementDef, AchievementsConfig, Metric } from "./config";
 /** Lifetime counters, never reduced by spending. Every number comes from a real game event. */
 export interface AchievementStats {
   readonly wins: number;
+  readonly losses: number;
   readonly validWords: number;
   readonly coinsEarned: number;
   readonly diamondsEarned: number;
@@ -27,7 +28,7 @@ export interface AchievementsState {
 }
 export interface AchievementsStore { load(): AchievementsState | null; save(s: AchievementsState): void }
 
-export const EMPTY_STATS: AchievementStats = { wins: 0, validWords: 0, coinsEarned: 0, diamondsEarned: 0, cupsEarned: 0, matchesPlayed: 0, loginDays: 0, lastLoginDay: null, categoryIds: [] };
+export const EMPTY_STATS: AchievementStats = { wins: 0, losses: 0, validWords: 0, coinsEarned: 0, diamondsEarned: 0, cupsEarned: 0, matchesPlayed: 0, loginDays: 0, lastLoginDay: null, categoryIds: [] };
 const EMPTY: AchievementsState = { stats: EMPTY_STATS, claimed: {}, backfilled: false };
 
 export type AchievementCardState = "progress" | "ready" | "completed";
@@ -58,7 +59,7 @@ function sanitize(raw: AchievementsState | null): AchievementsState {
   for (const [k, v] of Object.entries(raw.claimed ?? {})) claimed[k] = nat(v);
   return {
     stats: {
-      wins: nat(s.wins), validWords: nat(s.validWords), coinsEarned: nat(s.coinsEarned), diamondsEarned: nat(s.diamondsEarned),
+      wins: nat(s.wins), losses: s.losses === undefined ? Math.max(0, nat(s.matchesPlayed) - nat(s.wins)) : nat(s.losses), validWords: nat(s.validWords), coinsEarned: nat(s.coinsEarned), diamondsEarned: nat(s.diamondsEarned),
       cupsEarned: nat(s.cupsEarned), matchesPlayed: nat(s.matchesPlayed), loginDays: nat(s.loginDays),
       lastLoginDay: typeof s.lastLoginDay === "string" ? s.lastLoginDay : null,
       categoryIds: Array.isArray(s.categoryIds) ? [...new Set(s.categoryIds.filter((c): c is string => typeof c === "string"))] : [],
@@ -132,6 +133,7 @@ export class AchievementsService {
       categoryIds: [...new Set([...st.categoryIds, ...mine.map((r) => r.card.categoryId)])],
       matchesPlayed: st.matchesPlayed + (finished ? 1 : 0),
       wins: st.wins + (finished && after.result!.winnerPlayerId === after.humanId ? 1 : 0),
+      losses: st.losses + (finished && after.result!.winnerPlayerId === after.botId ? 1 : 0),
     }));
   }
 

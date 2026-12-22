@@ -1,3 +1,4 @@
+import { displayName } from "../app/identity-store";
 import type { AvatarId } from "../../shared/player/avatar";
 import { BACK_BUTTON, FACE, STAND, standIn, profileFace } from "./avatar-art";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -157,7 +158,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     el("h1", { class: "sr-only" }, t("wheelTitle")),
     disc, el("img", { class: "w8-hub", src: "./assets/desktop/wheel/hub.webp", alt: "", style: at(HUB) }),
     ...artText(o.lang, "wheel"),
-    el("div", { class: "pl shop-name", style: at(W_NAME) }, t("player")),
+    el("div", { class: "pl shop-name", style: at(W_NAME) }, displayName(t("player"))),
     ...counters.nodes,
     ...buttons.flatMap((b) => [b.button, b.count]),
     status,

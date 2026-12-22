@@ -1,3 +1,4 @@
+import { displayName } from "../app/identity-store";
 import type { AvatarId } from "../../shared/player/avatar";
 import { BACK_BUTTON, FACE, STAND, standIn, profileFace } from "./avatar-art";
 import coinPacks from "../../../data/config/coin-packs.json";
@@ -60,7 +61,7 @@ function buildPackScreen(o: CoinsOptions, page: PackPage): { root: HTMLElement; 
     profileFace(o.avatar, FACE.coins),
     el("h1", { class: "sr-only" }, t(page.title)),
     ...artText(o.lang, page.art),
-    el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),
+    el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, displayName(t("player"))),
     ...counters.nodes,
     ...cards,
     el("button", { class: "hot coin-back", style: at(COIN_BACK), "aria-label": t("backToShop"), onclick: o.onBack }),

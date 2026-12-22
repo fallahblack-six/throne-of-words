@@ -405,3 +405,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lb-top1 .lb-rank::before { content: "🥇 "; } .lb-top2 .lb-rank::before { content: "🥈 "; } .lb-top3 .lb-rank::before { content: "🥉 "; }
 .lb-me { position: absolute; border-color: #ffe45c; background: #4a1590; }
 .lb-note { margin: auto; padding: 0 3cqw; text-align: center; color: #ffe9a8; font: 800 2cqw/1.8 "Vazirmatn", Tahoma, sans-serif; }
+
+/* Player profile: live text on the approved art */
+.pf { position: absolute; margin: 0; display: flex; align-items: center; justify-content: center; white-space: nowrap; line-height: 1.2; font-family: Vazirmatn, "Trebuchet MS", Tahoma, sans-serif; font-weight: 800; color: #fff; pointer-events: none; text-shadow: 0 .15cqw .3cqw #1a0636; }
+.pf-title { font-size: 3.3cqw; font-weight: 900; color: #ffcf3a; }
+.pf-name { font-size: 2.3cqw; }
+.pf-label { font-size: 1.65cqw; justify-content: flex-start; }
+.pf-label[dir="ltr"] { justify-content: flex-end; }
+.pf-num { font-size: 2.4cqw; color: #ffd83a; }
+.pf-rename { font-size: 1.75cqw; color: #2a1000; text-shadow: none; }
+.pf-pick { font-size: 1.65cqw; }
+.pf-back { font-size: 2.3cqw; }
+.pf-input { box-sizing: border-box; width: 100%; padding: .8cqw; font: 800 max(16px, 1.6cqw) Vazirmatn, Tahoma, sans-serif; text-align: center; -webkit-user-select: text; user-select: text; }

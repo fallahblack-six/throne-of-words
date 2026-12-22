@@ -1,3 +1,4 @@
+import { displayName } from "../app/identity-store";
 import type { AvatarId } from "../../shared/player/avatar";
 import type { AdProvider, FreeCoinsConfig, FreeCoinsService } from "../../shared/freecoins";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -83,7 +84,7 @@ export function buildFreeCoinsScreen(o: FreeCoinsOptions): { root: HTMLElement; 
     profileFace(o.avatar, FACE.freeCoins),
     el("h1", { class: "sr-only" }, t("freeCoins")),
     ...artText(o.lang, "freeCoins"),
-    el("div", { class: "pl shop-name", style: at(FC_NAME) }, t("player")),
+    el("div", { class: "pl shop-name", style: at(FC_NAME) }, displayName(t("player"))),
     ...counters.nodes,
     headline, timer, adsLabel,
     watchBtn, claimBtn,

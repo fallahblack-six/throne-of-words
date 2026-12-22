@@ -32,6 +32,7 @@ import { loadVocabulary } from "./app/vocabulary-loader";
 import { NO_PAYMENT_PROVIDER } from "../shared/vip";
 import { buildVipScreen } from "./ui/vip-screen";
 import { el } from "./ui/dom";
+import { buildProfileScreen } from "./ui/profile-screen";
 import { buildLoadingScreen } from "./ui/loading-screen";
 import { buildMatchScreen } from "./ui/match-screen";
 import { buildMenu } from "./ui/menu";
@@ -73,7 +74,7 @@ export function startApp(root: HTMLElement): void {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onShop: shop, onVip: vip, wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onShop: shop, onVip: vip, onProfile: () => profile(), wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
@@ -124,29 +125,28 @@ export function startApp(root: HTMLElement): void {
   /** Shop main page: display only, nothing can be bought yet. */
   const shop = (): void => { applyLang(); const s = buildShopScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds, onAvatars: avatars }); show(s.root); dispose = s.dispose; };
 
-  const avatars = (): void => {
+  const avatars = (): void => openAvatars(shop);
+  const openAvatars = (back: () => void, onSelected?: () => void): void => {
     applyLang();
     const v = buildAvatarScreen({ lang, wallet: economy, playerId: HUMAN_ID, prices: avatarsJson.avatars as AvatarPrices,
-      storage: localStorage, onClose: shop, onCoins: coins, onDiamonds: diamonds });
+      storage: localStorage, onClose: back, ...(onSelected && { onSelected }), onCoins: coins, onDiamonds: diamonds });
     show(v.root);
     dispose = v.dispose;
   };
 
-  /** Coin packs: display only until payments are connected. */
+  const profile = (): void => { applyLang(); const v = buildProfileScreen({ lang, avatar: loadAvatar(localStorage), stats: achievementsService.stats(), wallet: economy, storage: localStorage, onBack: menu, onAvatars: () => openAvatars(profile, profile) }); show(v.root); dispose = v.dispose; };
   const coins = (): void => {
     applyLang();
     const c = buildCoinsScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: shop });
     show(c.root);
     dispose = c.dispose;
   };
-
   const diamonds = (): void => {
     applyLang();
     const d = buildDiamondsScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: shop });
     show(d.root);
     dispose = d.dispose;
   };
-
   /** Offline entry point: the VS screen comes first; nothing is charged until Start Game. */
   const vs = (): void => {
     applyLang();

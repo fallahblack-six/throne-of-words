@@ -1,3 +1,4 @@
+import { displayName } from "../app/identity-store";
 import type { AvatarId } from "../../shared/player/avatar";
 import { FACE, STAND, standIn, profileFace } from "./avatar-art";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -37,7 +38,7 @@ export function buildShopScreen(o: ShopOptions): { root: HTMLElement; dispose: (
     profileFace(o.avatar, FACE.shop),
     el("h1", { class: "sr-only" }, t("shopTitle")),
     ...artText(o.lang, "shop"),
-    el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, t("player")),
+    el("div", { class: "pl shop-name", style: at(SHOP_NAME) }, displayName(t("player"))),
     ...counters.nodes,
     ...SHOP_CATEGORIES.map(([id, key, r]) =>
       el("button", { class: "hot", "data-category": id, style: at(r), "aria-label": t(key), onclick: id === "coins" ? o.onCoins : id === "diamonds" ? o.onDiamonds : id === "avatars" ? o.onAvatars : () => soon(t(key)) })),

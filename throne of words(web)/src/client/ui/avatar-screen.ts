@@ -21,6 +21,8 @@ export interface AvatarScreenOptions {
   readonly prices: AvatarPrices;
   readonly storage: Pick<Storage, "getItem" | "setItem">;
   readonly onClose: () => void;
+  /** Called after an avatar was really saved (the profile uses it to come back). */
+  readonly onSelected?: () => void;
   readonly onCoins: () => void;
   readonly onDiamonds: () => void;
 }
@@ -57,7 +59,7 @@ export function buildAvatarScreen(o: AvatarScreenOptions): { root: HTMLElement; 
       cards[i]!.setAttribute("aria-pressed", String(id === shown));
     });
   };
-  const use = (id: AvatarId): void => { saveAvatar(o.storage, id); saved = id; draw(); say(s.saved); };
+  const use = (id: AvatarId): void => { saveAvatar(o.storage, id); saved = id; draw(); say(s.saved); o.onSelected?.(); };
 
   const select = (): void => {
     const id = shown;
