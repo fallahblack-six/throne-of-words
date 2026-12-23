@@ -1,11 +1,9 @@
-/**
- * Account system interface. There is no backend yet, so nothing can really sign in:
- * every valid attempt fails honestly with "unavailable" and nothing is sent, stored or faked.
- * When a backend exists, only `submitCredentials` changes (and AUTH_AVAILABLE becomes true).
- */
-export const AUTH_AVAILABLE = false;
+import { BACKEND_CONFIGURED, supabase, syncProfile } from "./supabase";
+
+/** Real accounts through Supabase Auth. Without a configured backend nothing is sent or faked. */
+export const AUTH_AVAILABLE = BACKEND_CONFIGURED;
 export type AuthError = "email" | "password";
-export type AuthResult = { ok: false; reason: "invalid"; errors: AuthError[] } | { ok: false; reason: "unavailable" } | { ok: true };
+export type AuthResult = { ok: false; reason: "invalid"; errors: AuthError[] } | { ok: false; reason: "unavailable" } | { ok: false; reason: "rejected" | "offline" } | { ok: true; confirm: boolean };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -16,9 +14,18 @@ export function validateCredentials(f: { email: string; password: string }): Aut
   return errors;
 }
 
-export async function submitCredentials(f: { email: string; password: string }): Promise<AuthResult> {
+export async function submitCredentials(f: { email: string; password: string }, mode: "signin" | "signup" = "signin"): Promise<AuthResult> {
   const errors = validateCredentials(f);
   if (errors.length) return { ok: false, reason: "invalid", errors };
   if (!AUTH_AVAILABLE) return { ok: false, reason: "unavailable" };
-  return { ok: true }; // unreachable until a real backend is connected
+  try {
+    const db = await supabase();
+    const cred = { email: f.email.trim(), password: f.password };
+    const { data, error } = mode === "signup"
+      ? await db.auth.signUp({ ...cred, options: { emailRedirectTo: location.href.split("#")[0]! } })
+      : await db.auth.signInWithPassword(cred);
+    if (error) return { ok: false, reason: error.name === "AuthRetryableFetchError" ? "offline" : "rejected" };
+    await syncProfile();
+    return { ok: true, confirm: !data.session };
+  } catch { return { ok: false, reason: "offline" }; }
 }

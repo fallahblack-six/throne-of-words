@@ -40,6 +40,9 @@ jobs:
       - name: Build
         working-directory: ${{ env.APP_DIR }}
         run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://oetoemwnbqagsvkvdoug.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_2DPvVmIjcF8SeOlPUgvf-w_HaBetwHD
       # copy to a plain folder name: the app folder name has spaces and parentheses
       - name: Collect site
         run: cp -r "$APP_DIR/dist" site

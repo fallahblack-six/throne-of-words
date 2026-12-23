@@ -3,6 +3,7 @@ import type { AchievementStats } from "../../shared/achievements";
 import type { AvatarId } from "../../shared/player/avatar";
 import { NAME_MAX } from "../../shared/player/identity";
 import { displayName, playerCode, saveName } from "../app/identity-store";
+import { pushProfile } from "../app/supabase";
 import { avatarUrl } from "./avatar-art";
 import { buildCounters, type WalletView } from "./counters";
 import { el } from "./dom";
@@ -39,6 +40,7 @@ export function buildProfileScreen(o: ProfileOptions): { root: HTMLElement; disp
     const res = saveName(o.storage, input.value);
     if (!res.ok) { error.textContent = s[res.error]; return; }
     nameBox.textContent = res.name;
+    void pushProfile({ name: res.name });
     close();
   };
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") save(); });

@@ -21,6 +21,7 @@
     "vitest": "^2.1.8"
   },
   "dependencies": {
-    "@fontsource/vazirmatn": "^5.3.1"
+    "@fontsource/vazirmatn": "^5.3.1",
+    "@supabase/supabase-js": "^2.121.0"
   }
 }

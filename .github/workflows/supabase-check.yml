@@ -1,0 +1,16 @@
+# Live connection test (public key only). Run it again after the SQL migration.
+name: Supabase check
+on:
+  push:
+    paths: ["throne of words(web)/supabase/**", ".github/workflows/supabase-check.yml"]
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Auth and database
+        run: |
+          curl -s -o auth.json -w "auth:%{http_code}\n" -H "apikey: sb_publishable_2DPvVmIjcF8SeOlPUgvf-w_HaBetwHD" https://oetoemwnbqagsvkvdoug.supabase.co/auth/v1/settings | tee out
+          curl -s -o db.json -w "wallets:%{http_code}\n" -H "apikey: sb_publishable_2DPvVmIjcF8SeOlPUgvf-w_HaBetwHD" "https://oetoemwnbqagsvkvdoug.supabase.co/rest/v1/wallets?select=coins" | tee -a out
+          echo "::notice::$(tr '\n' ' ' < out) $(head -c 200 db.json) $(python3 -c "import json;d=json.load(open('auth.json'));print('autoconfirm',d.get('mailer_autoconfirm'),'signup_disabled',d.get('disable_signup'))")"
+          grep -q "auth:200" out
