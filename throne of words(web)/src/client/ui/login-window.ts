@@ -1,0 +1,61 @@
+import type { LanguageCode } from "../../shared/vocabulary";
+import { submitCredentials, type AuthError } from "../app/auth";
+import { el } from "./dom";
+import { pos } from "./layout";
+import { asset } from "./settings-parts";
+import { isRtl, makeT } from "./strings";
+
+/** Coordinates are those of the approved 1536 x 1024 reference, shown whole inside the 1672 x 941 stage. */
+const S = 941 / 1024, LEFT = (1672 - 1536 * S) / 2;
+const box = (x0: number, y0: number, x1: number, y1: number): string =>
+  Object.entries(pos({ x0: LEFT + x0 * S, y0: y0 * S, x1: LEFT + x1 * S, y1: y1 * S })).map(([k, v]) => `${k}:${v}`).join(";");
+const size = (px: number): string => `font-size:${(px * S / 1672) * 100}cqw`;
+
+export const loginArt = (): string => asset("windows", "login-window");
+
+export function buildLoginWindow(lang: LanguageCode, onClose: () => void): HTMLElement[] {
+  const t = makeT(lang), dir = isRtl(lang) ? "rtl" : "ltr";
+  const text = (cls: string, rect: string, px: number, value: string): HTMLElement =>
+    el("span", { class: `lw ${cls}`, style: `${rect};${size(px)}`, dir }, value);
+  const msg = el("div", { class: "lw lw-msg", style: `${box(300, 2, 540, 80)};${size(26)}`, role: "status", dir });
+  const say = (cls: string, key: string): void => { msg.append(el("span", { class: cls, role: cls === "err" ? "alert" : "status" }, t(key))); };
+  const input = (name: "email" | "password", rect: string, label: string, hint: string): HTMLInputElement =>
+    el("input", { class: "aw-input", style: `${rect};${size(36)}`, name, type: name, placeholder: hint, autocomplete: name === "email" ? "email" : "current-password", dir: "ltr", "aria-label": label });
+  const email = input("email", box(515, 345, 1150, 427), t("fieldEmail"), t("emailAddress"));
+  const pass = input("password", box(515, 450, 1055, 533), t("fieldPassword"), t("fieldPassword"));
+  const eye = el("button", { type: "button", class: "aw-eye", style: box(1062, 462, 1140, 522), "aria-label": t("showPassword"), "aria-pressed": "false", onclick: () => {
+    const show = pass.type === "password"; pass.type = show ? "text" : "password"; eye.setAttribute("aria-pressed", String(show)); eye.setAttribute("aria-label", t(show ? "hidePassword" : "showPassword"));
+  } });
+  // the eye drawing is part of the art; this is only its hit area
+
+  let busy = false;
+  const run = async (e?: Event, mode: "signin" | "signup" = "signin"): Promise<void> => {
+    e?.preventDefault();
+    if (busy) return;
+    busy = true;
+    const res = await submitCredentials({ email: email.value, password: pass.value }, mode);
+    busy = false;
+    msg.replaceChildren();
+    if (res.ok) say("warn", res.confirm ? "authConfirm" : "authDone");
+    else if (res.reason === "invalid") res.errors.forEach((er: AuthError) => say("err", er === "email" ? "errEmail" : "errPassword"));
+    else say("warn", res.reason === "rejected" ? "authRejected" : res.reason === "offline" ? "authOffline" : "authUnavailable");
+  };
+  [email, pass].forEach((i) => i.addEventListener("input", () => msg.replaceChildren()));
+  const hit = (rect: string, label: string, onclick: () => void): HTMLElement => el("button", { type: "button", class: "aw-hit", style: rect, "aria-label": label, onclick });
+
+  return [el("form", { class: "aw-form", novalidate: true, onsubmit: (e) => void run(e) },
+    text("lw-title", box(560, 90, 980, 200), 100, t("loginTitle")),
+    text("lw-white", box(420, 245, 1115, 298), 42, t("signInSub")),
+    email, pass, eye,
+    el("button", { type: "submit", class: "aw-hit", style: box(502, 550, 1033, 646), "aria-label": t("loginTitle"), "data-testid": "login-submit" }),
+    text("lw-dark", box(502, 550, 1033, 646), 58, t("loginTitle")),
+    text("lw-white", box(736, 650, 800, 698), 36, t("orWord")),
+    text("lw-white lw-google", box(706, 708, 930, 788), 31, t("googleContinue")),
+    hit(box(592, 698, 944, 798), t("googleContinue"), () => { msg.replaceChildren(); say("warn", "googleSoon"); }),
+    el("p", { class: "aw-link aw-white", style: `${box(430, 812, 1108, 868)};${size(34)}`, dir }, el("span", {}, t("noAccount")),
+      el("button", { type: "button", onclick: () => void run(undefined, "signup") }, t("tabRegister"))),
+    text("lw-gold", box(755, 898, 930, 962), 52, t("stBack")),
+    hit(box(578, 882, 978, 978), t("stBack"), onClose),
+    hit(box(1108, 90, 1220, 205), t("close"), onClose),
+    msg)];
+}

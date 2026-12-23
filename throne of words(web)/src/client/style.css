@@ -417,3 +417,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pf-pick { font-size: 1.65cqw; }
 .pf-back { font-size: 2.3cqw; }
 .pf-input { box-sizing: border-box; width: 100%; padding: .8cqw; font: 800 max(16px, 1.6cqw) Vazirmatn, Tahoma, sans-serif; text-align: center; -webkit-user-select: text; user-select: text; }
+
+/* Login window: live text on the approved reference */
+.lw { position: absolute; display: flex; align-items: center; justify-content: center; margin: 0; text-align: center; line-height: 1.15; font-weight: 800; font-family: "Palatino Linotype", Georgia, Vazirmatn, Tahoma, serif; pointer-events: none; }
+.lw-title, .lw-gold { color: #ffdc57; text-shadow: 0 .25cqw .2cqw #5a1a00; }
+.lw-white { color: #fff; text-shadow: 0 .15cqw .3cqw #000; }
+.lw-dark { color: #3a1400; }
+.lw-google { white-space: normal; }
+.aw-form > .lw { pointer-events: none; }
+.lw-msg { flex-direction: column; border-radius: 1cqw; color: #ffe9b0; }
+.lw-msg:not(:empty) { background: #2a0a50e6; padding: 0 .6cqw; }

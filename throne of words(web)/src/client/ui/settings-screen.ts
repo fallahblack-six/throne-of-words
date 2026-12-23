@@ -1,6 +1,6 @@
 import { ROOM_CATALOG } from "../../shared/rooms/room-catalog";
 import type { LanguageCode } from "../../shared/vocabulary";
-import { submitCredentials, type AuthError } from "../app/auth";
+import { buildLoginWindow, loginArt } from "./login-window";
 import { DEFAULT_SETTINGS, sanitizeSettings, type Settings } from "../app/settings-store";
 import { copyText, gameLink, shareGame } from "../app/share";
 import { el } from "./dom";
@@ -103,35 +103,6 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
         ...(on ? [svg('<path d="M3 13l5.5 5.5L21 6" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>')] : []));
     }));
 
-  /* ---------------- login ---------------- */
-  const loginView = (): HTMLElement => {
-    const msg = el("div", { class: "aw-msg", style: `${box(r(388, 664, 1146, 800))};${fs(28)}`, role: "status" });
-    const email = el("input", { class: "aw-input", style: `${box(r(515, 346, 1150, 425))};${fs(40)}`, name: "email", type: "email", placeholder: t("emailAddress"), autocomplete: "email", dir: "ltr", "aria-label": t("fieldEmail") });
-    const pass = el("input", { class: "aw-input", style: `${box(r(515, 450, 1058, 531))};${fs(40)}`, name: "password", type: "password", placeholder: t("fieldPassword"), autocomplete: "current-password", dir: "ltr", "aria-label": t("fieldPassword") });
-    const eye = el("button", { type: "button", class: "aw-eye", style: box(r(1062, 458, 1140, 524)), "aria-label": t("showPassword"), "aria-pressed": "false", onclick: () => {
-      const show = pass.type === "password"; pass.type = show ? "text" : "password"; eye.setAttribute("aria-pressed", String(show)); eye.setAttribute("aria-label", t(show ? "hidePassword" : "showPassword"));
-    } }, svg(ICON.eye));
-    let busy = false;
-    const run = async (e?: Event, mode: "signin" | "signup" = "signin"): Promise<void> => {
-      e?.preventDefault();
-      if (busy) return;
-      busy = true;
-      const res = await submitCredentials({ email: email.value, password: pass.value }, mode);
-      busy = false;
-      msg.replaceChildren();
-      if (res.ok === false && res.reason === "invalid") res.errors.forEach((er: AuthError) => msg.append(el("span", { class: "err", role: "alert" }, t(er === "email" ? "errEmail" : "errPassword"))));
-      else if (res.ok === false) msg.append(el("span", { class: "warn", role: "alert" }, t(res.reason === "rejected" ? "authRejected" : res.reason === "offline" ? "authOffline" : "authUnavailable")));
-      else msg.append(el("span", { class: "warn", role: "status" }, t(res.confirm ? "authConfirm" : "authDone")));
-    };
-    [email, pass].forEach((i) => i.addEventListener("input", () => msg.replaceChildren()));
-    const form = el("form", { class: "aw-form", novalidate: true, onsubmit: (e) => void run(e) }, email, pass, eye,
-      el("button", { type: "submit", class: "aw-hit", style: box(r(502, 550, 1033, 646)), "aria-label": t("loginTitle"), "data-testid": "login-submit" }),
-      el("span", { class: "aw-txt aw-btn-txt", style: `${box(r(502, 550, 1033, 646))};${fs(fit(66, t("loginTitle"), 7))}` }, t("loginTitle")), msg,
-      el("p", { class: "aw-link aw-white", style: `${box(r(448, 812, 1090, 870))};${fs(40)}`, dir: isRtl(lang) ? "rtl" : "ltr" }, el("span", {}, t("noAccount")),
-        el("button", { type: "button", onclick: () => void run(undefined, "signup") }, t("tabRegister"))));
-    return inner("login", txt(r(480, 245, 1055, 298), "aw-white", `${fs(fit(46, t("signInSub"), 22))};white-space:nowrap`, t("signInSub")), form);
-  };
-
   /* ---------------- about ---------------- */
   const aboutView = (): HTMLElement => inner("about",
     txt(r(775, 345, 1335, 470), "aw-white", `${fs(34)};font-weight:600`, t("aboutTagline")),
@@ -173,7 +144,9 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
     root.style.setProperty("--bg", `url(${artUrl(view === "hub" ? "settingsHub" : "settingsPanel", lang)})`);
     stage.setAttribute("aria-label", t(TITLES[view]));
     if (view === "hub") { stage.replaceChildren(...buildHubChildren({ lang, lockLanguage: o.lockLanguage, onPick: go, onBack: close }), ...artText(lang, "settingsHub")); return; }
-    const content = view === "sound" ? soundView() : view === "language" ? languageView() : view === "login" ? loginView() : view === "about" ? aboutView() : view === "share" ? shareView() : guideView();
+    if (view === "login") { root.style.setProperty("--bg", `url(${loginArt()})`); stage.style.background = `url(${loginArt()}) 0 0 / 100% 100%`; stage.replaceChildren(el("h1", { class: "sr-only" }, t("loginTitle")), ...buildLoginWindow(lang, up)); return; }
+    stage.style.background = "";
+    const content = view === "sound" ? soundView() : view === "language" ? languageView() : view === "about" ? aboutView() : view === "share" ? shareView() : guideView();
     stage.replaceChildren(
       el("h1", { class: "sr-only" }, t(TITLES[view])), closeButton(lang, up), content, backButton(lang, up), ...artText(lang, "settingsPanel"));
   }
