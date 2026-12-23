@@ -138,6 +138,7 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
   const TITLES: Record<SettingsView, string> = { hub: "settings", sound: "setSound", language: "language", login: "loginTitle", about: "aboutTitle", share: "setShare", guide: "guideTitle" };
 
   function render(): void {
+    stage.style.background = ""; // the login window sets its own art; every other view starts clean
     t = makeT(lang);
     document.documentElement.lang = lang; document.documentElement.dir = isRtl(lang) ? "rtl" : "ltr";
     toastRef = null;
@@ -145,7 +146,6 @@ export function buildSettingsScreen(o: SettingsOptions): HTMLElement {
     stage.setAttribute("aria-label", t(TITLES[view]));
     if (view === "hub") { stage.replaceChildren(...buildHubChildren({ lang, lockLanguage: o.lockLanguage, onPick: go, onBack: close }), ...artText(lang, "settingsHub")); return; }
     if (view === "login") { root.style.setProperty("--bg", `url(${loginArt()})`); stage.style.background = `url(${loginArt()}) 0 0 / 100% 100%`; stage.replaceChildren(el("h1", { class: "sr-only" }, t("loginTitle")), ...buildLoginWindow(lang, up)); return; }
-    stage.style.background = "";
     const content = view === "sound" ? soundView() : view === "language" ? languageView() : view === "about" ? aboutView() : view === "share" ? shareView() : guideView();
     stage.replaceChildren(
       el("h1", { class: "sr-only" }, t(TITLES[view])), closeButton(lang, up), content, backButton(lang, up), ...artText(lang, "settingsPanel"));
