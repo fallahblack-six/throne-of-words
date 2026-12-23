@@ -5,10 +5,15 @@ import { pos } from "./layout";
 import { asset } from "./settings-parts";
 import { isRtl, makeT } from "./strings";
 
-/** Coordinates are those of the approved 1536 x 1024 reference, shown whole inside the 1672 x 941 stage. */
-const S = 941 / 1024, LEFT = (1672 - 1536 * S) / 2;
-const box = (x0: number, y0: number, x1: number, y1: number): string =>
-  Object.entries(pos({ x0: LEFT + x0 * S, y0: y0 * S, x1: LEFT + x1 * S, y1: y1 * S })).map(([k, v]) => `${k}:${v}`).join(";");
+/**
+ * Coordinates are those of the new window reference (1536 x 1024). Its frame sits in the old frame's place
+ * on the unchanged settings art; two flat columns were widened by GROW so that it fits without distortion.
+ */
+const S = 0.671, GROW = 493;
+const fx = (x: number): number => (x < 485 ? x : x < 1045 ? x + GROW / 2 : x + GROW);
+const rect = (x0: number, y0: number, x1: number, y1: number): string =>
+  Object.entries(pos({ x0: 344 + (x0 - 283) * S, y0: 186 + y0 * S, x1: 344 + (x1 - 283) * S, y1: 186 + y1 * S })).map(([k, v]) => `${k}:${v}`).join(";");
+const box = (x0: number, y0: number, x1: number, y1: number): string => rect(fx(x0), y0, fx(x1), y1);
 const size = (px: number): string => `font-size:${(px * S / 1672) * 100}cqw`;
 
 export const loginArt = (): string => asset("windows", "login-window");
@@ -17,12 +22,12 @@ export function buildLoginWindow(lang: LanguageCode, onClose: () => void): HTMLE
   const t = makeT(lang), dir = isRtl(lang) ? "rtl" : "ltr";
   const text = (cls: string, rect: string, px: number, value: string): HTMLElement =>
     el("span", { class: `lw ${cls}`, style: `${rect};${size(px)}`, dir }, value);
-  const msg = el("div", { class: "lw lw-msg", style: `${box(300, 2, 540, 80)};${size(26)}`, role: "status", dir });
+  const msg = el("div", { class: "lw lw-msg", style: `${rect(20, -270, 330, -180)};${size(26)}`, role: "status", dir });
   const say = (cls: string, key: string): void => { msg.append(el("span", { class: cls, role: cls === "err" ? "alert" : "status" }, t(key))); };
   const input = (name: "email" | "password", rect: string, label: string, hint: string): HTMLInputElement =>
     el("input", { class: "aw-input", style: `${rect};${size(36)}`, name, type: name, placeholder: hint, autocomplete: name === "email" ? "email" : "current-password", dir: "ltr", "aria-label": label });
-  const email = input("email", box(515, 345, 1150, 427), t("fieldEmail"), t("emailAddress"));
-  const pass = input("password", box(515, 450, 1055, 533), t("fieldPassword"), t("fieldPassword"));
+  const email = input("email", rect(515, 345, fx(1150), 427), t("fieldEmail"), t("emailAddress"));
+  const pass = input("password", rect(515, 450, fx(1055), 533), t("fieldPassword"), t("fieldPassword"));
   const eye = el("button", { type: "button", class: "aw-eye", style: box(1062, 462, 1140, 522), "aria-label": t("showPassword"), "aria-pressed": "false", onclick: () => {
     const show = pass.type === "password"; pass.type = show ? "text" : "password"; eye.setAttribute("aria-pressed", String(show)); eye.setAttribute("aria-label", t(show ? "hidePassword" : "showPassword"));
   } });
