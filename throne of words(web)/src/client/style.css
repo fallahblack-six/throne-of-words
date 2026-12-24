@@ -426,4 +426,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lw-google { white-space: normal; }
 .aw-form > .lw { pointer-events: none; }
 .lw-msg { flex-direction: column; border-radius: 1cqw; color: #ffe9b0; }
-.lw-msg:not(:empty) { background: #2a0a50e6; padding: 0 .6cqw; }
+.lw-msg:not(:empty) { background: #2a0a50; padding: 0 .6cqw; }

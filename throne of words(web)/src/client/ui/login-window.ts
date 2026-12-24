@@ -1,5 +1,6 @@
 import type { LanguageCode } from "../../shared/vocabulary";
 import { submitCredentials, type AuthError } from "../app/auth";
+import { currentEmail, signOut } from "../app/supabase";
 import { el } from "./dom";
 import { pos } from "./layout";
 import { asset } from "./settings-parts";
@@ -22,7 +23,7 @@ export function buildLoginWindow(lang: LanguageCode, onClose: () => void): HTMLE
   const t = makeT(lang), dir = isRtl(lang) ? "rtl" : "ltr";
   const text = (cls: string, rect: string, px: number, value: string): HTMLElement =>
     el("span", { class: `lw ${cls}`, style: `${rect};${size(px)}`, dir }, value);
-  const msg = el("div", { class: "lw lw-msg", style: `${rect(20, -270, 330, -180)};${size(26)}`, role: "status", dir });
+  const msg = el("div", { class: "lw lw-msg", style: `${box(420, 240, 1115, 306)};${size(32)}`, role: "status", dir });
   const say = (cls: string, key: string): void => { msg.append(el("span", { class: cls, role: cls === "err" ? "alert" : "status" }, t(key))); };
   const input = (name: "email" | "password", rect: string, label: string, hint: string): HTMLInputElement =>
     el("input", { class: "aw-input", style: `${rect};${size(36)}`, name, type: name, placeholder: hint, autocomplete: name === "email" ? "email" : "current-password", dir: "ltr", "aria-label": label });
@@ -41,10 +42,25 @@ export function buildLoginWindow(lang: LanguageCode, onClose: () => void): HTMLE
     const res = await submitCredentials({ email: email.value, password: pass.value }, mode);
     busy = false;
     msg.replaceChildren();
-    if (res.ok) say("warn", res.confirm ? "authConfirm" : "authDone");
+    if (res.ok) { say("warn", res.confirm ? "authConfirm" : "authDone"); if (!res.confirm) await showAccount(false); }
     else if (res.reason === "invalid") res.errors.forEach((er: AuthError) => say("err", er === "email" ? "errEmail" : "errPassword"));
     else say("warn", res.reason === "rejected" ? "authRejected" : res.reason === "offline" ? "authOffline" : "authUnavailable");
   };
+  const link = el("p", { class: "aw-link aw-white", style: `${box(430, 812, 1108, 868)};${size(34)}`, dir }, el("span", {}, t("noAccount")),
+    el("button", { type: "button", onclick: () => void run(undefined, "signup") }, t("tabRegister")));
+  /** When signed in, the bottom line becomes the account and a sign-out button. */
+  const showAccount = async (announce = true): Promise<void> => {
+    const who = await currentEmail();
+    if (!who) return;
+    if (announce) { msg.replaceChildren(); say("warn", "authDone"); }
+    link.replaceChildren(el("bdi", {}, who), el("button", { type: "button", onclick: () => void signOut().then((ok) => {
+      if (!ok) return;
+      msg.replaceChildren(); say("warn", "authOut"); pass.value = "";
+      link.replaceChildren(...signedOut);
+    }) }, t("signOut")));
+  };
+  const signedOut = [...link.childNodes];
+  void showAccount();
   [email, pass].forEach((i) => i.addEventListener("input", () => msg.replaceChildren()));
   const hit = (rect: string, label: string, onclick: () => void): HTMLElement => el("button", { type: "button", class: "aw-hit", style: rect, "aria-label": label, onclick });
 
@@ -57,8 +73,7 @@ export function buildLoginWindow(lang: LanguageCode, onClose: () => void): HTMLE
     text("lw-white", box(736, 650, 800, 698), 36, t("orWord")),
     text("lw-white lw-google", box(706, 708, 930, 788), 31, t("googleContinue")),
     hit(box(592, 698, 944, 798), t("googleContinue"), () => { msg.replaceChildren(); say("warn", "googleSoon"); }),
-    el("p", { class: "aw-link aw-white", style: `${box(430, 812, 1108, 868)};${size(34)}`, dir }, el("span", {}, t("noAccount")),
-      el("button", { type: "button", onclick: () => void run(undefined, "signup") }, t("tabRegister"))),
+    link,
     text("lw-gold", box(755, 898, 930, 962), 52, t("stBack")),
     hit(box(578, 882, 978, 978), t("stBack"), onClose),
     hit(box(1108, 90, 1220, 205), t("close"), onClose),

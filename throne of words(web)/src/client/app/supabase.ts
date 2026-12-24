@@ -2,6 +2,10 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ID_KEY } from "./identity-store";
 import { NAME_KEY } from "./leaderboard-store";
 import { AVATAR_KEY } from "./profile-store";
+import { mergeProfile } from "../../shared/player/merge";
+
+/** The account that last used this device. */
+const OWNER_KEY = "tow.owner";
 
 /** Public values (safe in a browser: the database is protected by RLS). Without them the game is local only. */
 const env = import.meta.env as Record<string, string | undefined>;
@@ -23,12 +27,17 @@ export async function syncProfile(): Promise<void> {
     const db = await supabase();
     const user = (await db.auth.getSession()).data.session?.user;
     if (!user) return;
-    const { data } = await db.from("profiles").select("player_code,name").eq("id", user.id).single();
+    const { data } = await db.from("profiles").select("player_code,name,avatar").eq("id", user.id).single();
     if (!data) return;
+    const next = mergeProfile(localStorage.getItem(OWNER_KEY), user.id,
+      { name: localStorage.getItem(NAME_KEY), avatar: localStorage.getItem(AVATAR_KEY) },
+      { name: data.name as string | null, avatar: data.avatar as string | null });
+    localStorage.setItem(OWNER_KEY, user.id);
     localStorage.setItem(ID_KEY, data.player_code as string);
-    if (data.name) localStorage.setItem(NAME_KEY, data.name as string);
-    const name = localStorage.getItem(NAME_KEY), avatar = localStorage.getItem(AVATAR_KEY);
-    await db.from("profiles").update({ ...(name && { name }), ...(avatar && { avatar }) }).eq("id", user.id);
+    for (const [key, value] of [[NAME_KEY, next.name], [AVATAR_KEY, next.avatar]] as const) {
+      if (value) localStorage.setItem(key, value); else localStorage.removeItem(key);
+    }
+    if (next.name !== data.name || next.avatar !== data.avatar) await db.from("profiles").update(next).eq("id", user.id);
   } catch { /* offline: the local profile keeps working */ }
 }
 
@@ -40,4 +49,17 @@ export async function pushProfile(patch: { name?: string; avatar?: string }): Pr
     const user = (await db.auth.getSession()).data.session?.user;
     if (user) await db.from("profiles").update(patch).eq("id", user.id);
   } catch { /* offline: sent again at the next start */ }
+}
+
+export async function currentEmail(): Promise<string | null> {
+  if (!BACKEND_CONFIGURED) return null;
+  try { return (await (await supabase()).auth.getSession()).data.session?.user.email ?? null; } catch { return null; }
+}
+
+/** Saves the profile first, then ends the session on this device (works without internet too). */
+export async function signOut(): Promise<boolean> {
+  try {
+    await syncProfile();
+    return !(await (await supabase()).auth.signOut({ scope: "local" })).error;
+  } catch { return false; }
 }
