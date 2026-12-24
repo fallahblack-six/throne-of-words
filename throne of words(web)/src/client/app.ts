@@ -185,6 +185,7 @@ export function startApp(root: HTMLElement): void {
   };
 
   // another tab changed the wallet: update the counters here too
+  window.addEventListener("tow:wallet", (e) => { const b = (e as CustomEvent).detail; if (b) economy.adopt(b); else economy.refresh(); });
   window.addEventListener("storage", (e) => { if (e.key === WALLET_KEY) economy.refresh(); });
 
   // Startup: real preloading of the art and the word bank behind the Loading screen.

@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ID_KEY } from "./identity-store";
 import { NAME_KEY } from "./leaderboard-store";
 import { AVATAR_KEY } from "./profile-store";
+import { ACCOUNT_KEY, remoteApply } from "./cloud-wallet";
 import { mergeProfile } from "../../shared/player/merge";
 
 /** The account that last used this device. */
@@ -38,6 +39,12 @@ export async function syncProfile(): Promise<void> {
       if (value) localStorage.setItem(key, value); else localStorage.removeItem(key);
     }
     if (next.name !== data.name || next.avatar !== data.avatar) await db.from("profiles").update(next).eq("id", user.id);
+    // Server wallet only if the test function really answers; otherwise the device wallet stays in use.
+    const hello = await remoteApply({ id: "hello", coinsDelta: 0, diamondsDelta: 0, reason: "sync" });
+    if ("balance" in hello) {
+      localStorage.setItem(ACCOUNT_KEY, user.id);
+      window.dispatchEvent(new CustomEvent("tow:wallet", { detail: hello.balance }));
+    }
   } catch { /* offline: the local profile keeps working */ }
 }
 
@@ -60,6 +67,9 @@ export async function currentEmail(): Promise<string | null> {
 export async function signOut(): Promise<boolean> {
   try {
     await syncProfile();
-    return !(await (await supabase()).auth.signOut({ scope: "local" })).error;
+    if ((await (await supabase()).auth.signOut({ scope: "local" })).error) return false;
+    localStorage.removeItem(ACCOUNT_KEY);
+    window.dispatchEvent(new CustomEvent("tow:wallet"));
+    return true;
   } catch { return false; }
 }
