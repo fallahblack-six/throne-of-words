@@ -1,10 +1,11 @@
 import config from "../../../data/config/online.json";
-import type { AvatarId } from "../../shared/player/avatar";
+import { toAvatarId, type AvatarId } from "../../shared/player/avatar";
 import type { LanguageCode } from "../../shared/vocabulary";
 import { searchOpponent, serverRpc, type Found } from "../app/matchmaking";
 import { avatarUrl } from "./avatar-art";
 import { el } from "./dom";
-import { buildOnlineMatch } from "./online-match";
+import { buildOnlineMatch, type State } from "./online-match";
+import { buildOnlineResult } from "./online-result";
 import { syncProfile } from "../app/supabase";
 import { ONLINE_TEXT } from "./online-strings";
 import { NAME_KEY } from "../app/leaderboard-store";
@@ -48,11 +49,9 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
   };
 
   const search = (room: number): void => {
-    const status = el("p", { class: "msg", role: "status" }, t.searching);
-    root.replaceChildren(el("div", { class: "mpanel" },
-      el("img", { class: "on-me", src: avatarUrl(a.avatar, true), alt: "" }), el("p", { class: "msg" }, localStorage.getItem(NAME_KEY) ?? t.you),
-      el("div", { class: "on-spin", "aria-hidden": "true" }), status,
-      el("button", { class: "gbtn", onclick: () => rooms() }, t.cancel)));
+    const status = plate(rect(1130, 388, 1438, 448), t.searching);
+    vs(status, el("div", { class: "on-spin", style: `position:absolute;${at(rect(1220, 230, 1340, 350))}` }),
+      plate(rect(600, 798, 1086, 912), t.cancel), hot(t.cancel, rect(600, 798, 1086, 912), () => rooms()));
     cancel = searchOpponent(serverRpc, room, (x) => ((x as Found & { status: string }).status === "active" ? play(x) : versus(x)), (e) => {
       if (e === "network") status.textContent = t.network; else rooms(t[e]);
     }, a.lang === "fa" ? "fa" : "en");
@@ -60,8 +59,14 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
 
   const play = (f: Found): void => {
     clearTimeout(timer); cancel = null;
-    const done = (): void => { void syncProfile().finally(a.onBack); };
-    const m = buildOnlineMatch({ rpc: serverRpc, found: f, t, name: localStorage.getItem(NAME_KEY) ?? t.you, avatar: a.avatar, onDone: done });
+    const name = localStorage.getItem(NAME_KEY) ?? t.you;
+    const done = (x: State): void => {
+      void syncProfile();
+      if (!x.result) return rooms(t.cancelled);
+      root.replaceChildren(buildOnlineResult({ result: x.result, mine: x.mine, theirs: x.theirs, fee: config.rooms[x.room - 1]!.fee, t, fa: a.lang === "fa",
+        me: { name, avatar: a.avatar }, them: { name: f.opponent.name ?? f.opponent.player_code, avatar: toAvatarId(f.opponent.avatar) }, onMenu: a.onBack }));
+    };
+    const m = buildOnlineMatch({ rpc: serverRpc, found: f, t, name, avatar: a.avatar, onDone: done });
     leaveMatch = m.dispose;
     show("match", ...m.nodes);
   };
@@ -79,14 +84,17 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
     timer = setTimeout(() => void ask(), 0);
   };
 
-  /** Level is removed; wins are not on the server yet, so the stats panels stay empty. */
-  const versus = (f: Found): void => {
+  /** One screen for searching and VS. Level is removed; wins are not on the server yet. */
+  const vs = (...opponent: HTMLElement[]): void => {
     show("vs", hot(t.back, rect(28, 18, 245, 95), () => rooms()), hot(t.home, rect(1438, 18, 1648, 95), a.onBack),
-      face(a.avatar, rect(312, 205, 482, 375)), face(f.opponent.avatar ?? "boy", rect(1195, 205, 1365, 375)),
-      plate(rect(245, 388, 548, 448), localStorage.getItem(NAME_KEY) ?? t.you), plate(rect(1130, 388, 1438, 448), f.opponent.name ?? `${t.player} ${f.opponent.player_code}`),
-      plate(rect(240, 458, 552, 598), ""), plate(rect(1124, 458, 1440, 598), ""),
-      hot(t.start, rect(600, 798, 1086, 912), () => { if (!timer) void ready(f); }));
+      face(a.avatar, rect(312, 205, 482, 375)), plate(rect(245, 388, 548, 448), localStorage.getItem(NAME_KEY) ?? t.you),
+      plate(rect(240, 458, 552, 598), ""), plate(rect(1124, 458, 1440, 598), ""), ...opponent);
+    root.querySelector(".stage")?.classList.add("on-vs");
   };
+
+  const versus = (f: Found): void => vs(face(toAvatarId(f.opponent.avatar), rect(1195, 205, 1365, 375)),
+    plate(rect(1130, 388, 1438, 448), f.opponent.name ?? `${t.player} ${f.opponent.player_code}`),
+    hot(t.start, rect(600, 798, 1086, 912), () => { if (!timer) void ready(f); }));
 
   rooms();
   return { root, dispose: stop };

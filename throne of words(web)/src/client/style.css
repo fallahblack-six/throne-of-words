@@ -436,3 +436,4 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .on-input { position: absolute; border: 0; border-radius: 1.4cqw; background: #2c0b63; color: #fff; text-align: center; font-size: 2.4cqw; -webkit-user-select: text; user-select: text; }
 .on-input.on-bad { outline: .3cqw solid #ff4d5e; }
 .on-end { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; }
+.on-plate[hidden] { display: none; }

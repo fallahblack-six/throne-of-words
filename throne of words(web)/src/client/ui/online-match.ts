@@ -1,37 +1,43 @@
-import type { AvatarId } from "../../shared/player/avatar";
+import { toAvatarId, type AvatarId } from "../../shared/player/avatar";
 import type { Found, Rpc } from "../app/matchmaking";
-import { avatarUrl } from "./avatar-art";
+import { avatarUrl, standIn } from "./avatar-art";
+import { pos } from "./layout";
+import { PLAY_CATEGORY_EMBLEM, PLAY_LETTER_EMBLEM, PLAY_LETTER_EMBLEM_FA } from "./match-screen";
 import { categoryEmblemUrl } from "./category-emblem";
 import { el } from "./dom";
 import { letterEmblemUrl } from "./letter-emblem";
 import type { ONLINE_TEXT } from "./online-strings";
 
-interface State {
-  status: string; lang: string; mine: number; theirs: number; card_no: number; letter: string; category: string;
+export interface State {
+  room: number; status: string; lang: string; mine: number; theirs: number; card_no: number; letter: string; category: string;
   card_left: number; match_left: number | null; last_word: string | null; last_mine: boolean | null;
   result: "win" | "loss" | "draw" | null; accepted: boolean;
 }
 
+/** Narrower than Offline so neither body covers the word bar. */
+const ONLINE_STAND = { cx: 205, bottom: 872, height: 660 } as const;
 /** Match art is 1692 x 930. */
 const at = (x0: number, y0: number, x1: number, y1: number): string =>
   `left:${x0 / 16.92}%;top:${y0 / 9.3}%;width:${(x1 - x0) / 16.92}%;height:${(y1 - y0) / 9.3}%`;
 const plate = (style: string, size = 2): HTMLElement => el("div", { class: "on-plate", style: `${style};font-size:${size}cqw` });
 
 export function buildOnlineMatch(o: {
-  rpc: Rpc; found: Found; t: (typeof ONLINE_TEXT)["fa" | "en"]; name: string; avatar: AvatarId; onDone: () => void;
+  rpc: Rpc; found: Found; t: (typeof ONLINE_TEXT)["fa" | "en"]; name: string; avatar: AvatarId; onDone: (s: State) => void;
 }): { nodes: HTMLElement[]; dispose: () => void } {
   const { t } = o;
   const me = plate(at(262, 25, 522, 68)), them = plate(at(1140, 25, 1385, 68));
   const myScore = plate(at(262, 68, 522, 126), 3), theirScore = plate(at(1140, 68, 1385, 126), 3);
-  const timer = plate(at(765, 20, 955, 78), 3), word = plate(at(480, 560, 1210, 640), 2.4);
+  const timer = plate(at(765, 20, 955, 78), 3), word = plate(at(470, 652, 1222, 700), 2.2);
   me.textContent = o.name; them.textContent = o.found.opponent.name ?? o.found.opponent.player_code;
-  const letter = el("img", { class: "on-card", style: at(620, 250, 830, 500), alt: "" });
-  const category = el("img", { class: "on-card", style: at(860, 250, 1070, 500), alt: "" });
+  const letter = el("img", { class: "on-card", alt: "" });
+  const category = el("img", { class: "on-card", alt: "" });
   const input = el("input", { class: "on-input", style: at(510, 706, 998, 780), maxlength: "40", autocomplete: "off", "aria-label": t.type, placeholder: t.type }) as HTMLInputElement;
   const face = (id: string, style: string): HTMLElement => el("img", { class: "pf-face", src: avatarUrl(id as AvatarId, true), alt: "", style });
-  const end = el("div", { class: "mpanel on-end" });
-  end.hidden = true;
 
+  /** Same emblem slots as the Offline screen. */
+  const place = (img: HTMLElement, r: typeof PLAY_LETTER_EMBLEM): void => img.setAttribute("style", Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";"));
+  const art = new URL(`${import.meta.env.BASE_URL}assets/online/match.webp`, document.baseURI).href;
+  const bodies = [...standIn(o.avatar, art, ONLINE_STAND), ...standIn(toAvatarId(o.found.opponent.avatar), art, { ...ONLINE_STAND, cx: 1672 - ONLINE_STAND.cx })];
   let card = 0, over = false, busy = false, timerId: ReturnType<typeof setTimeout> | undefined, disposed = false;
   const render = (s: State): void => {
     myScore.textContent = String(s.mine); theirScore.textContent = String(s.theirs);
@@ -40,15 +46,14 @@ export function buildOnlineMatch(o: {
       card = s.card_no; input.value = ""; input.dir = s.lang === "fa" ? "rtl" : "ltr";
       letter.src = letterEmblemUrl(s.letter, s.lang) ?? ""; letter.alt = s.letter;
       category.src = categoryEmblemUrl(s.category) ?? ""; category.alt = s.category;
+      place(category, PLAY_CATEGORY_EMBLEM); place(letter, s.lang === "fa" ? PLAY_LETTER_EMBLEM_FA : PLAY_LETTER_EMBLEM);
       input.focus();
     }
     word.hidden = !s.last_word;
     word.textContent = s.last_word ? `${s.last_mine ? o.name : them.textContent}: ${s.last_word}` : "";
     if (s.status !== "active" && !over) {
       over = true; clearTimeout(timerId);
-      end.replaceChildren(el("p", { class: "msg" }, s.result ? t[s.result] : t.cancelled), el("p", { class: "msg" }, `${s.mine} - ${s.theirs}`),
-        el("button", { class: "gbtn", onclick: o.onDone }, t.back));
-      end.hidden = false;
+      o.onDone(s);
     }
   };
   const call = async (extra: { p_word?: string; p_card?: number; p_leave?: boolean } = {}): Promise<State | null> => {
@@ -76,9 +81,9 @@ export function buildOnlineMatch(o: {
     el("button", { class: "hot hot-join", style, "aria-label": label, title: label, onclick });
   void poll();
   return {
-    nodes: [me, them, myScore, theirScore, timer, face(o.avatar, at(133, 15, 263, 145)), face(o.found.opponent.avatar ?? "boy", at(1375, 15, 1505, 145)),
-      letter, category, word, input, hot(t.submit, at(1035, 702, 1270, 785), () => void submit()),
-      hot(t.leave, at(725, 820, 930, 868), () => void call({ p_leave: true })), end],
+    nodes: [...bodies, me, them, myScore, theirScore, timer, face(o.avatar, at(133, 15, 263, 145)), face(toAvatarId(o.found.opponent.avatar), at(1375, 15, 1505, 145)),
+      category, letter, word, input, hot(t.submit, at(1035, 702, 1270, 785), () => void submit()),
+      hot(t.leave, at(725, 820, 930, 868), () => void call({ p_leave: true }))],
     dispose: () => { disposed = true; clearTimeout(timerId); },
   };
 }
