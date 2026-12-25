@@ -427,3 +427,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .aw-form > .lw { pointer-events: none; }
 .lw-msg { flex-direction: column; border-radius: 1cqw; color: #ffe9b0; }
 .lw-msg:not(:empty) { background: #2a0a50; padding: 0 .6cqw; }
+
+.on-plate { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; color: #fff; font-weight: 800; background: #2c0b63; border-radius: 1.2cqw; direction: auto; }
+.on-me { width: 96px; height: 96px; border-radius: 50%; display: block; margin: 0 auto; }
+.on-spin { width: 44px; height: 44px; margin: 12px auto; border-radius: 50%; border: 5px solid #5a2bb0; border-top-color: #f0c24a; animation: on-spin 1s linear infinite; }
+@keyframes on-spin { to { transform: rotate(360deg); } }

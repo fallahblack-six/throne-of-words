@@ -32,6 +32,7 @@ import { loadVocabulary } from "./app/vocabulary-loader";
 import { NO_PAYMENT_PROVIDER } from "../shared/vip";
 import { buildVipScreen } from "./ui/vip-screen";
 import { el } from "./ui/dom";
+import { buildOnline } from "./ui/online-screens";
 import { buildProfileScreen } from "./ui/profile-screen";
 import { buildLoadingScreen } from "./ui/loading-screen";
 import { buildMatchScreen } from "./ui/match-screen";
@@ -41,7 +42,6 @@ import { buildCoinsScreen, buildDiamondsScreen } from "./ui/coins-screen";
 import { buildShopScreen } from "./ui/shop-screen";
 import { buildVsScreen } from "./ui/vs-screen";
 import { isRtl, makeT } from "./ui/strings";
-
 const LANG_KEY = "tow.lang";
 const readLang = (): LanguageCode => { try { return localStorage.getItem(LANG_KEY) === "en" ? "en" : "fa"; } catch { return "fa"; } };
 
@@ -74,7 +74,7 @@ export function startApp(root: HTMLElement): void {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onShop: shop, onVip: vip, onProfile: () => profile(), wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onOnline: online, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onShop: shop, onVip: vip, onProfile: () => profile(), wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
@@ -109,7 +109,6 @@ export function startApp(root: HTMLElement): void {
     show(d.root);
     dispose = d.dispose;
   };
-
   /** Achievements: progress follows real game events; each reward is received by the player through the central wallet. */
   const achievements = (): void => {
     applyLang();
@@ -147,6 +146,7 @@ export function startApp(root: HTMLElement): void {
     show(d.root);
     dispose = d.dispose;
   };
+  const online = (): void => { applyLang(); const v = buildOnline({ lang, avatar: loadAvatar(localStorage), wallet: economy.snapshot(), onBack: menu }); show(v.root); dispose = v.dispose; };
   /** Offline entry point: the VS screen comes first; nothing is charged until Start Game. */
   const vs = (): void => {
     applyLang();

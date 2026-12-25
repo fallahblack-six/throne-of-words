@@ -1,0 +1,5 @@
+{ "winCups": 5, "lossCups": 3,
+  "rooms": [
+    { "room": 1, "fee": 100, "cards": 5 }, { "room": 2, "fee": 500, "cards": 7 },
+    { "room": 3, "fee": 4000, "seconds": 60 }, { "room": 4, "fee": 20000, "cards": 11 },
+    { "room": 5, "fee": 100000, "cards": 13 } ] }

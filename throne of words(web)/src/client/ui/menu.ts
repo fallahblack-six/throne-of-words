@@ -14,6 +14,7 @@ export interface MenuActions {
   /** The profile picture (top left) follows the chosen avatar; the rest of the menu art stays as approved. */
   readonly avatar: AvatarId;
   readonly onOffline: () => void;
+  readonly onOnline: () => void;
   readonly onWheel: () => void;
   readonly onShop: () => void;
   readonly onVip: () => void;
@@ -60,7 +61,7 @@ export function buildMenu(a: MenuActions): { root: HTMLElement; dispose: () => v
     ...ROOM_CATALOG.map((room, i) => {
       const isOffline = room.id === "offline";
       return el("button", { class: "hot hot-room", "data-room": room.id, style: at(ROOM_RECTS[i]!, 14 + i),
-        "aria-label": isOffline ? `${t("offline")} ${t("playVsBot")}` : room.displayName, onclick: isOffline ? a.onOffline : soon });
+        "aria-label": isOffline ? `${t("offline")} ${t("playVsBot")}` : room.displayName, onclick: isOffline ? a.onOffline : room.id === "online-2-players" ? a.onOnline : soon });
     }),
     toast,
   );
