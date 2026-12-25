@@ -11,7 +11,7 @@ describe("online search", () => {
         : new Promise((r) => { answer = () => r({ data: { status: "found" }, error: null }); });
     };
     let found = false;
-    const cancel = searchOpponent(rpc, 1, () => { found = true; }, () => {});
+    const cancel = searchOpponent(rpc, 1, () => { found = true; }, () => {}, "en");
     const done = cancel();
     expect(calls).toEqual(["find_match"]);
     answer();

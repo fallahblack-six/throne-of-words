@@ -4,6 +4,8 @@ import type { LanguageCode } from "../../shared/vocabulary";
 import { searchOpponent, serverRpc, type Found } from "../app/matchmaking";
 import { avatarUrl } from "./avatar-art";
 import { el } from "./dom";
+import { buildOnlineMatch } from "./online-match";
+import { syncProfile } from "../app/supabase";
 import { ONLINE_TEXT } from "./online-strings";
 import { NAME_KEY } from "../app/leaderboard-store";
 import { pos, type Rect } from "./layout";
@@ -27,7 +29,8 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
   const t = ONLINE_TEXT[a.lang === "fa" ? "fa" : "en"];
   const root = el("div", { class: "dk" });
   let cancel: (() => Promise<void>) | null = null;
-  const stop = (): void => { void cancel?.(); cancel = null; };
+  let timer: ReturnType<typeof setTimeout> | undefined, leaveMatch: (() => void) | null = null;
+  const stop = (): void => { clearTimeout(timer); timer = undefined; leaveMatch?.(); leaveMatch = null; void cancel?.(); cancel = null; };
   const hot = (label: string, r: Rect, onclick: () => void): HTMLElement =>
     el("button", { class: "hot hot-join", style: at(r), "aria-label": label, title: label, onclick });
   const show = (bg: string, ...nodes: HTMLElement[]): void => {
@@ -50,9 +53,30 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
       el("img", { class: "on-me", src: avatarUrl(a.avatar, true), alt: "" }), el("p", { class: "msg" }, localStorage.getItem(NAME_KEY) ?? t.you),
       el("div", { class: "on-spin", "aria-hidden": "true" }), status,
       el("button", { class: "gbtn", onclick: () => rooms() }, t.cancel)));
-    cancel = searchOpponent(serverRpc, room, versus, (e) => {
+    cancel = searchOpponent(serverRpc, room, (x) => ((x as Found & { status: string }).status === "active" ? play(x) : versus(x)), (e) => {
       if (e === "network") status.textContent = t.network; else rooms(t[e]);
-    });
+    }, a.lang === "fa" ? "fa" : "en");
+  };
+
+  const play = (f: Found): void => {
+    clearTimeout(timer); cancel = null;
+    const done = (): void => { void syncProfile().finally(a.onBack); };
+    const m = buildOnlineMatch({ rpc: serverRpc, found: f, t, name: localStorage.getItem(NAME_KEY) ?? t.you, avatar: a.avatar, onDone: done });
+    leaveMatch = m.dispose;
+    show("match", ...m.nodes);
+  };
+
+  const ready = async (f: Found): Promise<void> => {
+    root.querySelector(".stage")?.append(plate(rect(600, 798, 1086, 912), t.waiting));
+    const ask = async (): Promise<void> => {
+      let status: string | undefined;
+      try { status = ((await serverRpc("ready_match", { p_match: f.match_id })).data as { status?: string } | null)?.status; } catch { /* retried */ }
+      if (!timer) return; // the player left this screen
+      if (status === "active") play(f);
+      else if (status === "cancelled") rooms(t.cancelled);
+      else timer = setTimeout(() => void ask(), 1000);
+    };
+    timer = setTimeout(() => void ask(), 0);
   };
 
   /** Level is removed; wins are not on the server yet, so the stats panels stay empty. */
@@ -61,7 +85,7 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
       face(a.avatar, rect(312, 205, 482, 375)), face(f.opponent.avatar ?? "boy", rect(1195, 205, 1365, 375)),
       plate(rect(245, 388, 548, 448), localStorage.getItem(NAME_KEY) ?? t.you), plate(rect(1130, 388, 1438, 448), f.opponent.name ?? `${t.player} ${f.opponent.player_code}`),
       plate(rect(240, 458, 552, 598), ""), plate(rect(1124, 458, 1440, 598), ""),
-      plate(rect(600, 798, 1086, 912), t.soon, 1.5));
+      hot(t.start, rect(600, 798, 1086, 912), () => { if (!timer) void ready(f); }));
   };
 
   rooms();
