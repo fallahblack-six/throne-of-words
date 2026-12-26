@@ -1,6 +1,6 @@
 """Restores the Pair of Six badge (bottom-left of the main menu) that the rebuilt menu art had partly erased.
 The complete badge is cut from the first approved menu art (menu-bg.webp) along its own black outline and
-pasted into the current art (menu-bg-v2 and its -en / -fa variants).
+pasted into the current art (menu-bg-v3 and its -en / -fa variants).
 Run from the web project folder: python3 tools/restore-menu-badge.py
 """
 import cv2, numpy as np
@@ -27,7 +27,7 @@ solid = cv2.dilate(solid, np.ones((3, 3), np.uint8))
 alpha = cv2.GaussianBlur(solid.astype(np.float32), (0, 0), 0.9)[..., None]
 np.save("/tmp/badge_alpha.npy", alpha)
 Image.fromarray((alpha[..., 0] * 255).astype(np.uint8)).save("/tmp/badge_mask.png")
-for name in ("menu-bg-v2", "menu-bg-v2-en", "menu-bg-v2-fa"):
+for name in ("menu-bg-v3", "menu-bg-v3-en", "menu-bg-v3-fa"):
     im = np.array(Image.open(D + name + ".webp").convert("RGB")).astype(np.float32)
     im[y0:y1, x0:x1] = im[y0:y1, x0:x1] * (1 - alpha) + crop * alpha
     Image.fromarray(np.clip(im, 0, 255).astype(np.uint8)).save(D + name + ".webp", quality=92, method=6)

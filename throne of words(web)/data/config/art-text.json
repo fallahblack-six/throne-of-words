@@ -1,7 +1,7 @@
 {
  "_rules": "English text painted on the approved art, by screen. The Persian art variant (<art>-fa.webp) is the same image with only these text areas erased (tools/clean-art.py); Persian text is then drawn in the same place. 'live' areas are erased in both languages (live values). Rects are in art pixels (1672x941).",
  "menu": {
-  "art": "menu-bg-v2",
+  "art": "menu-bg-v3",
   "live": [
    [
     1182,
