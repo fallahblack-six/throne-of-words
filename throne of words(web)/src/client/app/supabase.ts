@@ -3,6 +3,7 @@ import { ID_KEY } from "./identity-store";
 import { NAME_KEY } from "./leaderboard-store";
 import { AVATAR_KEY } from "./profile-store";
 import { ACCOUNT_KEY, remoteApply } from "./cloud-wallet";
+import { GUEST, switchAccount } from "./account-data";
 import { mergeProfile } from "../../shared/player/merge";
 
 /** The account that last used this device. */
@@ -28,6 +29,7 @@ export async function syncProfile(): Promise<void> {
     const db = await supabase();
     const user = (await db.auth.getSession()).data.session?.user;
     if (!user) return;
+    if (switchAccount(localStorage, user.id)) { window.location.reload(); return; }
     const { data } = await db.from("profiles").select("player_code,name,avatar").eq("id", user.id).single();
     if (!data) return;
     const next = mergeProfile(localStorage.getItem(OWNER_KEY), user.id,
@@ -69,7 +71,8 @@ export async function signOut(): Promise<boolean> {
     await syncProfile();
     if ((await (await supabase()).auth.signOut({ scope: "local" })).error) return false;
     localStorage.removeItem(ACCOUNT_KEY);
-    window.dispatchEvent(new CustomEvent("tow:wallet"));
+    if (switchAccount(localStorage, GUEST)) window.location.reload();
+    else window.dispatchEvent(new CustomEvent("tow:wallet"));
     return true;
   } catch { return false; }
 }
