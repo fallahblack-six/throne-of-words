@@ -41,11 +41,25 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
 
   const rooms = (message = ""): void => {
     stop();
-    show("rooms", hot(t.back, rect(30, 22, 260, 92), a.onBack),
+    show(a.lang === "fa" ? "rooms-fa" : "rooms", ...(a.lang === "fa" ? faLabels() : []), hot(t.back, rect(30, 22, 260, 92), a.onBack),
       plate(rect(1210, 38, 1284, 74), String(a.wallet.coins)), plate(rect(1412, 38, 1458, 74), String(a.wallet.diamonds)),
       plate(rect(1586, 38, 1642, 74), String(a.wallet.cups)),
       ...[82, 405, 724, 1042, 1365].map((x, i) => hot(`${t.join} ${i + 1}`, rect(x, 718, x + 228, 796), () => search(config.rooms[i]!.room))),
       ...(message ? [plate(rect(486, 840, 1186, 912), message)] : []));
+  };
+
+  /** Persian words for the rooms art, written where the English ones were painted. */
+  const faLabels = (): HTMLElement[] => {
+    const word = (cx: number, y0: number, y1: number, half: number, value: string, size: number): HTMLElement => {
+      const n = plate(rect(cx - half, y0, cx + half, y1), value, size); n.setAttribute("dir", "rtl"); return n;
+    };
+    return [word(172, 34, 76, 60, t.back, 2), word(867, 150, 204, 160, t.roomsTitle, 2.8),
+      ...[195, 519, 837, 1156, 1479].flatMap((x, i) => {
+        const r = config.rooms[i]!, goal = r.cards ? `${r.cards.toLocaleString("fa-IR")} ${t.cards}` : t.minute;
+        const prize = word(x, 612, 647, 80, t.prize, 1.7);
+        prize.style.color = "#ffe14a";
+        return [word(x, 304, 346, 100, `${t.room} ${(i + 1).toLocaleString("fa-IR")}`, 2), word(x, 502, 538, 100, goal, 1.7), prize, word(x, 732, 776, 80, t.joinShort, 2.1)];
+      })];
   };
 
   const search = (room: number): void => {
