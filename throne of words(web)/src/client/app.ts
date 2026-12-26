@@ -32,7 +32,7 @@ import { loadVocabulary } from "./app/vocabulary-loader";
 import { NO_PAYMENT_PROVIDER } from "../shared/vip";
 import { buildVipScreen } from "./ui/vip-screen";
 import { el } from "./ui/dom";
-import type { Match } from "./app/friends"; import { buildFriendsScreen } from "./ui/friends-screen"; import { startFriendsNotice } from "./ui/friends-notice";
+import type { Match } from "./app/friends"; import { buildFriendsScreen } from "./ui/friends-screen"; import { startFriendsNotice } from "./ui/friends-notice"; import { buildExitScreen } from "./ui/exit-screen";
 import { buildOnline } from "./ui/online-screens";
 import { buildProfileScreen } from "./ui/profile-screen";
 import { buildLoadingScreen } from "./ui/loading-screen";
@@ -75,7 +75,7 @@ export function startApp(root: HTMLElement): void {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onOnline: () => online(), onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onFriends: friends, onShop: shop, onVip: vip, onProfile: () => profile(), wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onOnline: () => online(), onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onFriends: friends, onExit: () => show(buildExitScreen({ lang, onStay: menu, onMute: () => audio.apply({ ...settings, music: false }), onReturn: () => { audio.apply(settings); menu(); } })), onShop: shop, onVip: vip, onProfile: () => profile(), wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);

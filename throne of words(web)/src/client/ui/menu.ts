@@ -25,6 +25,7 @@ export interface MenuActions {
   readonly onAchievements: () => void;
   readonly onLeaderboard: () => void;
   readonly onFriends: () => void;
+  readonly onExit: () => void;
   readonly onToggleLanguage: () => void;
   /** Opens Settings (the guide when started from How to Play). */
   readonly onSettings: (view?: "guide") => void;
@@ -52,6 +53,7 @@ export function buildMenu(a: MenuActions): { root: HTMLElement; dispose: () => v
   };
   const action: Record<string, () => void> = { language: a.onToggleLanguage, settings: () => a.onSettings(), wheel: a.onWheel, freeCoins: a.onFreeCoins, dailyRewards: a.onDailyRewards, achievements: a.onAchievements, leaderboard: a.onLeaderboard, shop: a.onShop, vip: a.onVip };
   action.friends = a.onFriends;
+  action.exit = a.onExit;
 
   const stage = el("div", { class: "stage", role: "region", "aria-label": t("mainMenu") },
     el("h1", { class: "sr-only" }, "Throne of Words"),
