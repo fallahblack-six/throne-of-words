@@ -445,3 +445,48 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .w8-modal .w8-prize img { height: clamp(36px, 5cqw, 64px); }
 .w8-modal .w8-prize strong { font-size: 1.2em; }
 .w8-modal .gbtn { min-height: 36px; padding: 6px 18px; }
+
+/* Friends: live content over the cleaned reference art. */
+.fr-stage { color: #fff; font-weight: 700; font-family: Georgia, "Vazirmatn", serif; background: var(--bg) center / 100% 100% no-repeat; }
+.fr-stage > * { position: absolute; box-sizing: border-box; margin: 0; }
+.fr-stage > [hidden] { display: none; }
+.fr-title { display: flex; align-items: center; justify-content: center; font-size: 3.7cqw; color: #ffd75a; text-shadow: 0 .08em 0 #5a2a00; }
+.fr-back, .fr-input { font: inherit; color: #fff; background: transparent; border: 0; }
+.fr-back { font-size: 2cqw; border-radius: 3cqw; cursor: pointer; padding-left: 3cqw; }
+.fr-input { font-size: 1.4cqw; padding: 0 1cqw; user-select: text; min-width: 0; }
+.fr-input::placeholder { color: #d9ccf0; }
+.fr-count { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; font-size: 1.2cqw; }
+.fr-count b { font-size: 2cqw; }
+.fr-head { display: flex; align-items: center; color: #241000; font-size: 1.4cqw; white-space: nowrap; }
+.fr-list { display: flex; flex-direction: column; gap: .5cqw; overflow-y: auto; scrollbar-width: thin; }
+.fr-row { display: flex; align-items: center; gap: .6cqw; flex: none; height: 7.1cqw; padding: 0 .7cqw; border: 1px solid #7a3fc0; border-radius: .9cqw; background: #2a0c52; }
+.fr-small .fr-row, .fr-pop .fr-row { height: 4.9cqw; }
+.fr-face { width: 5.6cqw; height: 5.6cqw; flex: none; border-radius: 50%; object-fit: cover; border: .25cqw solid #f0c24a; }
+.fr-small .fr-face, .fr-pop .fr-face { width: 4.2cqw; height: 4.2cqw; }
+.fr-who { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: start; }
+.fr-name { font-size: 1.45cqw; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fr-small .fr-name, .fr-pop .fr-name { font-size: 1.2cqw; }
+.fr-sub { font-size: .95cqw; color: #d9ccf0; }
+.fr-on { color: #4dff5a; } .fr-on::before, .fr-off::before { content: "● "; }
+.fr-btn { display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 6.6cqw; height: 3.1cqw; padding: 0 .6cqw; font: inherit; font-size: 1.05cqw; color: #fff; border: .14cqw solid #f0c24a; border-radius: .7cqw; cursor: pointer; white-space: nowrap; }
+button.fr-btn:hover:not(:disabled) { filter: brightness(1.25); }
+.fr-btn:disabled { opacity: .5; cursor: default; }
+.fr-list:not(.fr-small) .fr-btn { height: 4cqw; }
+.fr-wide { min-width: 12cqw; } .fr-list .fr-icon { min-width: 0; width: 4cqw; padding: 0; font-size: 1.8cqw; }
+.fr-purple { background: linear-gradient(#7b22c9, #4a0d86); } .fr-green { background: linear-gradient(#27a51e, #0f6a0c); }
+.fr-red { background: linear-gradient(#d51a24, #8c0611); } .fr-grey { background: #4a3a72; border-color: #a99ccc; }
+.fr-pager { display: flex; direction: ltr; align-items: center; justify-content: center; gap: 1.4cqw; font-size: 1.7cqw; }
+.fr-pager .fr-btn { min-width: 3.4cqw; }
+.fr-empty { text-align: center; color: #c9bbe6; font-size: 1.2cqw; margin: 1cqw; }
+.fr-note { text-align: center; font-size: 1.1cqw; color: #ffe14a; pointer-events: none; text-shadow: 0 0 .4cqw #000, 0 0 .4cqw #000; }
+.fr-pop, .fr-dialog { z-index: 3; background: #1c0738; border: .2cqw solid #f0c24a; border-radius: 1cqw; overflow-y: auto; padding: .6cqw; }
+.fr-pop { display: flex; flex-direction: column; gap: .4cqw; }
+.fr-close { align-self: flex-end; min-width: 3cqw; height: 2.2cqw; }
+.fr-dialog { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7cqw; font-size: 1.5cqw; }
+.fr-dialog p { margin: 0; text-align: center; }
+.fr-dialog .fr-btn { min-width: 20cqw; }
+.fr-toast { position: fixed; z-index: 20; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 12px 20px; font: 700 15px "Vazirmatn", sans-serif; color: #fff; background: #4a0d86; border: 2px solid #f0c24a; border-radius: 12px; cursor: pointer; }
+.fr-list.fr-small { gap: .3cqw; }
+.fr-small .fr-row { height: 4.35cqw; } .fr-small .fr-face { width: 3.7cqw; height: 3.7cqw; }
+.fr-stage > .fr-input { border: .14cqw solid #f0c24a; border-radius: 2cqw; background: #1c0738; }
+.fr-stage > input.fr-input:first-of-type { border: 0; background: transparent; }

@@ -16,6 +16,8 @@ export interface OnlineActions {
   readonly lang: LanguageCode; readonly avatar: AvatarId;
   readonly wallet: { readonly coins: number; readonly diamonds: number; readonly cups: number };
   readonly onBack: () => void;
+  /** A match already made by a friend invite: opens on VS instead of the rooms. */
+  readonly invited?: Found & { readonly status: string };
 }
 
 const rect = (x0: number, y0: number, x1: number, y1: number): Rect => ({ x0, y0, x1, y1 });
@@ -112,6 +114,6 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
     plate(rect(760, 808, 1000, 866), t.start, 2.4),
     hot(t.start, rect(600, 798, 1086, 912), () => { if (!timer) void ready(f); }));
 
-  rooms();
+  if (a.invited) versus(a.invited); else rooms();
   return { root, dispose: stop };
 }

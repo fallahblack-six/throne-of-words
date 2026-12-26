@@ -32,6 +32,7 @@ import { loadVocabulary } from "./app/vocabulary-loader";
 import { NO_PAYMENT_PROVIDER } from "../shared/vip";
 import { buildVipScreen } from "./ui/vip-screen";
 import { el } from "./ui/dom";
+import type { Match } from "./app/friends"; import { buildFriendsScreen } from "./ui/friends-screen"; import { startFriendsNotice } from "./ui/friends-notice";
 import { buildOnline } from "./ui/online-screens";
 import { buildProfileScreen } from "./ui/profile-screen";
 import { buildLoadingScreen } from "./ui/loading-screen";
@@ -67,14 +68,14 @@ export function startApp(root: HTMLElement): void {
   const saveLang = (code: LanguageCode): void => { lang = code; try { localStorage.setItem(LANG_KEY, lang); } catch { /* ignore */ } };
   let dispose: (() => void) | null = null;
 
-  const show = (node: HTMLElement): void => { dispose?.(); dispose = null; root.replaceChildren(node); };
+  const show = (node: HTMLElement): void => { document.querySelector(".fr-toast")?.remove(); dispose?.(); dispose = null; root.replaceChildren(node); };
   const applyLang = (): void => { document.documentElement.lang = lang; document.documentElement.dir = isRtl(lang) ? "rtl" : "ltr"; };
 
   const menu = (): void => {
     applyLang();
     const m = buildMenu({
       avatar: loadAvatar(localStorage),
-      lang, onOffline: vs, onOnline: online, onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onShop: shop, onVip: vip, onProfile: () => profile(), wallet: economy, onSettings: (view) => openSettings(view),
+      lang, onOffline: vs, onOnline: () => online(), onWheel: wheel, onFreeCoins: freeCoins, onDailyRewards: dailyRewards, onAchievements: achievements, onLeaderboard: leaderboard, onFriends: friends, onShop: shop, onVip: vip, onProfile: () => profile(), wallet: economy, onSettings: (view) => openSettings(view),
       onToggleLanguage: () => { saveLang(lang === "fa" ? "en" : "fa"); menu(); },
     });
     show(m.root);
@@ -116,14 +117,11 @@ export function startApp(root: HTMLElement): void {
     show(v.root);
     dispose = v.dispose;
   };
-
   const leaderboard = (): void => { applyLang(); const v = openTop(lang, menu); show(v.root); dispose = v.dispose; };
-
   /** VIP: stored rewards work; direct buying waits for a real gateway. */
   const vip = (): void => { applyLang(); const v = buildVipScreen({ lang, words: wordLock, payments: NO_PAYMENT_PROVIDER, wallet: economy, onBack: menu }); show(v.root); dispose = v.dispose; };
   /** Shop main page: display only, nothing can be bought yet. */
   const shop = (): void => { applyLang(); const s = buildShopScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: menu, onCoins: coins, onDiamonds: diamonds, onAvatars: avatars }); show(s.root); dispose = s.dispose; };
-
   const avatars = (): void => openAvatars(shop);
   const openAvatars = (back: () => void, onSelected?: () => void): void => {
     applyLang();
@@ -132,7 +130,6 @@ export function startApp(root: HTMLElement): void {
     show(v.root);
     dispose = v.dispose;
   };
-
   const profile = (): void => { applyLang(); const v = buildProfileScreen({ lang, avatar: loadAvatar(localStorage), stats: achievementsService.stats(), wallet: economy, storage: localStorage, onBack: menu, onAvatars: () => openAvatars(profile, profile) }); show(v.root); dispose = v.dispose; };
   const coins = (): void => {
     applyLang();
@@ -146,7 +143,8 @@ export function startApp(root: HTMLElement): void {
     show(d.root);
     dispose = d.dispose;
   };
-  const online = (): void => { applyLang(); const v = buildOnline({ lang, avatar: loadAvatar(localStorage), wallet: economy.snapshot(), onBack: menu }); show(v.root); dispose = v.dispose; };
+  const friends = (): void => { applyLang(); const v = buildFriendsScreen({ lang, onBack: menu, onMatch: (m) => online(m) }); show(v.root); dispose = v.dispose; };
+  const online = (invited?: Match): void => { applyLang(); const v = buildOnline({ ...(invited && { invited }), lang, avatar: loadAvatar(localStorage), wallet: economy.snapshot(), onBack: menu }); show(v.root); dispose = v.dispose; };
   /** Offline entry point: the VS screen comes first; nothing is charged until Start Game. */
   const vs = (): void => {
     applyLang();
@@ -188,6 +186,7 @@ export function startApp(root: HTMLElement): void {
   window.addEventListener("tow:wallet", (e) => { const b = (e as CustomEvent).detail; if (b) economy.adopt(b); else economy.refresh(); });
   window.addEventListener("storage", (e) => { if (e.key === WALLET_KEY) economy.refresh(); });
 
+  startFriendsNotice(root, () => lang, friends);
   // Startup: real preloading of the art and the word bank behind the Loading screen.
   const base = import.meta.env.BASE_URL;
   const urls = PRELOAD_ART.map((n) => new URL(`${base}assets/${n}.webp`, document.baseURI).href);
