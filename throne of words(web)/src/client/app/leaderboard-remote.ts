@@ -8,7 +8,9 @@ export const remoteLeaderboard = (playerId: string, calendar: CalendarConfig, no
   fetch: async (period) => {
     if (!BACKEND_CONFIGURED) return null;
     const db = await supabase();
-    const since = period === "all" ? null : new Date(periodStart(period, now(), calendar)).toISOString();
+    // "week" is the last 7 days, so the table does not empty itself every Saturday
+    const from = period === "week" ? now() - 7 * 86_400_000 : periodStart(period, now(), calendar);
+    const since = period === "all" ? null : new Date(from).toISOString();
     const { data, error } = await db.rpc("leaderboard", { p_since: since });
     if (error) return null;
     return (data as Row[]).map((r) => ({ playerId: r.is_me ? playerId : r.player_code, name: r.name ?? r.player_code, cups: r.cups, rank: r.rank }));
