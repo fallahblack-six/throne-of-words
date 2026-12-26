@@ -46,9 +46,12 @@ export function buildProfileScreen(o: ProfileOptions): { root: HTMLElement; disp
   dialog.append(input, error, el("button", { class: "gbtn", onclick: save }, s.save), el("button", { class: "gbtn alt", onclick: close }, s.cancel));
   const open = (): void => { input.value = displayName(""); error.textContent = ""; dialog.classList.add("show"); input.focus(); };
 
+  const vote = (kind: "up" | "down", icon: string): HTMLElement =>
+    el("span", { class: `pf-vote ${kind}` }, el("i", { "aria-hidden": "true" }, icon), el("b", { "data-vote": kind }, "—"));
   const rows = [408, 486, 563, 640, 716].flatMap((y, i) => [
     text("pf-label", box(760, y, 1285, y + 48), `${s.stats[i]!}:`),
-    el("div", { class: "pf pf-num", style: box(1320, y, 1462, y + 48), "data-stat": i }, "—"),
+    i === 0 ? el("div", { class: "pf pf-num pf-votes", style: box(1240, y, 1462, y + 48), dir: "ltr" }, vote("up", "👍"), vote("down", "👎"))
+      : el("div", { class: "pf pf-num", style: box(1320, y, 1462, y + 48), "data-stat": i }, "—"),
   ]);
   const hot = (rect: string, label: string, onclick: () => void): HTMLElement =>
     el("button", { class: "hot", style: rect, "aria-label": label, onclick });
@@ -67,9 +70,11 @@ export function buildProfileScreen(o: ProfileOptions): { root: HTMLElement; disp
     hot(box(1192, 202, 1478, 284), s.rename, open), hot(box(28, 828, 380, 918), s.back, o.onBack),
     dialog);
   // Online matches only, counted by the server; a dash stays when signed out or unreachable.
-  friendsRpc<Record<"cups" | "matches" | "wins" | "losses" | "words", number>>("my_online_stats").then((st) => {
-    [st.cups, st.matches, st.wins, st.losses, st.words].forEach((n, i) => { const node = stage.querySelector(`[data-stat="${i}"]`); if (node) node.textContent = n.toLocaleString("en-US"); });
+  friendsRpc<Record<"likes" | "dislikes" | "matches" | "wins" | "losses" | "words", number>>("my_online_stats").then((st) => {
+    const set = (at: string, n: number | undefined): void => { const node = stage.querySelector(at); if (node && n !== undefined) node.textContent = n.toLocaleString("en-US"); };
+    [st.matches, st.wins, st.losses, st.words].forEach((n, i) => set(`[data-stat="${i + 1}"]`, n));
+    set('[data-vote="up"]', st.likes); set('[data-vote="down"]', st.dislikes);
   }, () => {});
-  const art = new URL(`${import.meta.env.BASE_URL}assets/desktop/profile-bg.webp`, document.baseURI).href;
+  const art = new URL(`${import.meta.env.BASE_URL}assets/desktop/profile-bg-v2.webp`, document.baseURI).href;
   return { root: el("div", { class: "dk", style: `--bg:url(${art})` }, stage), dispose: counters.dispose };
 }

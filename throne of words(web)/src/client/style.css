@@ -490,3 +490,8 @@ button.fr-btn:hover:not(:disabled) { filter: brightness(1.25); }
 .fr-small .fr-row { height: 4.35cqw; } .fr-small .fr-face { width: 3.7cqw; height: 3.7cqw; }
 .fr-stage > .fr-input { border: .14cqw solid #f0c24a; border-radius: 2cqw; background: #1c0738; }
 .fr-stage > input.fr-input:first-of-type { border: 0; background: transparent; }
+/* Profile: the thumbs are flat shapes in one colour each (emoji are yellow by default). */
+.pf-votes { gap: 1.2cqw; justify-content: flex-end; font-size: 2cqw; }
+.pf-vote { display: inline-flex; align-items: center; gap: .35cqw; }
+.pf-vote i { font-style: normal; color: transparent; }
+.pf-vote.up i { text-shadow: 0 0 0 #35e04a; } .pf-vote.down i { text-shadow: 0 0 0 #ff3b3b; }

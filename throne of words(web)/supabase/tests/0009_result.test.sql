@@ -19,6 +19,6 @@ select pg_temp.u('c'); select pg_temp.ok((after_match(:'m','look')->>'asked')::b
 select after_match(:'m','rematch')->'match'->>'match_id' as n \gset
 select pg_temp.u('d'); select pg_temp.ok(after_match(:'m','look')->'match'->>'match_id' = :'n', 'same rematch for both');
 select ready_match(:'n'); select pg_temp.u('c'); select pg_temp.ok(ready_match(:'n')->>'status' = 'active', 'rematch starts');
-select pg_temp.u('d'); select pg_temp.ok(my_online_stats()->>'wins' = '1' and my_online_stats()->>'matches' = '1' and my_online_stats()->>'cups' = '5', 'winner stats');
+select pg_temp.u('d'); select pg_temp.ok(my_online_stats()->>'wins' = '1' and my_online_stats()->>'matches' = '1', 'winner stats');
 select pg_temp.u('c'); select pg_temp.ok(my_online_stats()->>'losses' = '1', 'loser stats');
 select pg_temp.u('e'); select pg_temp.ok(my_online_stats()->>'matches' = '0', 'no online match, nothing counted');
