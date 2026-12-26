@@ -2,7 +2,7 @@ import { toAvatarId, type AvatarId } from "../../shared/player/avatar";
 import type { Found, Rpc } from "../app/matchmaking";
 import { avatarUrl, standIn } from "./avatar-art";
 import { pos } from "./layout";
-import { PLAY_CATEGORY_EMBLEM, PLAY_LETTER_EMBLEM, PLAY_LETTER_EMBLEM_FA } from "./match-screen";
+import { PLAY_CATEGORY_EMBLEM } from "./match-screen";
 import { categoryEmblemUrl } from "./category-emblem";
 import { el } from "./dom";
 import { letterEmblemUrl } from "./letter-emblem";
@@ -14,6 +14,9 @@ export interface State {
   result: "win" | "loss" | "draw" | null; accepted: boolean;
 }
 
+/** Online only: enlarged so the letter is as tall as the category emblem (the letter canvases have wide margins). */
+const LETTER_EN = { x0: 756, y0: 235, x1: 1239, y1: 660 } as const;
+const LETTER_FA = { x0: 730, y0: 94, x1: 1264, y1: 670 } as const;
 /** Narrower than Offline so neither body covers the word bar. */
 const ONLINE_STAND = { cx: 205, bottom: 872, height: 660 } as const;
 /** Match art is 1692 x 930. */
@@ -35,7 +38,7 @@ export function buildOnlineMatch(o: {
   const face = (id: string, style: string): HTMLElement => el("img", { class: "pf-face", src: avatarUrl(id as AvatarId, true), alt: "", style });
 
   /** Same emblem slots as the Offline screen. */
-  const place = (img: HTMLElement, r: typeof PLAY_LETTER_EMBLEM): void => img.setAttribute("style", Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";"));
+  const place = (img: HTMLElement, r: typeof PLAY_CATEGORY_EMBLEM): void => img.setAttribute("style", Object.entries(pos(r)).map(([k, v]) => `${k}:${v}`).join(";"));
   const art = new URL(`${import.meta.env.BASE_URL}assets/online/match.webp`, document.baseURI).href;
   const bodies = [...standIn(o.avatar, art, ONLINE_STAND), ...standIn(toAvatarId(o.found.opponent.avatar), art, { ...ONLINE_STAND, cx: 1672 - ONLINE_STAND.cx })];
   let card = 0, over = false, busy = false, timerId: ReturnType<typeof setTimeout> | undefined, disposed = false;
@@ -46,7 +49,7 @@ export function buildOnlineMatch(o: {
       card = s.card_no; input.value = ""; input.dir = s.lang === "fa" ? "rtl" : "ltr";
       letter.src = letterEmblemUrl(s.letter, s.lang) ?? ""; letter.alt = s.letter;
       category.src = categoryEmblemUrl(s.category) ?? ""; category.alt = s.category;
-      place(category, PLAY_CATEGORY_EMBLEM); place(letter, s.lang === "fa" ? PLAY_LETTER_EMBLEM_FA : PLAY_LETTER_EMBLEM);
+      place(category, PLAY_CATEGORY_EMBLEM); place(letter, s.lang === "fa" ? LETTER_FA : LETTER_EN);
       input.focus();
     }
     word.hidden = !s.last_word;

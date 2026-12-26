@@ -428,12 +428,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .lw-msg { flex-direction: column; border-radius: 1cqw; color: #ffe9b0; }
 .lw-msg:not(:empty) { background: #2a0a50; padding: 0 .6cqw; }
 
-.on-plate { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; color: #fff; font-weight: 800; background: #2c0b63; border-radius: 1.2cqw; direction: auto; }
+.on-plate { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; color: #fff; font-weight: 800; direction: auto; text-shadow: 0 .15em .3em #14002f, 0 0 .2em #14002f; pointer-events: none; }
 .on-me { width: 96px; height: 96px; border-radius: 50%; display: block; margin: 0 auto; }
 .on-spin { width: 44px; height: 44px; margin: 12px auto; border-radius: 50%; border: 5px solid #5a2bb0; border-top-color: #f0c24a; animation: on-spin 1s linear infinite; }
 @keyframes on-spin { to { transform: rotate(360deg); } }
 .on-card { position: absolute; object-fit: contain; }
-.on-input { position: absolute; border: 0; border-radius: 1.4cqw; background: #2c0b63; color: #fff; text-align: center; font-size: 2.4cqw; -webkit-user-select: text; user-select: text; }
+.on-input { position: absolute; border: 0; border-radius: 1.4cqw; background: transparent; color: #fff; text-align: center; font-size: 2.4cqw; -webkit-user-select: text; user-select: text; }
 .on-input.on-bad { outline: .3cqw solid #ff4d5e; }
 .on-end { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; }
 .on-plate[hidden] { display: none; }

@@ -1,5 +1,5 @@
-import type { AvatarId } from "../../shared/player/avatar";
-import { avatarUrl } from "./avatar-art";
+import { toAvatarId, type AvatarId } from "../../shared/player/avatar";
+import { avatarUrl, standIn } from "./avatar-art";
 import { el } from "./dom";
 import type { ONLINE_TEXT } from "./online-strings";
 
@@ -17,7 +17,9 @@ const plate = (style: string, value: string, size = 4): HTMLElement =>
 
 export function buildOnlineResult(o: ResultInfo): HTMLElement {
   const { t } = o, lost = o.result === "loss";
-  const art = new URL(`${import.meta.env.BASE_URL}assets/online/${lost ? "lose" : "win"}.webp`, document.baseURI).href;
+  const blank = o.fa || o.result === "draw" ? "-blank" : "";
+  const art = new URL(`${import.meta.env.BASE_URL}assets/online/${lost ? "lose" : "win"}${blank}.webp`, document.baseURI).href;
+  const body = (id: AvatarId, cx: number): HTMLElement[] => standIn(id, art, { cx, bottom: 700, height: 560 }, [], { w: 835, h: 941 });
   const face = (id: string, x: number): HTMLElement => el("img", { class: "pf-face", src: avatarUrl(id as AvatarId, true), alt: "", style: box(x - 65, 498, x + 65, 628) });
   const note = plate(box(120, 900, 715, 938), "", 3);
   note.hidden = true;
@@ -27,8 +29,10 @@ export function buildOnlineResult(o: ResultInfo): HTMLElement {
   const coins = o.result === "win" ? `+${o.fee * 2}` : lost ? `-${o.fee}` : "0";
   const card = el("div", { class: "rs-card", role: "dialog", "aria-label": t[o.result] },
     el("img", { class: "rs-img", src: art, alt: "", style: "inset:0;width:100%;height:100%" }),
-    plate(box(100, 28, 298, 112), o.me.name, 3.4), plate(box(538, 28, 738, 112), o.them.name, 3.4), plate(box(312, 22, 522, 76), ""),
-    ...(o.fa || o.result === "draw" ? [plate(box(210, 405, 625, 488), t[o.result], 5)] : []),
+    ...body(o.me.avatar, 150), ...body(toAvatarId(o.them.avatar), 685),
+    el("img", { class: "rs-img", src: art.replace(".webp", "-front.webp"), alt: "", style: "inset:0;width:100%;height:100%;pointer-events:none" }),
+    plate(box(100, 28, 298, 112), o.me.name, 3.4), plate(box(538, 28, 738, 112), o.them.name, 3.4),
+    ...(o.fa || o.result === "draw" ? [plate(box(210, 405, 625, 488), t.titles[o.result], 7), ...(lost ? [plate(box(228, 612, 610, 640), "", 2)] : [])] : []),
     face(o.me.avatar, 164), face(o.them.avatar, lost ? 678 : 693),
     plate(box(262, 505, 408, 548), o.me.name, 3.4), plate(box(448, 505, 600, 548), o.them.name, 3.4),
     plate(box(262, 552, 408, 612), String(o.mine), 6), plate(box(448, 552, 600, 612), String(o.theirs), 6),

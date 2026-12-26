@@ -51,7 +51,7 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
   const search = (room: number): void => {
     const status = plate(rect(1130, 388, 1438, 448), t.searching);
     vs(status, el("div", { class: "on-spin", style: `position:absolute;${at(rect(1220, 230, 1340, 350))}` }),
-      plate(rect(600, 798, 1086, 912), t.cancel), hot(t.cancel, rect(600, 798, 1086, 912), () => rooms()));
+      plate(rect(760, 808, 1000, 866), t.cancel, 2.4), hot(t.cancel, rect(600, 798, 1086, 912), () => rooms()));
     cancel = searchOpponent(serverRpc, room, (x) => ((x as Found & { status: string }).status === "active" ? play(x) : versus(x)), (e) => {
       if (e === "network") status.textContent = t.network; else rooms(t[e]);
     }, a.lang === "fa" ? "fa" : "en");
@@ -72,7 +72,8 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
   };
 
   const ready = async (f: Found): Promise<void> => {
-    root.querySelector(".stage")?.append(plate(rect(600, 798, 1086, 912), t.waiting));
+    const label = [...root.querySelectorAll(".on-plate")].find((n) => n.textContent === t.start);
+    if (label) label.textContent = t.waiting;
     const ask = async (): Promise<void> => {
       let status: string | undefined;
       try { status = ((await serverRpc("ready_match", { p_match: f.match_id })).data as { status?: string } | null)?.status; } catch { /* retried */ }
@@ -88,12 +89,13 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
   const vs = (...opponent: HTMLElement[]): void => {
     show("vs", hot(t.back, rect(28, 18, 245, 95), () => rooms()), hot(t.home, rect(1438, 18, 1648, 95), a.onBack),
       face(a.avatar, rect(312, 205, 482, 375)), plate(rect(245, 388, 548, 448), localStorage.getItem(NAME_KEY) ?? t.you),
-      plate(rect(240, 458, 552, 598), ""), plate(rect(1124, 458, 1440, 598), ""), ...opponent);
+      ...opponent);
     root.querySelector(".stage")?.classList.add("on-vs");
   };
 
   const versus = (f: Found): void => vs(face(toAvatarId(f.opponent.avatar), rect(1195, 205, 1365, 375)),
     plate(rect(1130, 388, 1438, 448), f.opponent.name ?? `${t.player} ${f.opponent.player_code}`),
+    plate(rect(760, 808, 1000, 866), t.start, 2.4),
     hot(t.start, rect(600, 798, 1086, 912), () => { if (!timer) void ready(f); }));
 
   rooms();
