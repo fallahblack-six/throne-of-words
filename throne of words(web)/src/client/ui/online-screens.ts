@@ -74,13 +74,15 @@ export function buildOnline(a: OnlineActions): { root: HTMLElement; dispose: () 
   };
 
   const play = (f: Found): void => {
-    clearTimeout(timer); cancel = null;
+    clearTimeout(timer); timer = undefined; cancel = null;
     const name = localStorage.getItem(NAME_KEY) ?? t.you;
     const done = (x: State): void => {
       void syncProfile();
       if (!x.result) return rooms(t.cancelled);
-      root.replaceChildren(buildOnlineResult({ result: x.result, mine: x.mine, theirs: x.theirs, fee: config.rooms[x.room - 1]!.fee, t, fa: a.lang === "fa",
-        me: { name, avatar: a.avatar }, them: { name: f.opponent.name ?? f.opponent.player_code, avatar: toAvatarId(f.opponent.avatar) }, onMenu: a.onBack }));
+      const r = buildOnlineResult({ matchId: f.match_id, onRematch: (m) => { leaveMatch = null; versus(m); void ready(m); }, result: x.result, mine: x.mine, theirs: x.theirs, fee: config.rooms[x.room - 1]!.fee, t, fa: a.lang === "fa",
+        me: { name, avatar: a.avatar }, them: { name: f.opponent.name ?? f.opponent.player_code, avatar: toAvatarId(f.opponent.avatar) }, onMenu: a.onBack });
+      leaveMatch = r.dispose;
+      root.replaceChildren(r.root);
     };
     const m = buildOnlineMatch({ rpc: serverRpc, found: f, t, name, avatar: a.avatar, onDone: done });
     leaveMatch = m.dispose;

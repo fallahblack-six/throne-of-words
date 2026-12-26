@@ -1,12 +1,15 @@
 import { toAvatarId, type AvatarId } from "../../shared/player/avatar";
 import { avatarUrl, standIn } from "./avatar-art";
 import { el } from "./dom";
+import type { Match } from "../app/friends";
+import { resultActions } from "./result-actions";
 import type { ONLINE_TEXT } from "./online-strings";
 
 export interface ResultInfo {
   readonly result: "win" | "loss" | "draw"; readonly mine: number; readonly theirs: number; readonly fee: number;
   readonly me: { name: string; avatar: AvatarId }; readonly them: { name: string; avatar: string };
   readonly t: (typeof ONLINE_TEXT)["fa" | "en"]; readonly fa: boolean; readonly onMenu: () => void;
+  readonly matchId: string; readonly onRematch: (m: Match) => void;
 }
 
 /** Each half of the approved online result art is 835 x 941. */
@@ -15,7 +18,7 @@ const box = (x0: number, y0: number, x1: number, y1: number): string =>
 const plate = (style: string, value: string, size = 4): HTMLElement =>
   el("div", { class: "on-plate", style: `${style};font-size:${size}cqw` }, value);
 
-export function buildOnlineResult(o: ResultInfo): HTMLElement {
+export function buildOnlineResult(o: ResultInfo): { root: HTMLElement; dispose: () => void } {
   const { t } = o, lost = o.result === "loss";
   const blank = o.fa || o.result === "draw" ? "-blank" : "";
   const art = new URL(`${import.meta.env.BASE_URL}assets/online/${lost ? "lose" : "win"}${blank}.webp`, document.baseURI).href;
@@ -25,7 +28,7 @@ export function buildOnlineResult(o: ResultInfo): HTMLElement {
   note.hidden = true;
   const hot = (label: string, style: string, onclick: () => void): HTMLElement =>
     el("button", { class: "hot hot-join", style, "aria-label": label, title: label, onclick });
-  const soon = (): void => { note.hidden = false; note.textContent = t.soon; };
+  const act = resultActions(o.matchId, o.fa, (text) => { note.hidden = false; note.textContent = text; }, o.onRematch);
   const coins = o.result === "win" ? `+${o.fee * 2}` : lost ? `-${o.fee}` : "0";
   const card = el("div", { class: "rs-card", role: "dialog", "aria-label": t[o.result] },
     el("img", { class: "rs-img", src: art, alt: "", style: "inset:0;width:100%;height:100%" }),
@@ -37,7 +40,7 @@ export function buildOnlineResult(o: ResultInfo): HTMLElement {
     plate(box(262, 505, 408, 548), o.me.name, 3.4), plate(box(448, 505, 600, 548), o.them.name, 3.4),
     plate(box(262, 552, 408, 612), String(o.mine), 6), plate(box(448, 552, 600, 612), String(o.theirs), 6),
     plate(box(292, 660, 400, 702), coins), plate(box(528, 660, 610, 702), o.result === "win" ? "+5" : lost ? "-3" : "0"),
-    hot(t.like, box(57, 727, 290, 800), soon), hot(t.dislike, box(303, 727, 532, 800), soon), hot(t.friend, box(545, 727, 788, 800), soon),
-    hot(t.again, box(97, 818, 425, 895), soon), hot(t.menu, box(452, 818, 750, 895), o.onMenu), note);
-  return el("div", { class: "rs" }, card);
+    hot(t.like, box(57, 727, 290, 800), () => act.send("like")), hot(t.dislike, box(303, 727, 532, 800), () => act.send("dislike")), hot(t.friend, box(545, 727, 788, 800), () => act.send("friend")),
+    hot(t.again, box(97, 818, 425, 895), () => act.send("rematch")), hot(t.menu, box(452, 818, 750, 895), o.onMenu), note);
+  return { root: el("div", { class: "rs" }, card), dispose: act.dispose };
 }

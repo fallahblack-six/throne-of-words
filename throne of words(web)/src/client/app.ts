@@ -130,7 +130,7 @@ export function startApp(root: HTMLElement): void {
     show(v.root);
     dispose = v.dispose;
   };
-  const profile = (): void => { applyLang(); const v = buildProfileScreen({ lang, avatar: loadAvatar(localStorage), stats: achievementsService.stats(), wallet: economy, storage: localStorage, onBack: menu, onAvatars: () => openAvatars(profile, profile) }); show(v.root); dispose = v.dispose; };
+  const profile = (): void => { applyLang(); const v = buildProfileScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, storage: localStorage, onBack: menu, onAvatars: () => openAvatars(profile, profile) }); show(v.root); dispose = v.dispose; };
   const coins = (): void => {
     applyLang();
     const c = buildCoinsScreen({ lang, avatar: loadAvatar(localStorage), wallet: economy, onBack: shop });

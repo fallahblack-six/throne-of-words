@@ -1,5 +1,5 @@
 import type { LanguageCode } from "../../shared/vocabulary";
-import type { AchievementStats } from "../../shared/achievements";
+import { friendsRpc } from "../app/friends";
 import type { AvatarId } from "../../shared/player/avatar";
 import { NAME_MAX } from "../../shared/player/identity";
 import { displayName, playerCode, saveName } from "../app/identity-store";
@@ -13,7 +13,6 @@ import { PROFILE_TEXT } from "./profile-strings";
 export interface ProfileOptions {
   readonly lang: LanguageCode;
   readonly avatar: AvatarId;
-  readonly stats: AchievementStats;
   readonly wallet: WalletView;
   readonly storage: Pick<Storage, "getItem" | "setItem">;
   readonly onAvatars: () => void;
@@ -47,11 +46,9 @@ export function buildProfileScreen(o: ProfileOptions): { root: HTMLElement; disp
   dialog.append(input, error, el("button", { class: "gbtn", onclick: save }, s.save), el("button", { class: "gbtn alt", onclick: close }, s.cancel));
   const open = (): void => { input.value = displayName(""); error.textContent = ""; dialog.classList.add("show"); input.focus(); };
 
-  const st = o.stats;
-  const values = [st.cupsEarned, st.matchesPlayed, st.wins, st.losses, st.validWords];
   const rows = [408, 486, 563, 640, 716].flatMap((y, i) => [
     text("pf-label", box(760, y, 1285, y + 48), `${s.stats[i]!}:`),
-    el("div", { class: "pf pf-num", style: box(1320, y, 1462, y + 48), "data-stat": i }, values[i]!.toLocaleString("en-US")),
+    el("div", { class: "pf pf-num", style: box(1320, y, 1462, y + 48), "data-stat": i }, "—"),
   ]);
   const hot = (rect: string, label: string, onclick: () => void): HTMLElement =>
     el("button", { class: "hot", style: rect, "aria-label": label, onclick });
@@ -69,6 +66,10 @@ export function buildProfileScreen(o: ProfileOptions): { root: HTMLElement; disp
     hot(box(195, 199, 527, 698), s.pick, o.onAvatars), hot(box(212, 703, 510, 778), s.pick, o.onAvatars),
     hot(box(1192, 202, 1478, 284), s.rename, open), hot(box(28, 828, 380, 918), s.back, o.onBack),
     dialog);
+  // Online matches only, counted by the server; a dash stays when signed out or unreachable.
+  friendsRpc<Record<"cups" | "matches" | "wins" | "losses" | "words", number>>("my_online_stats").then((st) => {
+    [st.cups, st.matches, st.wins, st.losses, st.words].forEach((n, i) => { const node = stage.querySelector(`[data-stat="${i}"]`); if (node) node.textContent = n.toLocaleString("en-US"); });
+  }, () => {});
   const art = new URL(`${import.meta.env.BASE_URL}assets/desktop/profile-bg.webp`, document.baseURI).href;
   return { root: el("div", { class: "dk", style: `--bg:url(${art})` }, stage), dispose: counters.dispose };
 }
