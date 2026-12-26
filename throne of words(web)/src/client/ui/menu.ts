@@ -4,7 +4,8 @@ import { buildCounters, type WalletView } from "./counters";
 import { ROOM_CATALOG } from "../../shared/rooms/room-catalog";
 import { el } from "./dom";
 import { PROFILE_TEXT } from "./profile-strings";
-import { MENU_BALANCES, pos, ROOM_RECTS, SIDE_BUTTONS, type Rect } from "./layout";
+import { displayName } from "../app/identity-store";
+import { MENU_BALANCES, MENU_NAME, pos, ROOM_RECTS, SIDE_BUTTONS, type Rect } from "./layout";
 import { makeT } from "./strings";
 import { artText, artUrl } from "./art-text";
 import type { LanguageCode } from "../../shared/vocabulary";
@@ -54,6 +55,7 @@ export function buildMenu(a: MenuActions): { root: HTMLElement; dispose: () => v
     el("h1", { class: "sr-only" }, "Throne of Words"),
     ...artText(a.lang, "menu"),
     profileFace(a.avatar, FACE.menu),
+    el("div", { class: "pl shop-name", style: at(MENU_NAME) }, el("bdi", {}, displayName(t("player")))),
     ...counters.nodes,
     el("button", { class: "hot", "data-id": "profile", style: at(FACE.menu), "aria-label": PROFILE_TEXT[a.lang === "en" ? "en" : "fa"].title, onclick: a.onProfile }),
     el("nav", { "aria-label": "Menu" }, ...SIDE_BUTTONS.map(([id, r], i) =>
