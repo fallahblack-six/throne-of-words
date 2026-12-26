@@ -437,3 +437,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .on-input.on-bad { outline: .3cqw solid #ff4d5e; }
 .on-end { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; }
 .on-plate[hidden] { display: none; }
+/* Wheel prize popup: a small card over the wheel, not a panel over the whole page. */
+.w8-modal { background: rgba(8, 3, 20, .3); }
+.w8-modal .mpanel.pop { width: min(30cqw, 340px); min-width: 210px; padding: 10px 12px 12px; font-size: clamp(12px, 1.4cqw, 17px); }
+.w8-modal .mpanel h2 { margin: 0 0 4px; font-size: 1.25em; }
+.w8-modal .w8-prize { min-height: 0; gap: 4px; }
+.w8-modal .w8-prize img { height: clamp(36px, 5cqw, 64px); }
+.w8-modal .w8-prize strong { font-size: 1.2em; }
+.w8-modal .gbtn { min-height: 36px; padding: 6px 18px; }

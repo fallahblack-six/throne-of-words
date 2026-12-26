@@ -68,7 +68,7 @@ export function buildWheelScreen(o: WheelScreenOptions): { root: HTMLElement; di
     toast.textContent = t(key); toast.classList.add("show");
     window.clearTimeout(toastTimer); toastTimer = later(() => toast.classList.remove("show"), 2600);
   };
-  const modal = el("div", { class: "overlay wl-modal hidden", dir });
+  const modal = el("div", { class: "overlay wl-modal w8-modal hidden", dir });
   const open = (...content: HTMLElement[]): void => { modal.replaceChildren(el("div", { class: "mpanel pop" }, ...content)); modal.classList.remove("hidden"); };
   const close = (): void => { modal.classList.add("hidden"); modal.replaceChildren(); };
   const btn = (key: string, onclick: () => void, cls = "gbtn"): HTMLElement => el("button", { class: cls, onclick }, t(key));
